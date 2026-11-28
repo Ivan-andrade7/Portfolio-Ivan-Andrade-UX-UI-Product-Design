@@ -2,13 +2,13 @@
    Text links are underlined; action buttons and project navigation are separate roles. */
 .portfolio-case .case-main a:not(:is(.case-external-link,.case-nav-card,.case-back,.case-icon-link)) {
   color:var(--text-accent); text-decoration-line:underline; text-decoration-thickness:1px;
-  text-underline-offset:4px; transition:color 150ms ease;
+  text-underline-offset:4px; transition:color var(--motion-duration-feedback) var(--motion-easing-default);
 }
 .portfolio-case .case-main a:not(:is(.case-external-link,.case-nav-card,.case-back,.case-icon-link)):visited {color:var(--text-secondary)}
-.portfolio-case .case-main .case-external-link {text-decoration:none;transition:color 150ms ease,background-color 150ms ease,border-color 150ms ease}
+.portfolio-case .case-main .case-external-link {text-decoration:none;transition:color var(--motion-duration-feedback) var(--motion-easing-default),background-color var(--motion-duration-feedback) var(--motion-easing-default),border-color var(--motion-duration-feedback) var(--motion-easing-default)}
 .portfolio-case .case-main :is(.fl-image-trigger,.mb-image-trigger,.pending-image-trigger),
-.portfolio-case .case-gallery button {transition:border-color 150ms ease}
-.portfolio-case :is(.fl-dialog-toolbar,.mb-dialog-toolbar,.pending-dialog-toolbar) button {transition:color 150ms ease,background-color 150ms ease,border-color 150ms ease}
+.portfolio-case .case-gallery button {transition:border-color var(--motion-duration-feedback) var(--motion-easing-default)}
+.portfolio-case .case-dialog-toolbar button {transition:color var(--motion-duration-feedback) var(--motion-easing-default),background-color var(--motion-duration-feedback) var(--motion-easing-default),border-color var(--motion-duration-feedback) var(--motion-easing-default)}
 @media(hover:hover) and (pointer:fine) {
   .portfolio-case .case-main a:not(:is(.case-external-link,.case-nav-card,.case-back,.case-icon-link)):hover {
     color:var(--brand-hover);text-decoration-thickness:2px;
@@ -18,7 +18,7 @@
   .portfolio-case .case-main :is(.fl-image-trigger,.mb-image-trigger,.pending-image-trigger):hover,
   .portfolio-case .case-gallery button:hover {border-color:var(--text-accent)}
   .portfolio-case .case-main :is(.fl-image-trigger,.mb-image-trigger,.pending-image-trigger):hover :is(.fl-enlarge,.mb-enlarge,.pending-enlarge) {background:var(--brand-soft);color:var(--text-primary)}
-  .portfolio-case :is(.fl-dialog-toolbar,.mb-dialog-toolbar,.pending-dialog-toolbar) button:hover {background:var(--brand-soft);border-color:var(--text-accent)}
+  .portfolio-case .case-dialog-toolbar button:hover {background:var(--brand-soft);border-color:var(--text-accent)}
   .portfolio-case .case-main summary:hover {color:var(--brand-hover);text-decoration:underline;text-underline-offset:4px}
 }
 .portfolio-case .case-main a:not(:is(.case-external-link,.case-nav-card,.case-back,.case-icon-link)):focus-visible {color:var(--brand-hover);text-decoration-thickness:2px;outline:2px solid var(--text-accent);outline-offset:5px}
@@ -30,16 +30,15 @@
 .portfolio-case .case-gallery button:focus-visible {outline:2px solid var(--text-accent);outline-offset:5px;box-shadow:none;border-color:var(--text-accent)}
 .portfolio-case .case-main :is(.fl-image-trigger,.mb-image-trigger,.pending-image-trigger):active,
 .portfolio-case .case-gallery button:active {border-color:var(--text-primary)}
-.portfolio-case :is(.fl-dialog-toolbar,.mb-dialog-toolbar,.pending-dialog-toolbar) button:focus-visible {outline:2px solid var(--text-accent);outline-offset:5px}
-.portfolio-case :is(.fl-dialog-toolbar,.mb-dialog-toolbar,.pending-dialog-toolbar) button:active,
-.portfolio-case :is(.fl-dialog-toolbar,.mb-dialog-toolbar,.pending-dialog-toolbar) button[aria-pressed="true"] {background:var(--brand-soft);color:var(--text-primary);border-color:var(--text-accent)}
+.portfolio-case .case-dialog-toolbar button:focus-visible {outline:2px solid var(--text-accent);outline-offset:5px}
+.portfolio-case .case-dialog-toolbar button:active,
+.portfolio-case .case-dialog-toolbar button[aria-pressed="true"] {background:var(--brand-soft);color:var(--text-primary);border-color:var(--text-accent)}
 .portfolio-case .case-main summary:focus-visible {outline:2px solid var(--text-accent);outline-offset:5px}
 .portfolio-case .case-main summary:active {color:var(--text-primary)}
-.case-lightbox button:active {background:rgba(255,255,255,.3)}
 @media(prefers-reduced-motion:reduce) {
   .portfolio-case .case-gallery img {transition:none;transform:none}
   .portfolio-case .case-main a,
   .portfolio-case .case-main :is(.fl-image-trigger,.mb-image-trigger,.pending-image-trigger),
   .portfolio-case .case-gallery button,
-  .portfolio-case :is(.fl-dialog-toolbar,.mb-dialog-toolbar,.pending-dialog-toolbar) button {transition:none}
+  .portfolio-case .case-dialog-toolbar button {transition:none}
 }

@@ -31,22 +31,10 @@
 .fintech-case .fintech-edge-cases { width: 100%; max-width: 76ch; border-top: 1px solid var(--border-default); padding-top: 8px; color: var(--text-secondary); font-size: 16px; line-height: 1.8; }
 .fintech-case .fintech-edge-cases ul { margin-top: 16px; }
 .fintech-case .fintech-return { margin-top: 40px; }
-.fintech-case .fintech-image-trigger { display: block; position: relative; width: 100%; min-width: 0; border: 1px solid var(--border-default); border-radius: 4px; cursor: zoom-in; background: #101827; padding: 0; text-align: left; }
+.fintech-case .fintech-image-trigger { display: block; position: relative; width: 100%; min-width: 0; border: 1px solid var(--border-default); border-radius: 4px; cursor: zoom-in; background: var(--bg-secondary); padding: 0; text-align: left; }
 .fintech-case .fintech-image-trigger img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .fintech-case .fintech-enlarge { display: block; padding: 10px 12px; color: var(--text-accent); background: var(--bg-secondary); font-size: 12px; font-family: var(--font-mono); line-height: 1.7; border-top: 1px solid var(--border-default); }
 .fintech-case :is(button,a,[tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
-.fintech-dialog { --focus-ring: #93dec9; --text-primary: #eef4f3; --text-secondary: #c0cece; --text-accent: #93dec9; --border-default: #53686b; color: var(--text-primary); background: #10191c; border: 1px solid var(--border-default); border-radius: 4px; padding: 20px; width: min(1200px,calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; }
-html.light .fintech-dialog { --focus-ring: #245b4e; --text-primary: #122f2c; --text-secondary: #36544f; --text-accent: #245b4e; --border-default: #899a92; background: #f5f2eb; }
-.fintech-dialog::backdrop { background: rgba(8,18,20,.82); }
-.fintech-dialog-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
-.fintech-dialog-toolbar h3 { flex: 1 1 260px; font-size: 18px; line-height: 1.4; }
-.fintech-dialog-toolbar button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-default); border-radius: var(--control-radius); font-size: 14px; color: var(--text-accent); cursor: pointer; }
-.fintech-dialog-toolbar button:hover { background: var(--brand-soft); }
-.fintech-dialog :is(button,[tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-.fintech-dialog-viewport { width: 100%; max-height: 65dvh; overflow: auto; background: #101827; overscroll-behavior: contain; }
-.fintech-dialog-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 65dvh; margin-inline: auto; }
-.fintech-dialog-viewport.is-natural img { max-height: none; margin: 0; }
-.fintech-dialog-caption { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
 @media(max-width:767px) {
   .fintech-case .fintech-opening { gap: 28px; }
   .fintech-case .fintech-intro { font-size: 18px; }
@@ -62,7 +50,6 @@ html.light .fintech-dialog { --focus-ring: #245b4e; --text-primary: #122f2c; --t
   .fintech-case .fintech-button-cells .fintech-image-trigger img { width: 93px; max-width: 100%; margin-inline: auto; }
   .fintech-case .fintech-field-cells { display: grid; gap: 24px; }
   .fintech-case .fintech-state-key { display: none; }
-  .fintech-dialog { padding: 16px; }
 }
 
 /* Section distribution is owned by case-grid.css. */

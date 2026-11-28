@@ -1,0 +1,91 @@
+/* Tokens del portfolio — fuente única (decisión de Iván, 27/11/2026).
+   Paleta: la estética aplicada en home.css (grafito verdoso, acento menta).
+   Los componentes consumen estos tokens; los valores literales viven solo acá. */
+
+/* ── Color — oscuro (por defecto) ── */
+:root {
+  --bg-primary: #10191c;
+  --bg-secondary: #19272b;
+  --surface-secondary: #19272b;
+  --surface-elevated: #223539;
+  --text-primary: #f2f1eb;
+  --text-secondary: #c5d0cd;
+  --text-tertiary: #a7b9b4;
+  --text-accent: #93dec9;
+  --text-link: #93dec9;
+  --text-placeholder: #a7b9b4;
+  --text-inverse: #10191c;
+  --brand-primary: #93dec9;
+  --brand-hover: #b9eedf;
+  --brand-soft: #203f39;
+  --border-default: #3c5352;
+  --border-interactive: #93dec9;
+  --highlight: #93dec9;
+  --focus-ring: #93dec9;
+  --overlay-card: #10191c;
+  --overlay-scrim: rgb(16 25 28 / 0.8);
+  --chip-index-bg: #10191c;
+  --chip-index-text: #f2f1eb;
+  --chip-index-border: #93dec9;
+}
+
+/* ── Color — claro ── */
+html.light {
+  --bg-primary: #f5f2eb;
+  --bg-secondary: #e9e7de;
+  --surface-secondary: #fcfaf5;
+  --surface-elevated: #e9e7de;
+  --text-primary: #172d2b;
+  --text-secondary: #354c47;
+  --text-tertiary: #52655d;
+  --text-accent: #245b4e;
+  --text-link: #245b4e;
+  --text-placeholder: #52655d;
+  --text-inverse: #fcfaf5;
+  --brand-primary: #245b4e;
+  --brand-hover: #194a3d;
+  --brand-soft: #dce8dc;
+  --border-default: #b6c0b5;
+  --border-interactive: #245b4e;
+  --highlight: #245b4e;
+  --focus-ring: #245b4e;
+  --overlay-card: #f5f2eb;
+  --overlay-scrim: rgb(23 45 43 / 0.45);
+}
+
+/* ── Feedback (sin cambios respecto de globals.css) ── */
+:root {
+  --feedback-success-bg:     #022c22;
+  --feedback-success-border: #065f46;
+  --feedback-success-text:   #6ee7b7;
+  --feedback-warning-bg:     #451a03;
+  --feedback-warning-border: #92400e;
+  --feedback-warning-text:   #fcd34d;
+  --feedback-error-bg:       #4c0519;
+  --feedback-error-border:   #9f1239;
+  --feedback-error-text:     #fda4af;
+  --feedback-info-bg:        #082f49;
+  --feedback-info-border:    #075985;
+  --feedback-info-text:      #7dd3fc;
+}
+html.light {
+  --feedback-success-bg:     #f0fdf4;
+  --feedback-success-border: #bbf7d0;
+  --feedback-success-text:   #166534;
+  --feedback-warning-bg:     #fffbeb;
+  --feedback-warning-border: #fde68a;
+  --feedback-warning-text:   #92400e;
+  --feedback-error-bg:       #fff1f2;
+  --feedback-error-border:   #fecdd3;
+  --feedback-error-text:     #9f1239;
+  --feedback-info-bg:        #eff6ff;
+  --feedback-info-border:    #bfdbfe;
+  --feedback-info-text:      #1e40af;
+}
+
+/* ── Motion (skill 04; semantic.motion.*) ── */
+:root {
+  --motion-duration-feedback: 150ms;
+  --motion-duration-transition: 220ms;
+  --motion-easing-default: cubic-bezier(0, 0, 0.58, 1); /* equivale a ease-out */
+}

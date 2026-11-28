@@ -40,41 +40,41 @@ Claro, directo, profesional, argentino, calido pero riguroso, concreto, escaneab
 
 
 
-\### Paleta y tokens (fuente real: Figma -> Tokens Colors, Dark/Light)
+\### Paleta y tokens (fuente de verdad: `app/tokens.css`, decidido por Ivan el 27/11/2026)
 
-Regla de oro: 0 valores hardcodeados. Todo color, spacing, radio y tipografia sale de un token semantico. Si algo no tiene token, avisar antes de inventar uno.
+Regla de oro: 0 valores hardcodeados. Todo color y movimiento sale de un token de `app/tokens.css`; los valores literales viven solo ahi. Si algo no tiene token, avisar antes de inventar uno. La paleta es la estetica aplicada en la home: grafito verdoso con acento menta.
 
-
-
-| Token semantico | Dark | Light |
+| Token | Dark | Light |
 
 | --- | --- | --- |
 
-| Background/Primary | #020617 | #f8fafc |
+| --bg-primary | #10191c | #f5f2eb |
 
-| Brand/Primary | #14b8a6 | #0d9488 |
+| --bg-secondary | #19272b | #e9e7de |
 
-| Text/Primary | #f8fafc | #0f172a |
+| --text-primary | #f2f1eb | #172d2b |
 
-| Text/Accent | #2dd4bf | #0f766e |
+| --text-secondary | #c5d0cd | #354c47 |
 
+| --text-tertiary | #a7b9b4 | #52655d |
 
+| --text-accent / --brand-primary | #93dec9 | #245b4e |
 
-Tipografia: Inter (400/600/700) + JetBrains Mono (500, solo snippets de codigo). Spacing base 4px. Radios: control 8px, card 12px, pill 9999px. Lista completa de tokens y ambos modos: Figma -> Tokens Colors.
+| --border-default | #3c5352 | #b6c0b5 |
 
+Motion (skill 04, `semantic.motion.*`): `--motion-duration-feedback` 150ms, `--motion-duration-transition` 220ms, `--motion-easing-default` ease-out (cubic-bezier(0, 0, 0.58, 1)).
 
+Tipografia: Inter (texto y titulares) y JetBrains Mono (etiquetas y snippets), cargadas con `next/font/google` en `app/layout.tsx`. Georgia cursiva (`--home-serif`) solo para las palabras de acento en titulares (`em`). Radio de control: 4px (`--control-radius`).
 
 \### Restricciones tecnicas
 
 \- Sitio estatico (SPA liviana), sin backend/CMS/formularios con envio real (contacto es mailto o links externos).
 
-\- 3 breakpoints exactos: desktop 1440, tablet 834, mobile 390.
+\- Breakpoints reales del CSS: 359, 479, 767, 899, 1100 y 1200 px. Anchos de prueba visual: desktop 1440, tablet 834, mobile 390.
 
 \- Accesibilidad WCAG AA: contraste, focus visible, touch targets de 40px o mas, "prefers-reduced-motion" respetado.
 
 \- Bug conocido del export de variables (variables2css): corregir a mano FontWeight/Regular -> 400, Opacity/40 -> 0.4, Duration/150 -> 150ms.
-
-
 
 \### Enlaces
 

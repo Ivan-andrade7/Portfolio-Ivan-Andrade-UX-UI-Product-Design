@@ -76,7 +76,7 @@ export function FeedbackBanner({ type, bodyOverride }: { type: FeedbackType; bod
 
 /* ── Input class helper ── */
 const INPUT_BASE =
-  "portfolio-control w-full px-4 text-[16px] leading-7 bg-[var(--surface-secondary)] border outline-none transition-all placeholder:text-[var(--text-placeholder)]";
+  "portfolio-control w-full px-4 text-[16px] leading-7 bg-[var(--surface-secondary)] border outline-none transition-[border-color,box-shadow] duration-[var(--motion-duration-feedback)] ease-[var(--motion-easing-default)] placeholder:text-[var(--text-placeholder)]";
 
 export function inputCls(hasError: boolean): string {
   return hasError
@@ -90,10 +90,11 @@ type FieldErrors = { name?: boolean; email?: boolean; message?: boolean };
 function LinksColumn() {
   return (
     <div className="flex flex-col gap-6 min-w-0">
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         <p className="text-[var(--text-accent)] text-[14px] font-semibold leading-5 whitespace-nowrap">
           Otros canales
         </p>
+        <div className="flex flex-col gap-3">
         {CONTACT_LINKS.map(({ label, href, Icon }) => (
           <a
             key={href}
@@ -109,6 +110,7 @@ function LinksColumn() {
             <ArrowRight size={16} className="text-[var(--text-secondary)] group-hover:text-[var(--text-accent)] shrink-0 transition-colors" aria-hidden />
           </a>
         ))}
+        </div>
       </div>
       <div
         className="flex flex-col p-4 rounded-lg bg-[var(--bg-secondary)]"
@@ -179,10 +181,9 @@ export default function Contact() {
       className="home-contact home-container"
       aria-labelledby="contact-heading"
     >
-      <span id="oportunidad-laboral" className="home-contact-anchor" aria-hidden />
       <div className="home-section-heading">
-        <p className="home-kicker">07 / Contacto</p>
-        <h2 id="contact-heading">Empecemos por conversar.</h2>
+        <p className="home-kicker">06 / Contacto</p>
+        <h2 id="contact-heading" tabIndex={-1}>Empecemos por conversar.</h2>
         <p>Contame sobre el rol, el equipo o la colaboración profesional que proponés. Con ese contexto podemos evaluar el próximo paso.</p>
       </div>
 
@@ -197,7 +198,6 @@ export default function Contact() {
           aria-describedby={banner ? "contact-required contact-validation" : "contact-required"}
           className="flex flex-col gap-4 min-w-0"
         >
-            <p id="contact-required" className="text-[12px] leading-5 text-[var(--text-tertiary)]">* Campos obligatorios</p>
             {/* Nombre */}
             <div className="flex flex-col gap-2">
               <label htmlFor="contact-name" className="text-[14px] font-semibold leading-5 text-[var(--text-secondary)]">
@@ -283,6 +283,7 @@ export default function Contact() {
             <p id="contact-mail-helper" className="max-w-md text-[12px] leading-5 text-[var(--text-tertiary)]">
               Se abrirá un borrador prellenado en tu aplicación de correo. No se envía automáticamente.
             </p>
+            <p id="contact-required" className="text-[12px] leading-5 text-[var(--text-tertiary)]">* Campos obligatorios</p>
         </form>
 
         {/* ── RIGHT COLUMN: always visible ── */}

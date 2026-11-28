@@ -1,8 +1,9 @@
+import CaseContext from "@/components/CaseContext";
 import { BackToPortfolio, CaseExternalLink, CaseNavigation, SectionHeader } from "@/components/CaseStudyUI";
 import CasePresentation from "@/components/CasePresentation";
 import DocumentaryEvidence from "@/components/DocumentaryEvidence";
 import { fintechReferences } from "@/lib/case-documentary";
-import FintechEvidence from "@/components/FintechEvidence";
+import CaseEvidence from "@/components/CaseEvidence";
 import {
   fintechEditorial as copy, fintechEvidence as evidence, fintechCaptions as captions,
   fintechTranscripts, fintechLimits, fintechButtonStates, fintechFieldStates,
@@ -40,6 +41,7 @@ export default function FintechCase({ prev, next }: { prev?: NavItem; next?: Nav
           <p className="fintech-scope-note" role="note">{copy.scope}</p>
         </div>
       </header>
+<CaseContext slug="fintech" />
       <article className="case-body home-container" aria-label="Decisiones y evidencia de Fintech PYME">
         {copy.sections.map((section, index) => (
           <section key={section.id} id={section.id} aria-label={section.heading}>
@@ -57,18 +59,18 @@ export default function FintechCase({ prev, next }: { prev?: NavItem; next?: Nav
               })}
             </div>
             </div>
-            {section.id === "kyc" && <><figure className="fintech-kyc-start"><FintechEvidence asset={evidence.pyme} caption="Inicio del KYC: carga del frente y dorso del DNI; es un recorrido diferente de solicitar un crédito."/><figcaption className="fintech-caption">Inicio del KYC: documentos, selfie, validación y resultado. Mi diseño, con campos vacíos para cargar documentación.</figcaption></figure><DocumentaryEvidence {...fintechReferences}/></>}
+            {section.id === "kyc" && <><figure className="fintech-kyc-start"><CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.pyme} caption="Inicio del KYC: carga del frente y dorso del DNI; es un recorrido diferente de solicitar un crédito."/><figcaption className="fintech-caption">Inicio del KYC: documentos, selfie, validación y resultado. Mi diseño, con campos vacíos para cargar documentación.</figcaption></figure><DocumentaryEvidence {...fintechReferences}/></>}
             {section.id === "superficies" && <>
               <div className="fintech-cover" data-evidence="E01">
                 <div className="fintech-dual">
                   <figure aria-labelledby="fintech-pyme-label" aria-describedby="fintech-cover-caption">
                     <figcaption id="fintech-pyme-label" className="fintech-label">{evidence.portal.title}</figcaption>
-                    <FintechEvidence asset={evidence.portal} caption={captions.cover} describedBy="fintech-cover-caption" priority />
+                    <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.portal} caption={captions.cover} describedBy="fintech-cover-caption" priority />
                     <p className="fintech-image-key">Solicitudes activas, documentación adicional requerida y acceso a una nueva solicitud. La verificación de identidad se explica en KYC.</p>
                   </figure>
                   <figure aria-labelledby="fintech-operation-label" aria-describedby="fintech-cover-caption">
                     <figcaption id="fintech-operation-label" className="fintech-label">{evidence.supervisor.title}</figcaption>
-                    <FintechEvidence asset={evidence.supervisor} caption={captions.cover} describedBy="fintech-cover-caption" priority />
+                    <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.supervisor} caption={captions.cover} describedBy="fintech-cover-caption" priority />
                     <p className="fintech-image-key">Distribución por estados, solicitudes sin asignar y acceso a solicitudes recientes. Las cifras son contenido del escenario simulado.</p>
                   </figure>
                 </div>
@@ -77,31 +79,31 @@ export default function FintechCase({ prev, next }: { prev?: NavItem; next?: Nav
             </>}
             {section.id === "kyc" && <div className="fintech-recovery">
               <figure data-evidence="E03">
-                <FintechEvidence asset={evidence.camera} caption={captions.camera} describedBy="fintech-camera-caption fintech-camera-transcript" />
+                <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.camera} caption={captions.camera} describedBy="fintech-camera-caption fintech-camera-transcript" />
                 <figcaption id="fintech-camera-caption" className="fintech-caption">{captions.camera}</figcaption>
                 <Transcript id="fintech-camera-transcript" lines={fintechTranscripts.camera} />
               </figure>
               <figure data-evidence="E04">
-                <FintechEvidence asset={evidence.identity} caption={captions.identity} describedBy="fintech-identity-caption fintech-identity-transcript" />
+                <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.identity} caption={captions.identity} describedBy="fintech-identity-caption fintech-identity-transcript" />
                 <figcaption id="fintech-identity-caption" className="fintech-caption">{captions.identity}</figcaption>
                 <Transcript id="fintech-identity-transcript" lines={fintechTranscripts.identity} />
               </figure>
             </div>}
-            {section.id === "revision" && <figure className="fintech-operation-summary"><FintechEvidence asset={evidence.operation} caption="Panorámica operativa original conservada: distribución de solicitudes por estado."/><figcaption className="fintech-caption">Panorámica operativa original: resumen por estados, con cantidades de ejemplo. Complementa el dashboard completo sin acreditar un flujo funcional entre las capturas.</figcaption></figure>}
+            {section.id === "revision" && <figure className="fintech-operation-summary"><CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.operation} caption="Panorámica operativa original conservada: distribución de solicitudes por estado."/><figcaption className="fintech-caption">Panorámica operativa original: resumen por estados, con cantidades de ejemplo. Complementa el dashboard completo sin acreditar un flujo funcional entre las capturas.</figcaption></figure>}
             {section.id === "entrega" && <>
               <figure data-evidence="E06" className="fintech-states">
                 <div className="fintech-states-desktop">
-                  <FintechEvidence asset={evidence.buttons} caption={captions.states} describedBy="fintech-states-caption" />
-                  <FintechEvidence asset={evidence.fields} caption={captions.states} describedBy="fintech-states-caption" />
+                  <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.buttons} caption={captions.states} describedBy="fintech-states-caption" />
+                  <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={evidence.fields} caption={captions.states} describedBy="fintech-states-caption" />
                 </div>
                 <div className="fintech-states-mobile">
                   <div className="fintech-button-cells">{fintechButtonStates.map(asset => <div key={asset.src}>
                     <p className="fintech-label">{asset.title}</p>
-                    <FintechEvidence asset={asset} caption={captions.states} />
+                    <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={asset} caption={captions.states} />
                   </div>)}</div>
                   <div className="fintech-field-cells">{fintechFieldStates.map(asset => <div key={asset.src}>
                     <p className="fintech-label">{asset.title}</p>
-                    <FintechEvidence asset={asset} caption={captions.states} />
+                    <CaseEvidence variant="fintech" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 80vw, 1104px" asset={asset} caption={captions.states} />
                   </div>)}</div>
                 </div>
                 <figcaption id="fintech-states-caption" className="fintech-caption">{captions.states}</figcaption>

@@ -6,10 +6,10 @@ import { EMAIL_RE, detectEmailTypo } from "@/lib/contact-validation";
 
 import { COMMERCIAL_ENABLED, submitCommercial, type SubmissionResult } from "@/lib/commercial-form";
 
-const PROJECTS = ["Landing profesional", "Sitio institucional", "Diagnóstico de mi web", "Tienda online", "Ordenar un proceso", "Diseño UX/UI", "Otro"];
+const PROJECTS = ["Diseño UX/UI y sistema de diseño", "Landing o sitio web", "Tienda online", "Automatización o panel a medida", "Otro"];
 const INITIAL = { nombre: "", email: "", actividad: "", tipo: "", necesidad: "", web: "", plazo: "", presupuesto: "" };
 type Field = keyof typeof INITIAL;
-export default function CommercialContact({ reviewTransport }: { reviewTransport?: (data: Record<string, string>) => Promise<SubmissionResult> }) {
+export default function CommercialContact() {
   const [values, setValues] = useState(INITIAL);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [optionalOpen, setOptionalOpen] = useState(false);
@@ -17,8 +17,7 @@ export default function CommercialContact({ reviewTransport }: { reviewTransport
   const [state, setState] = useState<"idle" | "sending" | "success" | "error" | "limit">("idle");
   const busy = useRef(false), accepted = useRef("");
   const statusRef = useRef<HTMLDivElement>(null);
-  const available = !!reviewTransport || COMMERCIAL_ENABLED;
-  const review = !!reviewTransport;
+  const available = COMMERCIAL_ENABLED;
   const formRef = useRef<HTMLFormElement>(null);
   const optionalRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
@@ -45,7 +44,7 @@ export default function CommercialContact({ reviewTransport }: { reviewTransport
     busy.current = true; setState("sending"); setNotice("Enviando la consulta…");
     try {
       const payload = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.trim()]));
-      const result = await (reviewTransport || submitCommercial)(payload);
+      const result = await submitCommercial(payload);
       const providerErrors: Partial<Record<Field, string>> = {};
       for (const [key, message] of Object.entries(result.fields || {})) if (key in INITIAL) providerErrors[key as Field] = message;
       setErrors(providerErrors);
@@ -73,9 +72,9 @@ export default function CommercialContact({ reviewTransport }: { reviewTransport
     <div className="sw-fields">{field('nombre', 'Nombre')}{field('email', 'Email', { type: 'email' })}{field('actividad', 'Negocio o actividad', { full: true })}{field('tipo', 'Tipo de proyecto', { full: true })}{field('necesidad', '¿Qué necesitás resolver?', { full: true, textarea: true, placeholder: 'Qué querés comunicar, mejorar o facilitar con la web.' })}</div>
     <details ref={optionalRef} className="sw-optional sw-disclosure" onToggle={e => setOptionalOpen(e.currentTarget.open)}><summary aria-expanded={optionalOpen} aria-controls="commercial-optional-fields">Sumar información opcional <span aria-hidden="true" className="sw-optional-label">{optionalOpen ? 'Abierto' : 'Cerrado'}</span></summary><div id="commercial-optional-fields" className="sw-fields">{field('web', 'Web actual', { optional: true, full: true, type: 'url', placeholder: 'https://' })}{field('plazo', 'Plazo aproximado', { optional: true, placeholder: 'Una fecha o referencia' })}{field('presupuesto', 'Presupuesto estimado', { optional: true, placeholder: 'Si ya tenés una referencia' })}</div></details>
     {Object.values(errors).some(Boolean) && <FeedbackBanner type="warning" bodyOverride={notice} />}
-    {notice && !Object.values(errors).some(Boolean) && <div ref={statusRef} tabIndex={-1} className={`sw-simulation-feedback sw-${state}`} role={state === "error" || state === "limit" ? "alert" : "status"}>{review && <strong>Respuesta controlada · sin envío real. </strong>}{notice}</div>}
+    {notice && !Object.values(errors).some(Boolean) && <div ref={statusRef} tabIndex={-1} className={`sw-simulation-feedback sw-${state}`} role={state === "error" || state === "limit" ? "alert" : "status"}>{notice}</div>}
     <button type="submit" disabled={!available || state === "sending" || accepted.current === JSON.stringify(values)} aria-busy={state === "sending" ? true : undefined} aria-describedby="commercial-availability" className="flex items-center gap-3 h-12 px-4 py-3 portfolio-action shrink-0 w-fit bg-[var(--brand-primary)] text-[var(--text-inverse)] text-[14px] font-semibold leading-5 hover:bg-[var(--brand-hover)] active:scale-[0.98] transition-colors sw-form-action"><Send size={20} aria-hidden />{state === 'sending' ? 'Enviando…' : 'Enviar consulta'}</button>
-    <p id="commercial-availability" className="text-[12px] leading-5 text-[var(--text-tertiary)]">{review ? "Revisión con respuestas controladas: no se transmite ningún dato." : available ? "Uso la información para revisar tu consulta y responderte." : "El formulario no está disponible en este momento. Podés contactarme por WhatsApp o email."}</p>
+    <p id="commercial-availability" className="text-[12px] leading-5 text-[var(--text-tertiary)]">{available ? "Uso la información para revisar tu consulta y responderte." : "El formulario no está disponible en este momento. Podés contactarme por WhatsApp o email."}</p>
     <details className="sw-disclosure sw-data-note"><summary>Información sobre tus datos</summary><p>Los datos que cargues en este formulario se envían a través del servicio Formspree y llegan por correo a Iván Andrade. Los usamos solo para responder tu consulta. Formspree puede conservar los envíos hasta 30 días. Si preferís no usar el formulario, escribinos por WhatsApp o correo.</p><p>Las consultas comerciales que no avancen a un trabajo se eliminarán manualmente de Gmail a los 90 días desde la última interacción. Las que se conviertan en trabajo tendrán un tratamiento separado según la relación y la documentación correspondiente. Esta eliminación manual no implica borrar automáticamente el archivo ni los backups de Formspree.</p><p>Podés escribirme a ivanandradeuxui@gmail.com para consultar sobre tus datos o solicitar su eliminación. Evitá incluir información sensible. Si elegís WhatsApp o email, tus datos pasan al canal que abras.</p></details>
   </form>;
 }

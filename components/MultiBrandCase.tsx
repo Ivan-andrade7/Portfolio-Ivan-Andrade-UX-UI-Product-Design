@@ -1,7 +1,8 @@
-import type { getCaseBySlug } from "@/lib/cases";
+import CaseContext from "@/components/CaseContext";
+import { getCaseNavigation } from "@/lib/case-navigation";
 import { BackToPortfolio, CaseExternalLink, CaseNavigation, SectionHeader } from "@/components/CaseStudyUI";
 import CasePresentation from "@/components/CasePresentation";
-import MultiBrandEvidence from "@/components/MultiBrandEvidence";
+import CaseEvidence from "@/components/CaseEvidence";
 import copy from "@/lib/multi-brand-editorial.json";
 
 const figma = "https://www.figma.com/design/1jHTtZiRuYJM2cG5mtoEG3/";
@@ -23,7 +24,7 @@ function Figure({ asset, label, caption, source, reference = false, transcript }
   const captionId = `mb-caption-${asset.src.split("/").pop()?.replace(/\.(webp|png)$/, "")}`;
   return <figure className={`mb-figure ${reference ? "mb-reference" : "mb-application"}`}>
     <p className="mb-label">{label}</p>
-    <MultiBrandEvidence asset={asset} caption={caption} describedBy={captionId} />
+    <CaseEvidence variant="mb" asset={asset} caption={caption} describedBy={captionId} />
     <figcaption id={captionId}>{caption} <Source href={source}>Fuente</Source></figcaption>
     {transcript && <p className="mb-transcript"><strong>Texto de la interfaz:</strong> {transcript}</p>}
   </figure>;
@@ -35,7 +36,8 @@ function Paragraph({ text }: { text: string }) {
   if (text.startsWith("- **Academy:")) return <ul className="mb-messages">{text.split("\n").map(line => { const [label, body] = line.replace(/^- \*\*/, "").split(":** "); return <li key={label}><strong>{label}:</strong> {body}</li>; })}</ul>;
   return <p>{text.split(/(`[^`]+`)/).map((part, i) => part.startsWith("`") ? <code key={i}>{part.slice(1, -1)}</code> : part)}</p>;
 }
-export default function MultiBrandCase({ caseData: c }: { caseData: NonNullable<ReturnType<typeof getCaseBySlug>> }) {
+export default function MultiBrandCase() {
+  const c = getCaseNavigation("multi-brand");
   const sections = copy.sections;
   return <main id="contenido-principal" tabIndex={-1} className="case-main multi-brand-case">
     <header id="inicio" className="case-hero home-container">
@@ -45,6 +47,7 @@ export default function MultiBrandCase({ caseData: c }: { caseData: NonNullable<
         <CasePresentation project="multi-brand" alt="Catálogos Academy y Kids del equipo en dos monitores desktop" />
       </div>
     </header>
+<CaseContext slug="multi-brand" />
     <article className="case-body home-container" aria-label="Contribución UX y decisiones de Multi-Brand">
       <section className="mb-context" aria-labelledby="mb-context-heading"><h2 id="mb-context-heading">Contexto y alcance</h2><dl>{copy.facts.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></section>
       {sections.map((section, i) => <section key={section.id} id={`mb-${section.id}`} aria-labelledby={`mb-heading-${section.id}`}>
@@ -63,8 +66,8 @@ export default function MultiBrandCase({ caseData: c }: { caseData: NonNullable<
         {i === 2 && <>
           <figure className="mb-figure">
             <div className="mb-comparison">
-              <div><p className="mb-label">Academy · Checkout</p><MultiBrandEvidence asset={assets.academyCheckout} caption={copy.identityEvidence.caption} describedBy="mb-caption-checkout" /></div>
-              <div><p className="mb-label">Kids · Checkout</p><MultiBrandEvidence asset={assets.kidsCheckout} caption={copy.identityEvidence.caption} describedBy="mb-caption-checkout" /></div>
+              <div><p className="mb-label">Academy · Checkout</p><CaseEvidence variant="mb" asset={assets.academyCheckout} caption={copy.identityEvidence.caption} describedBy="mb-caption-checkout" /></div>
+              <div><p className="mb-label">Kids · Checkout</p><CaseEvidence variant="mb" asset={assets.kidsCheckout} caption={copy.identityEvidence.caption} describedBy="mb-caption-checkout" /></div>
             </div>
             <figcaption id="mb-caption-checkout">{copy.identityEvidence.caption} <Source href={`${figma}?node-id=649-23313`}>Original Academy</Source> · <Source href={`${figma}?node-id=1163-27274`}>Original Kids</Source></figcaption>
           </figure>

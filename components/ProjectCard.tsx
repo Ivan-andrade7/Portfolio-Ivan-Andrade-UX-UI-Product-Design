@@ -12,6 +12,7 @@ export interface Project {
   tags: string[];
   longDesc: string;
   role: string;
+  decision?: string;
   images: ProjectImages;
 }
 
@@ -27,6 +28,7 @@ export default function ProjectCard({ project, featured = false, compact = false
         <div id={metaId} className="home-project-meta"><span>{project.category}</span><span>{project.nature}</span></div>
         <h3 id={titleId}>{project.title}<ArrowUpRight size={24} aria-hidden /></h3>
         <p>{project.longDesc}</p>
+        {project.decision && !compact && <p className="home-project-decision"><span>Decisión</span>{project.decision}</p>}
         {!compact && <ul className="home-project-tags" aria-label="Temas del proyecto">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
         <div className="home-project-bottom"><span>{project.role}</span><span className="home-text-link">Ver caso <ArrowUpRight size={16} aria-hidden /></span></div>
       </div>

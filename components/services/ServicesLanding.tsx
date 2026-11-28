@@ -1,28 +1,25 @@
 import HeroComposition from "@/components/HeroComposition";
 import ContactAlternatives from "@/components/services/ContactAlternatives";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
-import CasePresentation from "@/components/CasePresentation";
 import ServiceRow from "@/components/services/ServiceRow";
 import ModeCard from "@/components/services/ModeCard";
 import CommercialContact from "@/components/services/CommercialContact";
 import ProjectCard from "@/components/ProjectCard";
-import HeroPortrait from "@/components/HeroPortrait";
 const SERVICE_GROUPS = [
-  { title: "Una web que presente tu negocio", lead: "Para cuando tu información está dispersa en redes y cuesta entender qué ofrecés.", items: [
-    { name: "Landing profesional", text: "Una página con una acción principal: consultar, reservar o contactarte.", project: "Landing profesional" },
-    { name: "Sitio institucional", text: "Varias secciones para explicar quién sos, qué hacés y cómo trabajás.", project: "Sitio institucional" },
-    { name: "Diagnóstico de tu web", text: "Revisión de tu inicio y páginas clave: qué se entiende, qué falta y qué cambiar primero.", project: "Diagnóstico de mi web" },
+  { title: "Diseño UX/UI y Sistemas de Diseño", lead: "Para definir una pantalla, un flujo o un producto digital antes de construirlo.", items: [
+    { name: "Diseño UX/UI", text: "Para una pantalla, un flujo o un producto digital, con la profundidad que elijas.", project: "Diseño UX/UI y sistema de diseño" },
+    { name: "Sistema de diseño", text: "Tokens, componentes y reglas de uso para que tu producto o tu web se mantenga coherente cuando crece.", project: "Diseño UX/UI y sistema de diseño" },
   ] },
-  { title: "Una tienda para vender online", lead: "Para cuando querés vender tus productos y no sabés por dónde empezar.", items: [
+  { title: "Landings y Sitios Web", lead: "Para cuando tu información está dispersa en redes y cuesta entender qué ofrecés.", items: [
+    { name: "Landing profesional", text: "Una página con una acción principal: consultar, reservar o contactarte.", project: "Landing o sitio web" },
+    { name: "Sitio institucional", text: "Varias secciones para explicar quién sos, qué hacés y cómo trabajás.", project: "Landing o sitio web" },
+  ] },
+  { title: "Tiendas Online", lead: "Para cuando querés vender tus productos y no sabés por dónde empezar.", items: [
     { name: "Tienda online", text: "La configuro en Tiendanube, Shopify o WooCommerce con tu catálogo y las reglas de tu rubro. Las suscripciones y comisiones de la plataforma las pagás vos.", project: "Tienda online" },
   ] },
-  { title: "Procesos más simples", lead: "Para cuando perdés tiempo repitiendo pedidos, consultas y planillas a mano.", items: [
-    { name: "Diagnóstico de procesos", text: "Miramos cómo trabajás hoy y te devuelvo un documento con qué ordenar o automatizar primero.", project: "Ordenar un proceso" },
-    { name: "Automatización de un proceso simple", text: "Conecto herramientas para que una tarea repetida deje de hacerse a mano.", project: "Ordenar un proceso" },
-    { name: "Panel de control", text: "Un tablero con los números que mirás todos los días.", project: "Ordenar un proceso" },
-  ] },
-  { title: "Diseño de producto digital", lead: "Para cuando necesitás definir una pantalla, un flujo o un producto antes de construirlo.", items: [
-    { name: "Diseño UX/UI", text: "Para una pantalla, un flujo o un producto digital, con la profundidad que elijas.", project: "Diseño UX/UI" },
+  { title: "Automatización y Paneles a medida", lead: "Para cuando perdés tiempo repitiendo pedidos, consultas y planillas a mano.", items: [
+    { name: "Automatización de un proceso", text: "Miramos cómo trabajás hoy y conecto herramientas para que una tarea repetida deje de hacerse a mano.", project: "Automatización o panel a medida" },
+    { name: "Panel de control", text: "Un tablero con los números que mirás todos los días.", project: "Automatización o panel a medida" },
   ] },
 ];
 const STEPS = [
@@ -67,10 +64,7 @@ const FAQ = [
   { q: "¿Podés trabajar sobre una web o un diseño existente?", a: "Sí, después de revisar su estado, los materiales disponibles y las condiciones técnicas. Así definimos qué puede conservarse, qué se adapta y qué necesita rehacerse." },
   { q: "¿Qué sucede después de publicar?", a: "La entrega contempla el cierre y el soporte inicial acordados. El mantenimiento y las actualizaciones pueden definirse como un adicional, con tareas, frecuencia, tiempos de respuesta y límites propios." },
 ];
-export default function ServicesLanding({ heroVariant = "nodo", portraitFraming = "integrated" }: { heroVariant?: "nodo" | "portrait"; portraitFraming?: "integrated" | "refined" | "original" }){ const content = <><span className="sw-eyebrow">Diseño y desarrollo web</span><h1 id="hero-title">Una web profesional que explique lo que hacés y facilite el contacto.</h1><p className="sw-lead">Diseño landings, sitios y tiendas online para profesionales y pequeños negocios, y te ayudo a ordenar cómo trabajás para que dejes de hacer todo a mano.</p><div className="sw-actions"><a className="sw-button home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a><a className="sw-button home-button home-button-secondary" href="#trabajos">Ver trabajos <ArrowDown size={18} aria-hidden /></a></div><p className="sw-support">Estrategia, UX/UI, diseño responsive e implementación dentro de un alcance claro.</p></>; return <main id="contenido-principal" tabIndex={-1}>{heroVariant === "portrait" && portraitFraming === "integrated" ? <section id="inicio" className="sw-integrated-hero" aria-labelledby="hero-title"><HeroComposition caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}>{content}</HeroComposition></section> : <section id="inicio" className="sw-wrap sw-hero" aria-labelledby="hero-title">
-<div>{content}</div>
-{heroVariant === "portrait" ? <figure className={`sw-hero-media sw-portrait${portraitFraming === "original" ? " sw-portrait-original" : ""}`}><HeroPortrait /><figcaption className="sw-caption"><strong>Iván Andrade</strong>Diseño e implementación web.</figcaption></figure> : <figure className="sw-hero-media"><div className="sw-media"><CasePresentation project="nodo" alt="NODO: interfaces originales en monitor, tablet y teléfono completos." /></div><figcaption className="sw-caption"><strong>NODO · Proyecto conceptual personal</strong>Diseño responsive, implementación y publicación.</figcaption></figure>}
-</section>}
+export default function ServicesLanding(){ const content = <><span className="sw-eyebrow">Diseño y desarrollo web</span><h1 id="hero-title">Una web profesional que explique lo que hacés y facilite el contacto.</h1><p className="sw-lead">Diseño landings, sitios y tiendas online para profesionales y pequeños negocios, y te ayudo a ordenar cómo trabajás para que dejes de hacer todo a mano.</p><div className="sw-actions"><a className="sw-button home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a><a className="sw-button home-button home-button-secondary" href="#trabajos">Ver trabajos <ArrowDown size={18} aria-hidden /></a></div><p className="sw-support">Estrategia, UX/UI, diseño responsive e implementación dentro de un alcance claro.</p></>; return <main id="contenido-principal" tabIndex={-1}><section id="inicio" className="sw-integrated-hero" aria-labelledby="hero-title"><HeroComposition caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}>{content}</HeroComposition></section>
 <section id="servicios" className="sw-wrap sw-section" aria-labelledby="services-title"><div className="sw-head"><span className="sw-eyebrow">Servicios</span><h2 id="services-title">Elegí por dónde empezar.</h2><p>Para que tu negocio se entienda, venda online y trabaje con menos tareas manuales. Elegí lo que necesitás y contame tu caso.</p></div>
 <div className="sw-cards">{SERVICE_GROUPS.map(group => <article className="sw-card" key={group.title}><h3>{group.title}</h3><p className="sw-card-lead">{group.lead}</p><div className="sw-rows">{group.items.map(item => <ServiceRow key={item.name} name={item.name} text={item.text} project={item.project} />)}</div></article>)}</div>
 <p className="sw-aside">Si ya tenés una web o un diseño, lo revisamos y vemos qué conservar. El mantenimiento y las actualizaciones se suman como complemento, con alcance acordado por separado.</p></section>
@@ -83,4 +77,4 @@ export default function ServicesLanding({ heroVariant = "nodo", portraitFraming 
 <p className="sw-note sw-exclusions-note"><strong>Fuera del alcance inicial, salvo cotización específica:</strong> branding completo, fotografías, redacción extensa, backend personalizado, cuentas de usuario, pagos, stock, logística, CMS, integraciones complejas, campañas, SEO mensual y mantenimiento indefinido.</p></section>
 <section id="preguntas" className="sw-wrap sw-section sw-faq-layout" aria-labelledby="faq-title"><div className="sw-head"><span className="sw-eyebrow">Preguntas frecuentes</span><h2 id="faq-title">Antes de dar el primer paso.</h2></div><div className="sw-faq-list">{FAQ.map(item => <details className="sw-disclosure" key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
-<section id="contacto" className="sw-wrap sw-section sw-contact" aria-labelledby="contact-title"><div className="sw-contact-copy"><span className="sw-eyebrow">Primera consulta</span><h2 id="contact-title">Contame sobre<br />tu proyecto.</h2><p>Con tres datos ya puedo orientarte: quién sos, qué necesitás y cómo contactarte.</p><div className="sw-next"><p>Revisaré tu necesidad y el material disponible para proponerte un siguiente paso.</p></div><ContactAlternatives /></div><CommercialContact /></section></main>; }
+<section id="contacto" className="sw-wrap sw-section sw-contact" aria-labelledby="contact-title"><div className="sw-contact-copy"><span className="sw-eyebrow">Primera consulta</span><h2 id="contact-title">Contame sobre tu proyecto.</h2><p>Con tres datos ya puedo orientarte: quién sos, qué necesitás y cómo contactarte.</p><div className="sw-next"><p>Revisaré tu necesidad y el material disponible para proponerte un siguiente paso.</p></div><ContactAlternatives /></div><CommercialContact /></section></main>; }

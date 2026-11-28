@@ -25,16 +25,6 @@
 .pending-case .pending-image-trigger img{display:block;width:100%;height:auto}
 .pending-case .pending-enlarge{display:block;padding:10px 14px;font-size:12px;line-height:1.7;color:var(--text-accent);border-top:1px solid var(--border-default)}
 .pending-case :is(a,button):focus-visible{outline:2px solid var(--text-accent);outline-offset:4px}
-.pending-dialog{color:var(--text-primary);background:var(--bg-primary);border:1px solid var(--border-default);border-radius:4px;padding:20px;width:min(1440px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;overflow:auto}
-.pending-dialog::backdrop{background:rgba(8,18,20,.85)}
-.pending-dialog-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
-.pending-dialog-toolbar h3{flex:1 1 260px;font-size:18px;line-height:1.4}
-.pending-dialog-toolbar button{min-height:44px;padding:10px 14px;border:1px solid var(--border-default);border-radius:4px;font-size:14px;color:var(--text-accent);cursor:pointer}
-.pending-dialog :is(button,[tabindex]):focus-visible{outline:2px solid var(--text-accent);outline-offset:3px}
-.pending-dialog-viewport{width:100%;max-height:65dvh;overflow:auto;overscroll-behavior:contain}
-.pending-dialog-viewport img{display:block;width:auto;height:auto;max-width:100%;max-height:65dvh;margin-inline:auto}
-.pending-dialog-viewport.is-natural img{max-height:none;margin:0}
-.pending-dialog-caption{margin-top:16px;font-size:14px;line-height:1.7;color:var(--text-secondary)}
 @media(min-width:768px){.pending-case .pending-container{padding-inline:48px}}
 @media(min-width:1280px){.pending-case .pending-container{padding-inline:96px}}
 @media(max-width:1023px){.pending-case .pending-argument{grid-template-columns:1fr;gap:24px}.pending-case .pending-prose{padding-top:0}.pending-case .pending-section{gap:28px}}

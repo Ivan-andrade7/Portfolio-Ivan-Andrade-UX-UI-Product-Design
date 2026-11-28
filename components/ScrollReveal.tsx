@@ -1,0 +1,37 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * S1 · Revelado al entrar al viewport, una sola vez.
+ * Seguro por diseño: sin JavaScript, sin IntersectionObserver o con movimiento reducido
+ * no se arma nada y el contenido queda visible. Solo se arman los elementos que todavía
+ * están por debajo del viewport, así que nada visible parpadea al cargar.
+ */
+const SELECTOR = ".portfolio-home .home-section-heading, .portfolio-home .home-project";
+
+export default function ScrollReveal() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = [...document.querySelectorAll<HTMLElement>(SELECTOR)];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target as HTMLElement;
+        element.dataset.reveal = "shown";
+        observer.unobserve(element);
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    for (const element of targets) {
+      if (element.getBoundingClientRect().top < window.innerHeight) continue;
+      element.dataset.reveal = "armed";
+      observer.observe(element);
+    }
+    // Si el observer deja de responder, nada queda escondido: se muestra todo lo armado.
+    const failsafe = window.setTimeout(() => {
+      for (const element of targets) if (element.dataset.reveal === "armed") element.dataset.reveal = "shown";
+    }, 8000);
+    return () => { observer.disconnect(); window.clearTimeout(failsafe); for (const element of targets) delete element.dataset.reveal; };
+  }, []);
+  return null;
+}

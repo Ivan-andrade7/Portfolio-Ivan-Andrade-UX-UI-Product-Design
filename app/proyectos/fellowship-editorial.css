@@ -12,20 +12,8 @@
 .fellowship-case .fl-testimony{padding-block:56px;border-bottom:1px solid var(--border-default)}.fellowship-case .fl-testimony h2{font-size:26px;max-width:none}.fellowship-case blockquote{border-left:2px solid var(--text-accent);padding-left:24px;display:grid;gap:18px;font-size:16px}.fellowship-case .fl-end{max-width:76ch;width:100%;margin:20px 0;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 .fellowship-case :is(button,a,[tabindex]):not(.case-external-link):not(.case-nav-card):not(.case-back):focus-visible{outline:2px solid var(--text-accent);outline-offset:4px}
 @media(max-width:767px){.fellowship-case .fl-pair,.fellowship-case .fl-mobile-pair{grid-template-columns:1fr;gap:28px}.fellowship-case .fl-mobile-pair>figure{max-width:342px;width:100%;margin-inline:0}.fellowship-case dl{grid-template-columns:1fr;gap:20px}.fellowship-case .fl-prose{font-size:16px}.fellowship-case .fl-intro{font-size:17px}.fellowship-case th,.fellowship-case td{padding:12px 8px;font-size:13px}.fellowship-case .fl-opening{margin-top:28px}}
-.fl-dialog { --focus-ring: #93dec9; --text-primary: #eef4f3; --text-secondary: #c0cece; --text-accent: #93dec9; --border-default: #53686b; color: var(--text-primary); background: #10191c; border: 1px solid var(--border-default); border-radius: 4px; padding: 20px; width: min(1200px,calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; }
-html.light .fl-dialog { --focus-ring: #245b4e; --text-primary: #122f2c; --text-secondary: #36544f; --text-accent: #245b4e; --border-default: #899a92; background: #f5f2eb; }
-.fl-dialog::backdrop { background: rgba(8,18,20,.82); }
-.fl-dialog-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
-.fl-dialog-toolbar h3 { flex: 1 1 260px; font-size: 18px; line-height: 1.4; }
-.fl-dialog-toolbar button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-default); border-radius: 4px; font-size: 14px; color: var(--text-accent); cursor: pointer; }
-.fl-dialog-toolbar button:hover { background: var(--brand-soft); }
-.fl-dialog :is(button,[tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-.fl-dialog-viewport { width: 100%; max-height: 65dvh; overflow: auto; background: #101827; overscroll-behavior: contain; }
-.fl-dialog-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 65dvh; margin-inline: auto; }
-.fl-dialog-viewport.is-natural img { max-height: none; margin: 0; }
-.fl-dialog-caption { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
 
-@media(max-width:767px){.fl-dialog{padding:16px}}
+
 
 
 .fellowship-case .fl-preview-pan{max-width:100%;overflow:auto;overscroll-behavior-x:contain}.fellowship-case .fl-pan-hint{display:none}@media(max-width:767px){.fellowship-case .fl-wide-preview .fl-image-trigger{min-width:740px}.fellowship-case .fl-pan-hint{display:block;font-size:12px;line-height:1.7;color:var(--text-accent);margin-top:10px}}

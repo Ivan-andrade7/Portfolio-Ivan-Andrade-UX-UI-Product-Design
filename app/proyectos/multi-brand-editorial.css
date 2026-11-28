@@ -48,20 +48,8 @@
 .multi-brand-case :is(button,a,[tabindex]):focus-visible{outline:2px solid var(--text-accent);outline-offset:4px}
 @media(max-width:1023px){.multi-brand-case .mb-chain{grid-template-columns:1fr}.multi-brand-case .mb-reference{width:100%}.multi-brand-case .mb-comparison{grid-template-columns:1fr}.multi-brand-case .mb-comparison .mb-figure{width:100%}.multi-brand-case .mb-architecture{grid-template-columns:1fr}}
 @media(max-width:767px){.multi-brand-case .mb-context dl{grid-template-columns:1fr;gap:20px}.multi-brand-case .mb-context dl>div:last-child{grid-column:auto}.multi-brand-case .mb-intro{font-size:17px}.multi-brand-case .mb-prose{font-size:16px}.multi-brand-case .mb-chain{gap:28px;margin-top:28px}.multi-brand-case .mb-reference{padding:12px}.multi-brand-case th,.multi-brand-case td{padding:12px 8px;font-size:13px}.multi-brand-case .mb-comparison{gap:28px}.multi-brand-case .mb-messages{padding:18px}}
-.mb-dialog { --focus-ring: #93dec9; --text-primary: #eef4f3; --text-secondary: #c0cece; --text-accent: #93dec9; --border-default: #53686b; color: var(--text-primary); background: #10191c; border: 1px solid var(--border-default); border-radius: 4px; padding: 20px; width: min(1200px,calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; }
-html.light .mb-dialog { --focus-ring: #245b4e; --text-primary: #122f2c; --text-secondary: #36544f; --text-accent: #245b4e; --border-default: #899a92; background: #f5f2eb; }
-.mb-dialog::backdrop { background: rgba(8,18,20,.82); }
-.mb-dialog-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
-.mb-dialog-toolbar h3 { flex: 1 1 260px; font-size: 18px; line-height: 1.4; }
-.mb-dialog-toolbar button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-default); border-radius: var(--control-radius); font-size: 14px; color: var(--text-accent); cursor: pointer; }
-.mb-dialog-toolbar button:hover { background: var(--brand-soft); }
-.mb-dialog :is(button,[tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-.mb-dialog-viewport { width: 100%; max-height: 65dvh; overflow: auto; background: #101827; overscroll-behavior: contain; }
-.mb-dialog-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 65dvh; margin-inline: auto; }
-.mb-dialog-viewport.is-natural img { max-height: none; margin: 0; }
-.mb-dialog-caption { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
 
-@media(max-width:767px){.mb-dialog{padding:16px}}
+
 
 /* Section distribution is owned by case-grid.css. */
 .multi-brand-case .case-body > section > * { min-width:0; }

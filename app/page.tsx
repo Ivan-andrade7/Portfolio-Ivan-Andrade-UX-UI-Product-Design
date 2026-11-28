@@ -8,20 +8,22 @@ import Education from "@/components/Education";
 import Testimonials from "@/components/Testimonials";
 import CtaFinal from "@/components/CtaFinal";
 import Contact from "@/components/Contact";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./home.css";
 
 export default function Home() {
   return (
     <div className="portfolio-home">
       <HomeNavbar />
+      <ScrollReveal />
       <main id="contenido-principal" tabIndex={-1}>
         <Hero />
         <Projects />
+        <Testimonials />
         <About />
         <Skills />
         <Experience />
         <Education />
-        <Testimonials />
         <CtaFinal />
         <Contact />
       </main>

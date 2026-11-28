@@ -27,6 +27,7 @@ function HomeLogo() {
 export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMode?: boolean; servicesMode?: boolean }) {
   const links = servicesMode ? SERVICES_LINKS : LINKS;
   const { theme, toggle } = useTheme();
+  const [themeTouched, setThemeTouched] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -67,7 +68,7 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
       <nav className="home-desktop-nav" aria-label="Navegación principal">{links.map(link => <a key={link.href} href={navHref(link.href)} onClick={() => navigate(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}</a>)}<CrossJourneyAccess destination={servicesMode ? "portfolio" : "services"} /></nav>
       <div className="home-nav-tools">
         {!servicesMode && <span className="home-search-trigger"><CommandMenuTrigger /></span>}
-        <button type="button" onClick={toggle} className="home-icon-button" aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}>{theme === "dark" ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}</button>
+        <button type="button" onClick={() => { setThemeTouched(true); toggle(); }} className="home-icon-button" aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}><span key={theme} className="home-theme-icon" data-animate={themeTouched}>{theme === "dark" ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}</span></button>
         {!servicesMode && <a href={CV} download className="home-nav-cv"><Download size={16} aria-hidden /><span>CV</span></a>}
         <button ref={toggleRef} type="button" className="home-icon-button home-menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="home-mobile-nav" aria-label={open ? "Cerrar menú" : "Abrir menú"}>{open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}</button>
       </div>

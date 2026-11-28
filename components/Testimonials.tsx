@@ -51,17 +51,20 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = TESTIMONIALS[activeIndex];
   const move = (direction: -1 | 1) => setActiveIndex(current => (current + direction + TESTIMONIALS.length) % TESTIMONIALS.length);
 
   return (
     <section className="home-section home-container home-testimonials" aria-labelledby="testimonials-heading">
-      <div className="home-section-heading"><p className="home-kicker">06 / Recomendaciones</p><h2 id="testimonials-heading">Diseñar también es colaborar.</h2><p>Testimonios de personas con las que trabajé. Conservados con su atribución y contexto.</p></div>
+      <div className="home-section-heading"><p className="home-kicker">02 / Recomendaciones</p><h2 id="testimonials-heading">Diseñar también es colaborar.</h2><p>Testimonios de personas con las que trabajé. Conservados con su atribución y contexto.</p></div>
       <div role="region" aria-roledescription="carousel" aria-label="Recomendaciones del equipo" tabIndex={0} className="home-quote-region" onKeyDown={event => { if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); } if (event.key === "ArrowRight") { event.preventDefault(); move(1); } }}>
-        <div aria-live="polite" aria-atomic="true" className="home-quote-body">
-          <Quote size={32} aria-hidden />
-          <blockquote>{active.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</blockquote>
-          <div className="home-quote-author"><div>{active.authorUrl ? <a href={active.authorUrl} target="_blank" rel="noopener noreferrer">{active.name} ↗</a> : <strong>{active.name}</strong>}<p>{active.orgUrl ? <a href={active.orgUrl} target="_blank" rel="noopener noreferrer">{active.role}</a> : active.role}</p></div><a href={active.linkedin} target="_blank" rel="noopener noreferrer" className="home-text-link"><LinkedinIcon />{active.linkedinLabel ?? "Ver recomendación en LinkedIn"}</a></div>
+        <div aria-live="polite" className="home-quote-stack">
+          {TESTIMONIALS.map((item, index) => (
+            <div key={item.name} className="home-quote-body" data-active={activeIndex === index} aria-hidden={activeIndex !== index} inert={activeIndex !== index}>
+            <Quote size={32} aria-hidden />
+            <blockquote>{item.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</blockquote>
+            <div className="home-quote-author"><div>{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{item.name} ↗</a> : <strong>{item.name}</strong>}<p>{item.orgUrl ? <a href={item.orgUrl} target="_blank" rel="noopener noreferrer">{item.role}</a> : item.role}</p></div><a href={item.linkedin} target="_blank" rel="noopener noreferrer" className="home-text-link"><LinkedinIcon />{item.linkedinLabel ?? "Ver recomendación en LinkedIn"}</a></div>
+            </div>
+          ))}
         </div>
         <div className="home-quote-controls">
           <div role="group" aria-label="Seleccionar recomendación">{TESTIMONIALS.map((item, i) => <button key={item.name} type="button" aria-label={`Mostrar recomendación de ${item.name}`} aria-pressed={activeIndex === i} onClick={() => setActiveIndex(i)}>{String(i + 1).padStart(2, "0")}</button>)}</div>

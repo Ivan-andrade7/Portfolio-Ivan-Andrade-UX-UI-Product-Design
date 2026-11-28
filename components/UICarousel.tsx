@@ -1,162 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, Info, Maximize2, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { Info, Maximize2 } from "lucide-react";
 import type { Screen } from "@/lib/cases";
 import ResilientImage from "@/components/ResilientImage";
-
-// Lightbox — modal de ampliación sin dependencias externas.
-// Cierre: Escape, click en el fondo o botón visible. Foco: entra al abrir, se atrapa con Tab,
-// vuelve al disparador al cerrar. Scroll lock compensando el ancho de la scrollbar (evita layout shift).
-function Lightbox({
-  screens,
-  idx,
-  title,
-  total,
-  onClose,
-  onPrev,
-  onNext,
-}: {
-  screens: Screen[];
-  idx: number;
-  title: string;
-  total: number;
-  onClose: () => void;
-  onPrev: () => void;
-  onNext: () => void;
-}) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-    document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
-    closeBtnRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-    };
-  }, []);
-
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key === "ArrowLeft") {
-        onPrev();
-        return;
-      }
-      if (e.key === "ArrowRight") {
-        onNext();
-        return;
-      }
-      if (e.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button, [tabindex]:not([tabindex='-1'])");
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, onPrev, onNext]);
-
-  return createPortal(
-    <div
-      ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${title} — pantalla ${idx + 1} de ${total}, ampliada`}
-      className="case-lightbox fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10"
-      style={{ background: "rgba(2, 6, 23, 0.92)" }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <button
-        ref={closeBtnRef}
-        type="button"
-        onClick={onClose}
-        aria-label="Cerrar ampliación"
-        className="absolute top-4 right-4 md:top-6 md:right-6 flex items-center justify-center size-10 portfolio-action text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:shadow-[0_0_0_4px_var(--focus-ring)]"
-      >
-        <X size={20} />
-      </button>
-
-      {idx > 0 && (
-        <button
-          type="button"
-          onClick={onPrev}
-          aria-label="Pantalla anterior"
-          className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 flex items-center justify-center size-10 portfolio-action text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:shadow-[0_0_0_4px_var(--focus-ring)]"
-        >
-          <ChevronLeft size={20} />
-        </button>
-      )}
-      {idx < total - 1 && (
-        <button
-          type="button"
-          onClick={onNext}
-          aria-label="Pantalla siguiente"
-          className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 flex items-center justify-center size-10 portfolio-action text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:shadow-[0_0_0_4px_var(--focus-ring)]"
-        >
-          <ChevronRight size={20} />
-        </button>
-      )}
-
-      {/* En el lightbox siempre se ve la imagen COMPLETA (nunca el recorte del escenario principal).
-          Horizontal: object-contain clásico, cabe entera en el viewport.
-          Vertical/extremadamente larga: se respeta su proporción real a ancho completo y,
-          si no entra en alto, el contenedor scrollea verticalmente en vez de achicarla hasta ilegible. */}
-      {screens[idx].height > screens[idx].width ? (
-        <div
-          className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-lg"
-          tabIndex={0}
-          role="region"
-          aria-label="Imagen completa; desplazable con el teclado"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <ResilientImage
-            src={screens[idx].src}
-            alt={`${title} — pantalla ${idx + 1} ampliada`}
-            width={screens[idx].width}
-            height={screens[idx].height}
-            className="w-full h-auto"
-            sizes="(max-width: 768px) 100vw, 768px"
-          />
-        </div>
-      ) : (
-        <div className="relative w-full h-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-          <ResilientImage
-            src={screens[idx].src}
-            alt={`${title} — pantalla ${idx + 1} ampliada`}
-            fill
-            className="object-contain"
-            sizes="100vw"
-          />
-        </div>
-      )}
-
-      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm font-semibold text-white/80 whitespace-nowrap">
-        {String(idx + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-      </span>
-    </div>,
-    document.body
-  );
-}
+import CaseLightbox from "@/components/CaseLightbox";
 
 export default function UICarousel({
   screens,
@@ -270,20 +118,15 @@ export default function UICarousel({
         </div>
       )}
 
-      {lightboxOpen && (
-        <Lightbox
-          screens={screens}
-          idx={idx}
-          title={title}
-          total={total}
-          onClose={() => {
-            setLightboxOpen(false);
-            expandBtnRef.current?.focus();
-          }}
-          onPrev={() => setIdx((i) => Math.max(0, i - 1))}
-          onNext={() => setIdx((i) => Math.min(total - 1, i + 1))}
-        />
-      )}
+      <CaseLightbox
+        open={lightboxOpen}
+        onClose={() => { setLightboxOpen(false); expandBtnRef.current?.focus(); }}
+        asset={{ src: screens[idx].src, width: screens[idx].width, height: screens[idx].height, title: `${title} — pantalla ${idx + 1} de ${total}`, alt: `${title} — pantalla ${idx + 1} ampliada` }}
+        position={{ index: idx, total }}
+        onPrev={() => setIdx((i) => Math.max(0, i - 1))}
+        onNext={() => setIdx((i) => Math.min(total - 1, i + 1))}
+        unoptimized={false}
+      />
 
       {/* Bloque 2 — flujo: tres pantallas alineadas para explicar una secuencia. */}
       {flowScreens.length > 0 && (

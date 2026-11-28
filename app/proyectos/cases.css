@@ -1,8 +1,6 @@
 /* Each editorial boundary has one visible divider and one owner: the outgoing
    section (or hero/testimony). Navigation cards do not repeat that boundary. */
 /* Case presentation shares Home tokens; project artwork retains its own identity. */
-.portfolio-case { --focus-ring: #93dec9; --overlay-card: #10191c; }
-html.light .portfolio-case { --focus-ring: #245b4e; --overlay-card: #f5f2eb; }
 .portfolio-case .case-main { min-width: 0; background: var(--bg-primary); }
 .portfolio-case .case-hero { padding-block: 32px 64px; border-bottom: 1px solid var(--border-default); }
 .portfolio-case .case-back { padding-inline: 0; border-radius: var(--control-radius); font-size: 13px; color: var(--text-secondary); }
@@ -47,8 +45,8 @@ html.light .portfolio-case { --focus-ring: #245b4e; --overlay-card: #f5f2eb; }
 .portfolio-case .case-body [role="note"] { border-radius: 4px; font-size: 14px; }
 .portfolio-case .case-nav-card { border: 0; background: transparent; border-radius: 0; padding: 24px 0; }
 /* A fine line and text color provide feedback without filling the link surface. */
-.portfolio-case .case-nav-card { transition: box-shadow 160ms ease; }
-.portfolio-case .case-nav-card p:first-child { transition: color 160ms ease; }
+.portfolio-case .case-nav-card { transition: box-shadow var(--motion-duration-feedback) var(--motion-easing-default); }
+.portfolio-case .case-nav-card p:first-child { transition: color var(--motion-duration-feedback) var(--motion-easing-default); }
 @media (hover: hover) and (pointer: fine) {
   .portfolio-case .case-nav-card:hover { background: transparent; box-shadow: inset 0 1px 0 var(--text-accent); }
   .portfolio-case .case-nav-card:hover p:first-child { color: var(--text-accent); }
@@ -73,9 +71,6 @@ html.light .portfolio-case { --focus-ring: #245b4e; --overlay-card: #f5f2eb; }
 .portfolio-case .case-nodo-hero > div > p:not(.case-subtitle) { max-width: 70ch; }
 .portfolio-case .case-nodo-hero > dl dt { font-family: var(--font-mono); font-size: 11px; }
 .portfolio-case .case-nodo-hero > dl dd { font-size: 14px; }
-.case-lightbox { --focus-ring: #93dec9; background: rgba(16,25,28,.96) !important; }
-.case-lightbox button { width: 44px; height: 44px; border-radius: var(--control-radius); }
-.case-lightbox button:focus-visible { outline: 2px solid #93dec9; outline-offset: 4px; box-shadow: none; }
 @media (max-width: 1100px) {
   .portfolio-case .case-hero-layout { gap: 36px; }
 }
@@ -94,5 +89,29 @@ html.light .portfolio-case { --focus-ring: #245b4e; --overlay-card: #f5f2eb; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-case .case-gallery img { transform: none !important; }
-  .case-lightbox *, .case-lightbox *::before, .case-lightbox *::after { animation: none !important; transition: none !important; }
+
 }
+
+/* Visor único de imágenes de los casos (CaseLightbox). Solo tokens. */
+.case-dialog { color: var(--text-primary); background: var(--overlay-card); border: 1px solid var(--border-default); border-radius: var(--control-radius); padding: 20px; width: min(1320px, calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; }
+.case-dialog::backdrop { background: var(--overlay-scrim); }
+.case-dialog-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.case-dialog-toolbar h3 { flex: 1 1 260px; font-size: 18px; line-height: 1.4; }
+.case-dialog-toolbar button { min-height: 44px; min-width: 44px; padding: 10px 14px; border: 1px solid var(--border-default); border-radius: var(--control-radius); font-size: 14px; color: var(--text-accent); cursor: pointer; transition: background-color var(--motion-duration-feedback) var(--motion-easing-default); }
+.case-dialog-toolbar button:hover:not(:disabled) { background: var(--brand-soft); }
+.case-dialog-toolbar button:disabled { color: var(--text-tertiary); cursor: not-allowed; }
+.case-dialog-counter { font: 14px/1 var(--font-mono); color: var(--text-secondary); }
+.case-dialog :is(button, [tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.case-dialog-viewport { width: 100%; max-height: 65dvh; overflow: auto; background: var(--bg-secondary); overscroll-behavior: contain; }
+.case-dialog-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 65dvh; margin-inline: auto; }
+.case-dialog-viewport.is-natural img { max-height: none; margin: 0; }
+.case-dialog-caption { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+@media (max-width: 767px) { .case-dialog { padding: 16px; } }
+
+/* Contexto y alcance común a los 7 casos */
+.portfolio-case .case-context { padding-block: 32px; border-block: 1px solid var(--border-default); }
+.portfolio-case .case-context h2 { font-size: 13px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-accent); margin-bottom: 20px; }
+.portfolio-case .case-context dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; }
+.portfolio-case .case-context dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 4px; }
+.portfolio-case .case-context dd { font-size: 15px; line-height: 1.6; color: var(--text-primary); }
+@media (max-width: 767px) { .portfolio-case .case-context dl { grid-template-columns: 1fr; } }

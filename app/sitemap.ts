@@ -1,31 +1,19 @@
 import type { MetadataRoute } from "next";
-import { CASES } from "@/lib/cases";
+import { CASE_META } from "@/lib/case-meta";
 
 const BASE_URL = "https://portfolio-ivan-andrade-ux-ui-produc.vercel.app";
-const LAST_MODIFIED = new Date("2026-10-08T00:00:00-03:00");
+// Se evalúa en cada build: refleja el último despliegue en lugar de una fecha fija.
+const LAST_MODIFIED = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const caseUrls = CASES.filter((c) => c.published !== false).map((c) => ({
-    url: `${BASE_URL}/proyectos/${c.slug}`,
-    lastModified: LAST_MODIFIED,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
   return [
-    {
-      url: BASE_URL,
+    { url: BASE_URL, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 1 },
+    { url: `${BASE_URL}/servicios-web`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
+    ...CASE_META.map(({ slug }) => ({
+      url: `${BASE_URL}/proyectos/${slug}`,
       lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    { url: `${BASE_URL}/servicios-web` },
-    ...caseUrls,
-    {
-      url: `${BASE_URL}/proyectos/nodo`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.8,
-    },
+    })),
   ];
 }

@@ -1,3 +1,4 @@
+import CaseContext from "@/components/CaseContext";
 import { getCaseNavigation } from "@/lib/case-navigation";
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
@@ -88,6 +89,7 @@ export default function NodoCasePage() {
               ].map(([label, value]) => <div key={label}><dt className="mb-2 text-sm text-[var(--text-tertiary)]">{label}</dt><dd className="text-base text-[var(--text-primary)]">{value}</dd></div>)}
             </dl>
           </header>
+<CaseContext slug="nodo" />
 
           <section className="flex flex-col gap-6 py-16 border-b border-[var(--border-default)]">
             <SectionHeader eyebrow="01 · El desafío" heading="Dar contexto, no sólo mostrar imágenes" />

@@ -1,12 +1,13 @@
+import CaseContext from "@/components/CaseContext";
 import { getCaseNavigation } from "@/lib/case-navigation";
 import CasePresentation from "@/components/CasePresentation";
 import { BackToPortfolio, CaseExternalLink, CaseNavigation } from "@/components/CaseStudyUI";
-import FellowshipEvidence from "@/components/FellowshipEvidence";
+import CaseEvidence from "@/components/CaseEvidence";
 import copy from "@/lib/fellowship-editorial.json";
 import assets from "@/lib/fellowship-assets.json";
 const figma="https://www.figma.com/design/amDM45xs0St1MQU40tfl0f/";
 function Source({node,children="Fuente · Figma"}:{node:string;children?:React.ReactNode}) {return <a className="fl-source" href={`${figma}?node-id=${node.replace(":","-")}`} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (abre en otra pestaña)</span> ↗</a>}
-function Figure({name,label,caption}:{name:keyof typeof assets;label:string;caption:string}) { const a=assets[name];const id=`fl-${name}-caption`;return <figure className="fl-figure"><h3>{label}</h3><div className={`fl-preview-pan ${["wireframe01","wireframe02","diferencial"].includes(name)?"fl-wide-preview":""}`} tabIndex={0} role="region" aria-label={["procesoDesktop","formularioDesktop"].includes(name)?`Composición completa de ${label}`:`Vista de ${label}; desplazable horizontalmente en pantallas estrechas`}><FellowshipEvidence asset={a} caption={caption} describedBy={id}/></div>{["wireframe01","wireframe02","diferencial"].includes(name)&&<p className="fl-pan-hint">Desplazá la imagen lateralmente o abrila para verla completa.</p>}<figcaption id={id}>{caption} <Source node={a.node}/></figcaption></figure> }
+function Figure({name,label,caption}:{name:keyof typeof assets;label:string;caption:string}) { const a=assets[name];const id=`fl-${name}-caption`;return <figure className="fl-figure"><h3>{label}</h3><div className={`fl-preview-pan ${["wireframe01","wireframe02","diferencial"].includes(name)?"fl-wide-preview":""}`} tabIndex={0} role="region" aria-label={["procesoDesktop","formularioDesktop"].includes(name)?`Composición completa de ${label}`:`Vista de ${label}; desplazable horizontalmente en pantallas estrechas`}><CaseEvidence variant="fl" asset={a} caption={caption} describedBy={id}/></div>{["wireframe01","wireframe02","diferencial"].includes(name)&&<p className="fl-pan-hint">Desplazá la imagen lateralmente o abrila para verla completa.</p>}<figcaption id={id}>{caption} <Source node={a.node}/></figcaption></figure> }
 function Prose({index,from=0,to}:{index:number;from?:number;to?:number}) {return <div className="fl-prose">{copy.sections[index].paragraphs.slice(from,to).map(p=><p key={p}>{p}</p>)}</div>}
 function Heading({index}:{index:number}) {return <h2 id={`fl-heading-${index}`}>{copy.sections[index].heading}</h2>}
 const wireCaption="Dos iteraciones conservadas de la apertura de Empresas: cambia la navegación y el peso de la representación de producto. Trabajé la revisión de estructura; el wireframe inicial se conserva como referencia.";
@@ -14,6 +15,7 @@ const processCaption="El mismo proceso conserva su secuencia en cuatro columnas 
 const formCaption="Formulario diseñado para requerimientos de talento: rol y fecha comparten fila en desktop y se apilan en mobile. El formulario pertenece a la entrega de diseño; la web publicada ofrece contacto por WhatsApp.";
 export default function FellowshipCase(){ return <main id="contenido-principal" tabIndex={-1} className="case-main fellowship-case">
 <header id="inicio" className="case-hero home-container"><BackToPortfolio/><div className="fl-opening-with-cover"><div className="fl-opening"><h1>{copy.title}</h1><p className="fl-intro">{copy.intro}</p><div className="case-project-links"><CaseExternalLink href="https://www.nocountry.tech/para-empresas/contratar/">Ver web publicada ↗</CaseExternalLink><CaseExternalLink href={`${figma}?node-id=166-368`}>Ver diseño de la landing Empresas ↗</CaseExternalLink></div></div><CasePresentation project="fellowship" alt="Landing Empresas de No Country: regiones de apertura desktop y mobile de mi diseño" /></div></header>
+<CaseContext slug="fellowship" />
 <article className="case-body home-container" aria-label="Diseño web Fellowship para No Country">
 <section className="fl-context" aria-labelledby="fl-context-heading"><h2 id="fl-context-heading">Contexto y alcance</h2><dl>{copy.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><p className="fl-scope">{copy.scope}</p></section>
 <section aria-labelledby="fl-heading-0"><div className="fl-argument"><Heading index={0}/><Prose index={0}/></div></section>
