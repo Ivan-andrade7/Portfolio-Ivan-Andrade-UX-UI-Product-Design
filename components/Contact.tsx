@@ -98,11 +98,13 @@ function LinksColumn() {
         {CONTACT_LINKS.map(({ label, href, Icon }) => (
           <a
             key={href}
+            data-spotlight
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             className="group flex items-center gap-2 px-4 py-3 portfolio-action bg-[var(--bg-secondary)] border border-[var(--border-default)] hover:border-[var(--border-interactive)] transition-colors no-underline"
           >
+            <span className="spot-ring" aria-hidden="true"><span className="spot-light" /></span>
             <span className="text-[var(--text-accent)] shrink-0"><Icon /></span>
             <span className="text-[var(--text-secondary)] group-hover:text-[var(--text-accent)] text-[14px] font-semibold leading-5 flex-1 min-w-0 truncate transition-colors">
               {label}

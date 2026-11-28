@@ -9,6 +9,7 @@ import Testimonials from "@/components/Testimonials";
 import CtaFinal from "@/components/CtaFinal";
 import Contact from "@/components/Contact";
 import ScrollReveal from "@/components/ScrollReveal";
+import PointerSpotlight from "@/components/PointerSpotlight";
 import "./home.css";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
     <div className="portfolio-home">
       <HomeNavbar />
       <ScrollReveal />
+      <PointerSpotlight />
       <main id="contenido-principal" tabIndex={-1}>
         <Hero />
         <Projects />

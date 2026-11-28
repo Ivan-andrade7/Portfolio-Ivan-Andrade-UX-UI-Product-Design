@@ -30,6 +30,8 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
   const [themeTouched, setThemeTouched] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [hovered, setHovered] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -48,6 +50,30 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
     if (open) panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
   }, [open]);
 
+  // Indicador deslizante (M4): una sola barra que viaja al ítem con hover/foco o, si no hay, al activo.
+  // Se mide el ítem y se publican --nav-x / --nav-w; la barra solo usa transform.
+  const indicatorTarget = hovered ?? active;
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const place = () => {
+      const link = indicatorTarget ? nav.querySelector<HTMLElement>(`a[data-nav-href="${indicatorTarget}"]`) : null;
+      if (!link || nav.offsetParent === null) { delete nav.dataset.indicator; return; }
+      nav.style.setProperty("--nav-x", `${link.offsetLeft}px`);
+      nav.style.setProperty("--nav-w", String(link.offsetWidth));
+      if (!nav.dataset.indicator) {
+        nav.dataset.indicator = "on";
+        // La primera colocación no se anima: la transición se habilita dos cuadros después.
+        requestAnimationFrame(() => requestAnimationFrame(() => { nav.dataset.indicatorReady = ""; }));
+      }
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(nav);
+    void document.fonts?.ready.then(place);
+    return () => observer.disconnect();
+  }, [indicatorTarget, servicesMode]);
+
   function navHref(href: string) { return caseMode && href.startsWith("#") ? `${servicesMode ? "/servicios-web" : "/"}${href}` : href; }
   function close() { setOpen(false); toggleRef.current?.focus(); }
   function navigate(href: string) {
@@ -65,7 +91,7 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
     {!servicesMode && <CommandMenu />}
     <div className="home-container home-navbar">
       <Link href="/" aria-label="Iván Andrade · Inicio"><HomeLogo /></Link>
-      <nav className="home-desktop-nav" aria-label="Navegación principal">{links.map(link => <a key={link.href} href={navHref(link.href)} onClick={() => navigate(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}</a>)}<CrossJourneyAccess destination={servicesMode ? "portfolio" : "services"} /></nav>
+      <nav ref={navRef} className="home-desktop-nav" aria-label="Navegación principal" onPointerLeave={() => setHovered(null)} onBlur={() => setHovered(null)}>{links.map(link => <a key={link.href} href={navHref(link.href)} data-nav-href={link.href} onClick={() => navigate(link.href)} onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(link.href); }} onFocus={() => setHovered(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}</a>)}<span className="home-nav-indicator" aria-hidden="true" /><CrossJourneyAccess destination={servicesMode ? "portfolio" : "services"} /></nav>
       <div className="home-nav-tools">
         {!servicesMode && <span className="home-search-trigger"><CommandMenuTrigger /></span>}
         <button type="button" onClick={() => { setThemeTouched(true); toggle(); }} className="home-icon-button" aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}><span key={theme} className="home-theme-icon" data-animate={themeTouched}>{theme === "dark" ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}</span></button>
@@ -73,9 +99,11 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
         <button ref={toggleRef} type="button" className="home-icon-button home-menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="home-mobile-nav" aria-label={open ? "Cerrar menú" : "Abrir menú"}>{open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}</button>
       </div>
     </div>
-    <div ref={panelRef} id="home-mobile-nav" className="home-mobile-nav home-container" hidden={!open}>
+    <div ref={panelRef} id="home-mobile-nav" className="home-mobile-panel" data-state={open ? "open" : "closed"} inert={!open}>
+     <div className="home-mobile-nav home-container">
       <nav aria-label="Navegación móvil">{links.map(link => <a key={link.href} href={navHref(link.href)} onClick={() => navigate(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}<ArrowUpRight size={18} aria-hidden /></a>)}<CrossJourneyAccess destination={servicesMode ? "portfolio" : "services"} compact onNavigate={() => setOpen(false)} /></nav>
       {!servicesMode && <a href={CV} download className="home-text-link">Descargar CV <Download size={16} aria-hidden /></a>}
+     </div>
     </div>
   </header>;
 }

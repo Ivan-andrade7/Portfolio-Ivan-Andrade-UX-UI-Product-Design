@@ -15,9 +15,12 @@ export default function ScrollReveal() {
     if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const targets = [...document.querySelectorAll<HTMLElement>(SELECTOR)];
     const observer = new IntersectionObserver((entries) => {
+      let order = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const element = entry.target as HTMLElement;
+        // Escalonado: los que entran juntos (p. ej. dos cards de una fila) llegan con un desfase corto.
+        element.style.setProperty("--reveal-index", String(Math.min(order++, 3)));
         element.dataset.reveal = "shown";
         observer.unobserve(element);
       }

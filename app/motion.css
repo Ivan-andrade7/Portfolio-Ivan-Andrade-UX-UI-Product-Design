@@ -1,80 +1,163 @@
-/* Capas de microinteracción (Bloque 4, 28/11/2026). Fuente: motion.json.
+/* Capas de microinteracción (Bloque 4 + pase visual-polish-v2, 28/11/2026). Fuente: motion.json.
    Solo tokens semantic.motion.*; solo transform, opacity y clip-path (más el color/fondo
    que Iván aceptó como excepción en hover y cambio de tema). Sin transiciones globales.
-   Regla de base: todo es visible por defecto; la animación se suma, no esconde contenido. */
+   Regla de base: todo es visible por defecto; la animación se suma, no esconde contenido.
+   Entradas y paneles: --motion-easing-expressive. Salidas: más cortas que las entradas. */
 
-/* ── E1 · Entrada del Hero: kicker, titular, intro, botón, en ese orden ── */
-@keyframes motion-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes motion-rise { from { opacity: 0; transform: translateY(var(--motion-distance-rise)); } }
 @keyframes motion-fade { from { opacity: 0; } }
-@keyframes motion-portrait { from { opacity: 0; clip-path: inset(0 0 0 12%); } }
+@keyframes motion-fade-out { to { opacity: 0; } }
+@keyframes motion-panel { from { opacity: 0; clip-path: inset(0 0 100% 0); } }
+@keyframes motion-panel-out { to { opacity: 0; clip-path: inset(0 0 100% 0); } }
+@keyframes motion-portrait { from { clip-path: inset(0 0 0 12%); } }
+@keyframes motion-portrait-settle { from { transform: scale(1.04); } }
+@keyframes motion-rule { from { clip-path: inset(0 100% 0 0); } }
+@keyframes motion-icon-swap { from { opacity: 0; transform: rotate(-45deg) scale(.85); } }
 
-.portfolio-home .home-hero-content > * {
-  animation: motion-rise var(--motion-duration-transition) var(--motion-easing-default) backwards;
+/* ── E1 · Entrada del Hero y de las cabeceras de caso: cada pieza entra en cascada ── */
+.portfolio-home .home-hero-content > *,
+.portfolio-case .case-hero-copy > * {
+  animation: motion-rise var(--motion-duration-entrance) var(--motion-easing-expressive) backwards;
 }
-.portfolio-home .home-hero-content > :nth-child(2) { animation-delay: var(--motion-duration-feedback); }
-.portfolio-home .home-hero-content > :nth-child(3) { animation-delay: calc(var(--motion-duration-feedback) * 2); }
-.portfolio-home .home-hero-content > :nth-child(4) { animation-delay: calc(var(--motion-duration-feedback) * 3); }
-.portfolio-home .home-hero-content > :nth-child(5) { animation-delay: calc(var(--motion-duration-feedback) * 4); }
+.portfolio-home .home-hero-content > :nth-child(2), .portfolio-case .case-hero-copy > :nth-child(2) { animation-delay: var(--motion-stagger); }
+.portfolio-home .home-hero-content > :nth-child(3), .portfolio-case .case-hero-copy > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+.portfolio-home .home-hero-content > :nth-child(4), .portfolio-case .case-hero-copy > :nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+.portfolio-home .home-hero-content > :nth-child(5), .portfolio-case .case-hero-copy > :nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+.portfolio-case .case-hero-media { animation: motion-fade var(--motion-duration-entrance) var(--motion-easing-expressive) calc(var(--motion-stagger) * 2) backwards; }
 
-/* ── E2 · Retrato del Hero: después del titular, se descubre de derecha a izquierda ── */
+/* ── E2 · Retrato del Hero: se descubre de derecha a izquierda y se asienta (1.04 → 1).
+   No anima opacidad: el retrato está visible desde el primer cuadro, para no demorar el LCP. ── */
 .portfolio-home .home-hero-stage .home-portrait-image {
-  animation: motion-portrait var(--motion-duration-transition) var(--motion-easing-default) calc(var(--motion-duration-feedback) * 2) backwards;
+  animation: motion-portrait var(--motion-duration-entrance) var(--motion-easing-expressive) calc(var(--motion-stagger) * 2) backwards;
+}
+.portfolio-home .home-hero-stage .home-portrait-image img {
+  transform-origin: 65% 45%;
+  animation: motion-portrait-settle var(--motion-duration-entrance) var(--motion-easing-expressive) calc(var(--motion-stagger) * 2) backwards;
+}
+/* Parallax mínimo: solo donde existe animation-timeline; si no, el retrato queda quieto. */
+@supports (animation-timeline: scroll()) {
+  @keyframes motion-drift { to { transform: translateY(var(--motion-distance-rise)); } }
+  .portfolio-home .home-hero-stage .home-portrait { animation: motion-drift linear both; animation-timeline: scroll(root block); animation-range: 0 60vh; }
+}
+
+/* Subrayado que se dibuja bajo la palabra en cursiva del titular, después de la cascada */
+.portfolio-home .home-hero h1 em { position: relative; display: inline-block; }
+.portfolio-home .home-hero h1 em::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: 1px; background: var(--text-accent);
+  animation: motion-rule var(--motion-duration-entrance) var(--motion-easing-expressive) calc(var(--motion-stagger) * 8) backwards;
 }
 
 /* ── S1 · Revelado al entrar al viewport (lo arma ScrollReveal; sin JS todo queda visible) ── */
-.portfolio-home [data-reveal="armed"] { opacity: 0; transform: translateY(12px); }
+.portfolio-home [data-reveal="armed"] { opacity: 0; transform: translateY(var(--motion-distance-rise)); }
 .portfolio-home [data-reveal="shown"] {
   opacity: 1; transform: none;
-  transition: opacity var(--motion-duration-transition) var(--motion-easing-default), transform var(--motion-duration-transition) var(--motion-easing-default);
+  transition: opacity var(--motion-duration-transition) var(--motion-easing-default), transform var(--motion-duration-entrance) var(--motion-easing-expressive);
+  transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
 }
 
-/* ── M1 · Botones y enlaces de acción: elevación mínima y flecha que se mueve ── */
+/* ── M1 · Botones y enlaces de acción: elevación mínima, presión y flecha que se mueve ── */
 .portfolio-home :is(a, button).home-button, .portfolio-home .home-text-link svg, .portfolio-home .home-button svg { transition-property: transform, background-color; transition-duration: var(--motion-duration-feedback); transition-timing-function: var(--motion-easing-default); }
 .portfolio-home .home-text-link svg, .portfolio-home .home-button svg { transition-property: transform; }
 .portfolio-home .home-button:is(:hover, :focus-visible) { transform: translateY(-1px); }
-.portfolio-home .home-button:active { transform: translateY(1px); }
+.portfolio-home :is(a, button).home-button:active { transform: translateY(1px) scale(.98); }
 .portfolio-home .home-button:is(:hover, :focus-visible) .lucide-arrow-down { transform: translateY(2px); }
 .portfolio-home :is(.home-button, .home-text-link):is(:hover, :focus-visible) :is(.lucide-arrow-right, .lucide-arrow-up-right) { transform: translateX(2px); }
+/* Botón secundario: el relleno entra desde la izquierda (clip-path); sale más rápido de lo que entra */
+.portfolio-home .home-button-secondary { position: relative; isolation: isolate; overflow: hidden; }
+.portfolio-home .home-button-secondary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brand-soft); clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--motion-duration-exit) var(--motion-easing-exit);
+}
+.portfolio-home .home-button-secondary:is(:hover, :focus-visible)::before {
+  clip-path: inset(0); transition: clip-path var(--motion-duration-transition) var(--motion-easing-expressive);
+}
 
 /* ── M3 · Ícono del botón de tema: aparece girando apenas, solo tras un clic ── */
-@keyframes motion-icon-swap { from { opacity: 0; transform: rotate(-45deg) scale(.85); } }
 .portfolio-home .home-theme-icon { display: inline-flex; }
 .portfolio-home .home-theme-icon[data-animate="true"] { animation: motion-icon-swap var(--motion-duration-feedback) var(--motion-easing-default); }
 
-/* ── M4 · Indicador de sección activa: barra que crece desde la izquierda ── */
-.portfolio-home .home-desktop-nav > a { position: relative; }
+/* ── M4 · Indicador de sección activa: una sola barra que se desliza entre ítems (resorte).
+   HomeNavbar mide el ítem y publica --nav-x / --nav-w; la barra solo usa transform. ── */
+.portfolio-home .home-desktop-nav { position: relative; }
 .portfolio-home .home-desktop-nav > a:hover, .portfolio-home .home-desktop-nav > a[aria-current] { text-decoration: none; }
-.portfolio-home .home-desktop-nav > a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--text-accent);
-  transform: scaleX(0); transform-origin: left center;
-  transition: transform var(--motion-duration-feedback) var(--motion-easing-default);
+.portfolio-home .home-nav-indicator {
+  position: absolute; left: 0; bottom: 8px; width: 1px; height: 2px; background: var(--text-accent); pointer-events: none;
+  transform-origin: left center; transform: translateX(var(--nav-x, 0px)) scaleX(var(--nav-w, 0)); opacity: 0;
 }
-.portfolio-home .home-desktop-nav > a:hover::after, .portfolio-home .home-desktop-nav > a[aria-current]::after { transform: scaleX(1); }
+.portfolio-home .home-desktop-nav[data-indicator="on"] .home-nav-indicator { opacity: 1; }
+.portfolio-home .home-desktop-nav[data-indicator-ready] .home-nav-indicator {
+  transition: transform var(--motion-duration-transition) var(--motion-easing-spring), opacity var(--motion-duration-feedback) var(--motion-easing-default);
+}
 
-/* ── L1 · Menú móvil y buscador: el panel se abre desde arriba, hacia donde está su botón ── */
-@keyframes motion-panel { from { opacity: 0; clip-path: inset(0 0 100% 0); } }
-.portfolio-home .home-mobile-nav:not([hidden]) { animation: motion-panel var(--motion-duration-transition) var(--motion-easing-default); }
-.command-overlay { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default); }
-.command-overlay .command-dialog { animation: motion-panel var(--motion-duration-transition) var(--motion-easing-default); }
+/* ── L1 · Menú móvil: panel superpuesto bajo la cabecera; abre desde arriba y cierra en
+   menos tiempo. Siempre montado: el estado es data-state + inert (sin desmontar). ── */
+.portfolio-home .home-mobile-panel {
+  position: absolute; top: 100%; left: 0; right: 0; display: none; background: var(--bg-primary); border-bottom: 1px solid var(--border-default);
+  opacity: 0; clip-path: inset(0 0 100% 0); pointer-events: none;
+  transition: opacity var(--motion-duration-exit) var(--motion-easing-exit), clip-path var(--motion-duration-exit) var(--motion-easing-exit);
+}
+@media (max-width: 1200px) { .portfolio-home .home-mobile-panel { display: block; } }
+.portfolio-home .home-mobile-panel[data-state="open"] {
+  opacity: 1; clip-path: inset(0); pointer-events: auto;
+  transition: opacity var(--motion-duration-transition) var(--motion-easing-default), clip-path var(--motion-duration-entrance) var(--motion-easing-expressive);
+}
 
-/* ── L2 · Carrusel de testimonios: fundido con desplazamiento corto; interrumpible ── */
+/* ── L1 · Buscador (Ctrl/⌘+K): abre desde arriba; al cerrar el panel y el fondo salen en 160 ms ── */
+.command-overlay[data-state="open"] { animation: motion-fade var(--motion-duration-transition) var(--motion-easing-default); }
+.command-overlay[data-state="open"] .command-dialog { animation: motion-panel var(--motion-duration-entrance) var(--motion-easing-expressive); }
+.command-overlay[data-state="closed"] { animation: motion-fade-out var(--motion-duration-exit) var(--motion-easing-exit) forwards; pointer-events: none; }
+.command-overlay[data-state="closed"] .command-dialog { animation: motion-panel-out var(--motion-duration-exit) var(--motion-easing-exit) forwards; }
+
+/* ── L2 · Testimonios: el entrante llega desde el lado del avance; el saliente se va hacia el
+   otro, más rápido. Transiciones (no keyframes): se pueden interrumpir a mitad de camino. ── */
 .portfolio-home .home-quote-stack > .home-quote-body {
-  opacity: 0; transform: translateY(8px); pointer-events: none;
-  transition: opacity var(--motion-duration-transition) var(--motion-easing-default), transform var(--motion-duration-transition) var(--motion-easing-default);
+  opacity: 0; transform: translateX(var(--quote-shift, var(--motion-distance-slide))); pointer-events: none;
+  transition: opacity var(--motion-duration-exit) var(--motion-easing-exit), transform var(--motion-duration-exit) var(--motion-easing-exit);
 }
+.portfolio-home .home-quote-stack > .home-quote-body[data-side="left"] { --quote-shift: calc(var(--motion-distance-slide) * -1); }
 .portfolio-home .home-quote-stack > .home-quote-body[data-active="true"] {
   opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity var(--motion-duration-transition) var(--motion-easing-default), transform var(--motion-duration-entrance) var(--motion-easing-expressive);
 }
+/* Fase de preparación: los inactivos se acomodan en su lado sin animar */
+.portfolio-home .home-quote-stack[data-prep] > .home-quote-body:not([data-active="true"]) { transition: none; }
 
-/* ── Movimiento reducido: sin desplazamientos ni escalas ni recortes; fundido corto o estado final ── */
+/* ── Visor de casos (<dialog>): entra con @starting-style; sale con data-closing (lo pone CaseLightbox) ── */
+.case-dialog { opacity: 1; transform: none; transition: opacity var(--motion-duration-transition) var(--motion-easing-default), transform var(--motion-duration-entrance) var(--motion-easing-expressive); }
+@starting-style { .case-dialog[open] { opacity: 0; transform: translateY(var(--motion-distance-rise)); } }
+.case-dialog::backdrop { opacity: 1; transition: opacity var(--motion-duration-transition) var(--motion-easing-default); }
+@starting-style { .case-dialog[open]::backdrop { opacity: 0; } }
+.case-dialog[data-closing] { opacity: 0; transform: translateY(var(--motion-distance-rise)); transition: opacity var(--motion-duration-exit) var(--motion-easing-exit), transform var(--motion-duration-exit) var(--motion-easing-exit); }
+.case-dialog[data-closing]::backdrop { opacity: 0; transition: opacity var(--motion-duration-exit) var(--motion-easing-exit); }
+
+/* ── Contacto: canales con flecha e ícono que reaccionan; campos con borde de foco que se anima ── */
+.portfolio-home .home-contact aside a > svg, .portfolio-home .home-contact aside a > .spot-ring + span {
+  transition-property: transform, color; transition-duration: var(--motion-duration-feedback); transition-timing-function: var(--motion-easing-default);
+}
+.portfolio-home .home-contact aside a:is(:hover, :focus-visible) > svg { transform: translateX(3px); }
+.portfolio-home .home-contact aside a:is(:hover, :focus-visible) > .spot-ring + span { transform: translateX(1px); }
+.portfolio-home .home-contact aside a:focus-visible { border-color: var(--border-interactive); }
+.portfolio-home .home-contact :is(input:not([type="radio"]), textarea) { transition: border-color var(--motion-duration-feedback) var(--motion-easing-default); }
+.portfolio-home .home-contact :is(input:not([type="radio"]), textarea):focus { border-color: var(--text-accent); }
+
+/* ── Movimiento reducido: sin desplazamientos ni escalas ni recortes ni luz que se mueve;
+   fundido corto o estado final inmediato. Grano y luz ambiental son estáticos: quedan. ── */
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-home .home-hero-content > * { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default) backwards; animation-delay: unset; }
+  .portfolio-home .home-hero-content > *, .portfolio-case .case-hero-copy > * { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default) backwards; animation-delay: unset; }
+  .portfolio-case .case-hero-media { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default) backwards; animation-delay: unset; }
   .portfolio-home .home-hero-stage .home-portrait-image { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default) backwards; animation-delay: unset; }
+  .portfolio-home .home-hero-stage .home-portrait-image img, .portfolio-home .home-hero-stage .home-portrait, .portfolio-home .home-hero h1 em::after { animation: none; }
   .portfolio-home [data-reveal] { opacity: 1; transform: none; transition: none; }
   .portfolio-home .home-button:is(:hover, :focus-visible, :active) { transform: none; }
   .portfolio-home :is(.home-button, .home-text-link) svg { transform: none !important; transition: none; }
+  .portfolio-home .home-button-secondary::before { transition: none; }
   .portfolio-home .home-theme-icon[data-animate="true"] { animation: none; }
-  .portfolio-home .home-desktop-nav > a::after { transition: none; }
-  .portfolio-home .home-mobile-nav:not([hidden]), .command-overlay .command-dialog { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default); }
-  .portfolio-home .home-quote-stack > .home-quote-body { transform: none; transition: opacity var(--motion-duration-feedback) var(--motion-easing-default); }
+  .portfolio-home .home-desktop-nav[data-indicator-ready] .home-nav-indicator { transition: none; }
+  .portfolio-home .home-mobile-panel, .portfolio-home .home-mobile-panel[data-state="open"] { clip-path: none; transition: opacity var(--motion-duration-feedback) var(--motion-easing-default); }
+  .command-overlay[data-state="open"], .command-overlay[data-state="open"] .command-dialog { animation: motion-fade var(--motion-duration-feedback) var(--motion-easing-default); }
+  .command-overlay[data-state="closed"], .command-overlay[data-state="closed"] .command-dialog { animation: motion-fade-out var(--motion-duration-feedback) var(--motion-easing-default) forwards; }
+  .portfolio-home .home-quote-stack > .home-quote-body, .portfolio-home .home-quote-stack > .home-quote-body[data-active="true"] { transform: none; transition: opacity var(--motion-duration-feedback) var(--motion-easing-default); }
+  .case-dialog, .case-dialog[data-closing] { transform: none; transition: opacity var(--motion-duration-feedback) var(--motion-easing-default); }
+  .portfolio-home .home-contact aside a > svg, .portfolio-home .home-contact aside a > .spot-ring + span { transition: none; }
+  .portfolio-home .home-contact aside a:is(:hover, :focus-visible) > :is(svg, .spot-ring + span) { transform: none; }
 }

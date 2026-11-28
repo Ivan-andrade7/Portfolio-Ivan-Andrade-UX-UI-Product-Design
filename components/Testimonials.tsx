@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 function LinkedinIcon() {
@@ -51,15 +51,32 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const move = (direction: -1 | 1) => setActiveIndex(current => (current + direction + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const [sides, setSides] = useState<("left" | "right")[]>(() => TESTIMONIALS.map(() => "right"));
+  const [pending, setPending] = useState<number | null>(null);
+
+  // Dos fases para que la transición tenga dirección y se pueda interrumpir:
+  // 1) los inactivos se acomodan sin animar (los que entrarán, del lado del avance; el activo, hacia donde saldrá);
+  // 2) dos cuadros después cambia el activo y las transiciones CSS hacen el resto.
+  function go(to: number, direction: -1 | 1) {
+    if (to === activeIndex) return;
+    setSides(TESTIMONIALS.map((_, index) => (index === activeIndex ? (direction === 1 ? "left" : "right") : (direction === 1 ? "right" : "left"))));
+    setPending(to);
+  }
+  useEffect(() => {
+    if (pending === null) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => { setActiveIndex(pending); setPending(null); }); });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  }, [pending]);
+  const move = (direction: -1 | 1) => go((activeIndex + direction + TESTIMONIALS.length) % TESTIMONIALS.length, direction);
 
   return (
     <section className="home-section home-container home-testimonials" aria-labelledby="testimonials-heading">
       <div className="home-section-heading"><p className="home-kicker">02 / Recomendaciones</p><h2 id="testimonials-heading">Diseñar también es colaborar.</h2><p>Testimonios de personas con las que trabajé. Conservados con su atribución y contexto.</p></div>
       <div role="region" aria-roledescription="carousel" aria-label="Recomendaciones del equipo" tabIndex={0} className="home-quote-region" onKeyDown={event => { if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); } if (event.key === "ArrowRight") { event.preventDefault(); move(1); } }}>
-        <div aria-live="polite" className="home-quote-stack">
+        <div aria-live="polite" className="home-quote-stack" data-prep={pending !== null ? "" : undefined}>
           {TESTIMONIALS.map((item, index) => (
-            <div key={item.name} className="home-quote-body" data-active={activeIndex === index} aria-hidden={activeIndex !== index} inert={activeIndex !== index}>
+            <div key={item.name} className="home-quote-body" data-side={sides[index]} data-active={activeIndex === index} aria-hidden={activeIndex !== index} inert={activeIndex !== index}>
             <Quote size={32} aria-hidden />
             <blockquote>{item.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</blockquote>
             <div className="home-quote-author"><div>{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{item.name} ↗</a> : <strong>{item.name}</strong>}<p>{item.orgUrl ? <a href={item.orgUrl} target="_blank" rel="noopener noreferrer">{item.role}</a> : item.role}</p></div><a href={item.linkedin} target="_blank" rel="noopener noreferrer" className="home-text-link"><LinkedinIcon />{item.linkedinLabel ?? "Ver recomendación en LinkedIn"}</a></div>
@@ -67,7 +84,7 @@ export default function Testimonials() {
           ))}
         </div>
         <div className="home-quote-controls">
-          <div role="group" aria-label="Seleccionar recomendación">{TESTIMONIALS.map((item, i) => <button key={item.name} type="button" aria-label={`Mostrar recomendación de ${item.name}`} aria-pressed={activeIndex === i} onClick={() => setActiveIndex(i)}>{String(i + 1).padStart(2, "0")}</button>)}</div>
+          <div role="group" aria-label="Seleccionar recomendación">{TESTIMONIALS.map((item, i) => <button key={item.name} type="button" aria-label={`Mostrar recomendación de ${item.name}`} aria-pressed={activeIndex === i} onClick={() => go(i, i > activeIndex ? 1 : -1)}>{String(i + 1).padStart(2, "0")}</button>)}</div>
           <div><button type="button" onClick={() => move(-1)} aria-label="Recomendación anterior"><ChevronLeft size={20} aria-hidden /></button><button type="button" onClick={() => move(1)} aria-label="Siguiente recomendación"><ChevronRight size={20} aria-hidden /></button></div>
         </div>
       </div>

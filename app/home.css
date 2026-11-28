@@ -1,6 +1,6 @@
 /* Shared visual system, including dialogs portaled outside the page wrapper. */
 .portfolio-home {
-  --home-serif: Georgia, "Times New Roman", serif;
+  --home-serif: var(--font-serif-display);
   color: var(--text-primary);
   background: var(--bg-primary);
   font-size: 16px;
@@ -26,7 +26,7 @@
 .portfolio-home .home-button-primary { color: var(--text-inverse); background: var(--brand-primary); }
 .portfolio-home .home-button-primary:hover { background: var(--brand-hover); }
 .portfolio-home .home-button-secondary { color: var(--text-accent); background: transparent; }
-.portfolio-home .home-button-secondary:hover { background: var(--brand-soft); }
+.portfolio-home .home-button-secondary:hover { background: transparent; }
 .portfolio-home .home-button:active { transform: translateY(1px); }
 
 /* Navigation stays mounted, so mobile close always has a focus destination. */
@@ -38,13 +38,13 @@
 .portfolio-home .home-logo-mark { display: block; width: 100%; height: 100%; object-fit: contain; }
 .portfolio-home .home-desktop-nav { display: flex; gap: 26px; }
 .portfolio-home .home-desktop-nav > a { display: flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--text-secondary); transition: color var(--motion-duration-feedback) var(--motion-easing-default); }
-.portfolio-home .home-desktop-nav > a:hover, .portfolio-home .home-desktop-nav > a[aria-current] { color: var(--text-accent); text-decoration: underline; text-underline-offset: 8px; }
+.portfolio-home .home-desktop-nav > a:hover, .portfolio-home .home-desktop-nav > a[aria-current] { color: var(--text-accent); }
 .portfolio-home .home-nav-tools { display: flex; align-items: center; gap: 8px; }
 .portfolio-home .home-search-trigger button { min-height: 44px; border-radius: var(--control-radius); }
 .portfolio-home .home-icon-button, .portfolio-home .home-nav-cv { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; color: var(--text-primary); border: 1px solid var(--border-default); border-radius: var(--control-radius); }
 .portfolio-home .home-icon-button:hover, .portfolio-home .home-nav-cv:hover { background: var(--bg-secondary); border-color: var(--text-accent); }
 .portfolio-home .home-nav-cv { padding-inline: 12px; font-size: 12px; }
-.portfolio-home .home-menu-toggle, .portfolio-home .home-mobile-nav { display: none; }
+.portfolio-home .home-menu-toggle { display: none; }
 .portfolio-home .home-footer { border-top: 1px solid var(--border-default); padding-block: 48px 24px; background: var(--bg-secondary); }
 .portfolio-home .home-footer-top { display: flex; gap: 24px; justify-content: space-between; align-items: flex-start; padding-bottom: 32px; }
 .portfolio-home .home-footer-top p { color: var(--text-secondary); font-size: 14px; }
@@ -73,7 +73,7 @@
 .portfolio-home .home-project-grid:last-child { margin-bottom: 0; }
 .portfolio-home .home-project { min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--border-default); padding-bottom: 24px; }
 .portfolio-home .home-project-image { position: relative; aspect-ratio: 16/10; background: var(--bg-secondary); border-radius: 4px; overflow: hidden; }
-.portfolio-home .home-project-image img { transition: transform var(--motion-duration-transition) var(--motion-easing-default); }
+.portfolio-home .home-project-image img { transition: transform var(--motion-duration-entrance) var(--motion-easing-expressive); }
 .portfolio-home .home-project:hover .home-project-image img, .portfolio-home .home-project:focus-visible .home-project-image img { transform: scale(1.025); }
 .portfolio-home .home-project-screen img { object-position: top; }
 .portfolio-home .home-project-index { position: absolute; left: 12px; top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--chip-index-text); background: var(--chip-index-bg); border: 1px solid var(--chip-index-border); padding: 4px 8px; border-radius: 2px; }
@@ -162,7 +162,7 @@
 .portfolio-home .home-contact-intent label { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-default); border-radius: 4px; min-height: 48px; padding: 10px 14px; font-size: 13px; cursor: pointer; }
 .portfolio-home .home-contact-intent label:has(input:checked) { border-color: var(--text-accent); color: var(--text-accent); background: var(--brand-soft); }
 .portfolio-home .home-contact-intent input { accent-color: var(--text-accent); }
-.portfolio-home .home-contact aside a { min-height: 48px; border-radius: var(--control-radius); }
+.portfolio-home .home-contact aside a { position: relative; min-height: 48px; border-radius: var(--control-radius); }
 
 @media (max-width: 1100px) {
   .portfolio-home .home-search-trigger { display: none; }
@@ -184,7 +184,7 @@
   .portfolio-home .home-logo-role { font-size: 9px; }
   .portfolio-home .home-desktop-nav, .portfolio-home .home-nav-cv { display: none; }
   .portfolio-home .home-menu-toggle { display: inline-flex; }
-  .portfolio-home .home-mobile-nav:not([hidden]) { display: block; padding-block: 8px 24px; max-height: calc(100dvh - 72px); overflow-y: auto; }
+  .portfolio-home .home-mobile-nav { display: block; padding-block: 8px 24px; max-height: calc(100dvh - 72px); overflow-y: auto; }
   .portfolio-home .home-mobile-nav nav { display: flex; flex-direction: column; margin-bottom: 16px; }
   .portfolio-home .home-mobile-nav nav > a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--border-default); font-size: 18px; }
   .portfolio-home .home-mobile-nav a[aria-current] { color: var(--text-accent); }
@@ -221,7 +221,7 @@
 @media (min-width: 768px) and (max-width: 1200px) {
   .portfolio-home .home-desktop-nav, .portfolio-home .home-nav-cv { display: none; }
   .portfolio-home .home-menu-toggle { display: inline-flex; }
-  .portfolio-home .home-mobile-nav:not([hidden]) { display: block; padding-block: 8px 24px; max-height: calc(100dvh - 82px); overflow-y: auto; }
+  .portfolio-home .home-mobile-nav { display: block; padding-block: 8px 24px; max-height: calc(100dvh - 82px); overflow-y: auto; }
   .portfolio-home .home-mobile-nav nav { display: flex; flex-direction: column; margin-bottom: 16px; }
   .portfolio-home .home-mobile-nav nav > a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--border-default); font-size: 18px; }
   .portfolio-home .home-mobile-nav a[aria-current] { color: var(--text-accent); }
@@ -262,3 +262,65 @@
 /* Shared cross-journey disclosure. The gap is part of the hit area, not an overlay. */
 .portfolio-home .cross-access-link { display: inline-flex; align-items: center; gap: 6px; }
 .portfolio-home .cross-access-link-compact { min-height: 52px; }
+
+/* ── Dirección de arte (visual-polish-v2) ── */
+/* Hero: fondo opaco (para que el grano se mezcle) + grano estático + una sola luz ambiental detrás del retrato.
+   Grano y luz son decorativos: aria-hidden por ser pseudo-elementos, sin eventos, debajo del texto. */
+.portfolio-home .home-hero-stage { background: var(--bg-primary); }
+.portfolio-home .home-hero-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: url("/textures/grain.png") 0 0 / 128px 128px; mix-blend-mode: soft-light; opacity: var(--grain-opacity);
+}
+.portfolio-home .home-hero-stage::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(52% 72% at 76% 36%, color-mix(in srgb, var(--text-accent) var(--ambient-strength), transparent), transparent 72%);
+}
+@media (max-width: 767px) {
+  .portfolio-home .home-hero-stage::after { background: radial-gradient(70% 38% at 50% 80%, color-mix(in srgb, var(--text-accent) var(--ambient-strength), transparent), transparent 72%); }
+}
+/* Numerales alineados en metadatos y numeración editorial */
+.portfolio-home :is(.home-kicker, .home-project-index, .home-group-label span, .home-education-date, .home-project-meta, .case-dialog-counter) { font-variant-numeric: tabular-nums; }
+
+/* Cards de proyecto en capas: placa trasera, imagen y chip de índice; todo se mueve con transform.
+   La placa es un borde decorativo desplazado; la imagen queda por encima. */
+.portfolio-home .home-project-media { position: relative; min-width: 0; }
+.portfolio-home .home-project-plate {
+  position: absolute; inset: 0; border: 1px solid var(--border-default); border-radius: 4px; background: var(--bg-secondary); pointer-events: none;
+  transform: translate3d(var(--layer-offset), var(--layer-offset), 0);
+  transition: transform var(--motion-duration-exit) var(--motion-easing-exit);
+}
+.portfolio-home .home-project-image { z-index: 1; }
+.portfolio-home .home-project-index { transition: transform var(--motion-duration-exit) var(--motion-easing-exit); }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-home .home-project:hover .home-project-plate { transform: translate3d(var(--layer-offset-active), var(--layer-offset-active), 0); transition: transform var(--motion-duration-entrance) var(--motion-easing-expressive); }
+  .portfolio-home .home-project:hover .home-project-index { transform: translateY(calc(var(--layer-lift) * -1)); transition: transform var(--motion-duration-transition) var(--motion-easing-expressive); }
+}
+.portfolio-home .home-project:focus-visible .home-project-plate { transform: translate3d(var(--layer-offset-active), var(--layer-offset-active), 0); border-color: var(--border-interactive); }
+.portfolio-home .home-project:focus-visible .home-project-index { transform: translateY(calc(var(--layer-lift) * -1)); }
+
+/* Borde con luz que sigue el cursor (1 px). PointerSpotlight publica --spot-x/--spot-y y marca data-spot-live;
+   la luz es una capa fija que solo se traslada (transform). Solo mouse y solo con movimiento permitido. */
+.portfolio-home .spot-ring {
+  position: absolute; inset: 0; z-index: 2; padding: 1px; border-radius: inherit; pointer-events: none; opacity: 0;
+  -webkit-mask: linear-gradient(var(--mask-solid) 0 0) content-box, linear-gradient(var(--mask-solid) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--mask-solid) 0 0) content-box, linear-gradient(var(--mask-solid) 0 0);
+  mask-composite: exclude;
+  transition: opacity var(--motion-duration-exit) var(--motion-easing-exit);
+}
+.portfolio-home .spot-light {
+  position: absolute; left: 0; top: 0; width: var(--spotlight-size); height: var(--spotlight-size);
+  margin: calc(var(--spotlight-size) / -2) 0 0 calc(var(--spotlight-size) / -2); border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--text-accent) var(--spotlight-alpha), transparent), transparent);
+  transform: translate3d(var(--spot-x, 0px), var(--spot-y, 0px), 0); will-change: transform;
+}
+.portfolio-home .home-contact aside .spot-ring { --spotlight-alpha: var(--spotlight-alpha-soft); inset: -1px; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-home [data-spotlight][data-spot-live]:hover .spot-ring { opacity: 1; transition: opacity var(--motion-duration-feedback) var(--motion-easing-default); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home .spot-ring { display: none; }
+  .portfolio-home .home-project-plate, .portfolio-home .home-project-index { transition: none; }
+  .portfolio-home .home-project:is(:hover, :focus-visible) .home-project-plate { transform: translate3d(var(--layer-offset), var(--layer-offset), 0); }
+  .portfolio-home .home-project:is(:hover, :focus-visible) .home-project-index { transform: none; }
+}

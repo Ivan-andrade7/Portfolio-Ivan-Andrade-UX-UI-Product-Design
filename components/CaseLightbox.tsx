@@ -28,10 +28,17 @@ export default function CaseLightbox({ open, onClose, asset, caption, position, 
     const element = dialog.current;
     if (!element) return;
     if (open && !element.open) {
+      delete element.dataset.closing;
       element.showModal();
       closeButton.current?.focus();
     }
-    if (!open && element.open) element.close();
+    if (!open && element.open) {
+      // Salida animada: data-closing activa la transición de salida; el cierre real espera su duración (token).
+      const exit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-duration-exit")) || 160;
+      element.dataset.closing = "";
+      const timer = window.setTimeout(() => { if (element.open) element.close(); delete element.dataset.closing; }, exit + 40);
+      return () => window.clearTimeout(timer);
+    }
   }, [open]);
 
   useEffect(() => {

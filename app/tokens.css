@@ -88,4 +88,34 @@ html.light {
   --motion-duration-feedback: 150ms;
   --motion-duration-transition: 220ms;
   --motion-easing-default: cubic-bezier(0, 0, 0.58, 1); /* equivale a ease-out */
+  /* Pase visual-polish-v2 (aprobado por Iván el 28/11/2026): entradas, salidas y paneles. */
+  --motion-duration-entrance: 480ms;
+  --motion-duration-exit: 160ms;
+  --motion-stagger: 60ms;
+  --motion-easing-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1); /* ease-in corto: la salida no se hace esperar */
+  --motion-easing-spring: var(--motion-easing-expressive); /* fallback sin linear() */
+  --motion-distance-rise: 16px;  /* entradas verticales y parallax del retrato */
+  --motion-distance-slide: 24px; /* testimonios: desplazamiento lateral */
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --motion-easing-spring: linear(0, 0.173, 0.47, 0.719, 0.88, 0.967, 1.004, 1.015, 1.014, 1.01, 1.005, 1.002, 1.001, 1, 1, 1, 1, 1, 1, 1, 1, 1); } /* resorte amortiguado, rebasamiento mínimo */
+}
+
+/* ── Superficie y dirección de arte (pase visual-polish-v2) ── */
+:root {
+  --font-serif-display: Georgia, "Times New Roman", serif; /* cursiva editorial: solo <em> y subtítulos */
+  --mask-solid: #000;            /* máscaras alfa (retrato): el valor no se ve, solo su opacidad */
+  --grain-opacity: .35;          /* grano con soft-light: neutro en luminancia, sin escalón contra el fondo */
+  --ambient-strength: 8%;        /* alfa máximo de la luz del Hero (solo modo oscuro) */
+  --spotlight-alpha: 55%;        /* borde de 1 px que sigue el cursor: cards de proyecto */
+  --spotlight-alpha-soft: 30%;   /* ídem, más tenue: tarjetas de Otros canales */
+  --spotlight-size: 320px;
+  --layer-offset: 6px;           /* placa trasera de la preview de proyecto */
+  --layer-offset-active: 10px;
+  --layer-lift: 2px;             /* el chip de índice sube al hacer hover */
+}
+html.light {
+  --grain-opacity: .3;
+  --ambient-strength: 0%;        /* sin luz ambiental en modo claro */
 }

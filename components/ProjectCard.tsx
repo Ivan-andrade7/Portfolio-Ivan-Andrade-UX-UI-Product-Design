@@ -19,10 +19,14 @@ export interface Project {
 export default function ProjectCard({ project, featured = false, compact = false, context = "home" }: { project: Project; featured?: boolean; compact?: boolean; context?: string }) {
   const titleId = `${context}-project-${project.id}`, metaId = `${context}-project-meta-${project.id}`;
   return (
-    <Link href={`/proyectos/${project.id}`} aria-labelledby={titleId} aria-describedby={metaId} className={`home-project${featured ? " home-project-featured" : ""}${compact ? " home-project-compact" : ""}`}>
+    <Link href={`/proyectos/${project.id}`} data-spotlight aria-labelledby={titleId} aria-describedby={metaId} className={`home-project${featured ? " home-project-featured" : ""}${compact ? " home-project-compact" : ""}`}>
+      <div className="home-project-media">
+      <span className="home-project-plate" aria-hidden="true" />
       <div className={`home-project-image${project.images.treatment === "screen" ? " home-project-screen" : project.images.treatment === "device" ? " home-project-device" : ""}`}>
         <ResilientImage src={project.images.image} alt={`Vista del proyecto ${project.title}`} fill className="object-cover" sizes={featured ? "(max-width: 767px) 100vw, 55vw" : "(max-width: 767px) 100vw, 50vw"} />
         {!compact && <span className="home-project-index" aria-hidden>{project.index}</span>}
+        <span className="spot-ring" aria-hidden="true"><span className="spot-light" /></span>
+      </div>
       </div>
       <div className="home-project-content">
         <div id={metaId} className="home-project-meta"><span>{project.category}</span><span>{project.nature}</span></div>

@@ -44,19 +44,23 @@
 .portfolio-case .case-tldr h2 { font-size: 30px; font-weight: 550; letter-spacing: -.035em; }
 .portfolio-case .case-body [role="note"] { border-radius: 4px; font-size: 14px; }
 .portfolio-case .case-nav-card { border: 0; background: transparent; border-radius: 0; padding: 24px 0; }
-/* A fine line and text color provide feedback without filling the link surface. */
-.portfolio-case .case-nav-card { transition: box-shadow var(--motion-duration-feedback) var(--motion-easing-default); }
+/* Una línea fina que crece desde la izquierda (transform) y el color del texto dan el feedback; sin box-shadow. */
+.portfolio-case .case-nav-card { position: relative; }
+.portfolio-case .case-nav-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--text-accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--motion-duration-exit) var(--motion-easing-exit); }
 .portfolio-case .case-nav-card p:first-child { transition: color var(--motion-duration-feedback) var(--motion-easing-default); }
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-case .case-nav-card:hover { background: transparent; box-shadow: inset 0 1px 0 var(--text-accent); }
+  .portfolio-case .case-nav-card:hover { background: transparent; }
+  .portfolio-case .case-nav-card:hover::before { transform: scaleX(1); transition: transform var(--motion-duration-transition) var(--motion-easing-expressive); }
   .portfolio-case .case-nav-card:hover p:first-child { color: var(--text-accent); }
 }
 .portfolio-case .case-nav-card:focus-visible { background: transparent; }
+.portfolio-case .case-nav-card:focus-visible::before { transform: scaleX(1); }
 .portfolio-case .case-nav-card:focus-visible p:first-child { color: var(--text-accent); }
-.portfolio-case .case-nav-card:active { background: transparent; box-shadow: inset 0 1px 0 var(--text-primary); }
+.portfolio-case .case-nav-card:active { background: transparent; }
+.portfolio-case .case-nav-card:active::before { background: var(--text-primary); transform: scaleX(1); }
 .portfolio-case .case-nav-card:active p:first-child { color: var(--text-primary); }
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-case .case-nav-card, .portfolio-case .case-nav-card p:first-child { transition: none; }
+  .portfolio-case .case-nav-card::before, .portfolio-case .case-nav-card p:first-child { transition: none; }
 }
 .portfolio-case .case-nav-card p { overflow-wrap: anywhere; }
 .portfolio-case .case-nav-card p:first-child { font-size: 24px; font-weight: 550; letter-spacing: -.025em; }

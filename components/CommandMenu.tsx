@@ -72,6 +72,7 @@ export default function CommandMenu() {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [rendered, setRendered] = useState(false); // sigue montado mientras corre la animación de salida
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -110,6 +111,15 @@ export default function CommandMenu() {
       window.removeEventListener("portfolio:open-command-menu", handleOpenRequest);
     };
   }, []);
+
+  useEffect(() => {
+    if (isOpen) { setRendered(true); return; }
+    if (!rendered) return;
+    // La duración sale del token --motion-duration-exit: una sola fuente para CSS y para el desmontaje.
+    const exit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-duration-exit")) || 160;
+    const timer = window.setTimeout(() => setRendered(false), exit + 40);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, rendered]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -196,10 +206,12 @@ export default function CommandMenu() {
 
   return (
     <>
-      {isOpen && createPortal(
+      {rendered && createPortal(
         <div
           className="portfolio-home command-overlay fixed inset-0 z-[60] flex items-start justify-center px-4 backdrop-blur-sm"
           role="presentation"
+          data-state={isOpen ? "open" : "closed"}
+          inert={!isOpen}
           onMouseDown={(event) => { if (event.target === event.currentTarget) closeMenu(); }}
         >
           <div
