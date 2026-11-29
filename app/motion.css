@@ -81,8 +81,8 @@
 .portfolio-home .home-desktop-nav { position: relative; }
 .portfolio-home .home-desktop-nav > a:hover, .portfolio-home .home-desktop-nav > a[aria-current] { text-decoration: none; }
 .portfolio-home .home-nav-indicator {
-  position: absolute; left: 0; bottom: 8px; width: 1px; height: 2px; background: var(--text-accent); pointer-events: none;
-  transform-origin: left center; transform: translateX(var(--nav-x, 0px)) scaleX(var(--nav-w, 0)); opacity: 0;
+  position: absolute; left: 0; top: 4px; width: 100px; height: 36px; border-radius: 999px; background: var(--brand-soft); border: 1px solid var(--border-default); pointer-events: none; z-index: 0;
+  transform-origin: left center; transform: translateX(calc(var(--nav-x, 0px) - 12px)) scaleX(calc((var(--nav-w, 0) + 24) / 100)); opacity: 0;
 }
 .portfolio-home .home-desktop-nav[data-indicator="on"] .home-nav-indicator { opacity: 1; }
 .portfolio-home .home-desktop-nav[data-indicator-ready] .home-nav-indicator {
@@ -160,4 +160,23 @@
   .case-dialog, .case-dialog[data-closing] { transform: none; transition: opacity var(--motion-duration-feedback) var(--motion-easing-default); }
   .portfolio-home .home-contact aside a > svg, .portfolio-home .home-contact aside a > .spot-ring + span { transition: none; }
   .portfolio-home .home-contact aside a:is(:hover, :focus-visible) > :is(svg, .spot-ring + span) { transform: none; }
+}
+
+/* ── Entrada con blur → nítido (excepción declarada por Iván, 28/11/2026): el blur se usa SOLO en
+   entradas de una sola vez —el titular del Hero y los revelados de scroll—; nunca en hover ni en bucles.
+   Con movimiento reducido no hay blur ni desplazamiento: el texto está visible desde el primer cuadro. ── */
+@keyframes motion-blur-rise { from { opacity: 0; transform: translateY(var(--motion-distance-rise)); filter: blur(var(--motion-blur-in)); } }
+.portfolio-home .home-hero h1 { animation: none; }
+.portfolio-home .home-hero h1 .hw { display: inline-block; animation: motion-blur-rise var(--motion-duration-entrance) var(--motion-easing-expressive) calc(var(--motion-stagger) * (var(--i, 0) + 1)) backwards; }
+.portfolio-home [data-reveal="armed"] { filter: blur(var(--motion-blur-in)); }
+.portfolio-home [data-reveal="shown"] { filter: none; transition-property: opacity, transform, filter; transition-duration: var(--motion-duration-transition), var(--motion-duration-entrance), var(--motion-duration-entrance); transition-timing-function: var(--motion-easing-default), var(--motion-easing-expressive), var(--motion-easing-expressive); }
+
+/* Disponibilidad en vivo: el punto respira con opacidad; un solo bucle lento, desactivado con movimiento reducido. */
+@keyframes motion-live { 50% { opacity: .35; } }
+.portfolio-home .bento-live > i { animation: motion-live var(--motion-duration-live) var(--motion-easing-default) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home .home-hero h1 .hw { animation: none; }
+  .portfolio-home [data-reveal] { filter: none; }
+  .portfolio-home .bento-live > i { animation: none; }
 }

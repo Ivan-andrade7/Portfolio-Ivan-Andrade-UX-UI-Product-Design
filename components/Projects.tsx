@@ -1,8 +1,8 @@
 import { CASE_SEQUENCE } from "@/lib/case-navigation";
 import { getCaseMeta, roleLabel } from "@/lib/case-meta";
 import ProjectCard, { type Project } from "@/components/ProjectCard";
+import CursorChip from "@/components/CursorChip";
 import "@/app/fellowship-integration.css";
-import "@/app/proyectos/case-presentation.css";
 
 // Selección local: cada caso mantiene su naturaleza y alcance explícitos.
 const PROJECT_RECORDS: Omit<Project, "index" | "nature" | "role" | "decision">[] = [
@@ -80,6 +80,7 @@ export default function Projects() {
       <div className="home-project-grid">
         {PROJECTS.filter(p => p.id === "nodo" || p.id === "fellowship").map(project => <ProjectCard key={project.id} project={project} featured />)}
       </div>
+      <CursorChip />
     </section>
   );
 }

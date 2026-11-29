@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import FellowshipCase from "@/components/FellowshipCase";
 import copy from "@/lib/fellowship-editorial.json";
-import "../fellowship-editorial.css";
 export const metadata: Metadata = {
   title: `${copy.title} — Iván Andrade`, description: copy.intro,
   alternates: { canonical: "/proyectos/fellowship" },

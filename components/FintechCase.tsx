@@ -1,6 +1,6 @@
 import CaseContext from "@/components/CaseContext";
-import { BackToPortfolio, CaseExternalLink, CaseNavigation, SectionHeader } from "@/components/CaseStudyUI";
-import CasePresentation from "@/components/CasePresentation";
+import { CaseNavigation, SectionHeader } from "@/components/CaseStudyUI";
+import { CaseActs, CaseHero } from "@/components/CaseShell";
 import DocumentaryEvidence from "@/components/DocumentaryEvidence";
 import { fintechReferences } from "@/lib/case-documentary";
 import CaseEvidence from "@/components/CaseEvidence";
@@ -20,30 +20,12 @@ function Transcript({ id, lines }: { id: string; lines: readonly string[] }) {
 export default function FintechCase({ prev, next }: { prev?: NavItem; next?: NavItem }) {
   return (
     <main id="contenido-principal" tabIndex={-1} className="case-main fintech-case">
-      <header id="inicio" className="case-hero home-container">
-        <BackToPortfolio />
-        <div className="case-hero-layout fintech-opening">
-          <div className="fintech-entry">
-            <h1>{copy.title}</h1>
-            <p className="fintech-intro">{copy.intro}</p>
-            <div className="case-project-links"><CaseExternalLink href="https://www.figma.com/design/ryoPAtXnEr6GqFaWHXPTvO?node-id=6735-1410">Ver diseño en Figma ↗</CaseExternalLink></div>
-          </div>
-          <CasePresentation project="fintech" alt="Mi diseño Fintech: portal PyME y superficie operativa en dos monitores completos" />
-        </div>
-        <div className="fintech-scope">
-          <p id="fintech-context-heading" className="fintech-context-title"><strong>Contexto y alcance</strong></p>
-          <dl className="fintech-context-list" aria-labelledby="fintech-context-heading">
-            {copy.facts.map(fact => <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>)}
-          </dl>
-          <p className="fintech-scope-note" role="note">{copy.scope}</p>
-        </div>
-      </header>
-<CaseContext slug="fintech" />
-      <article className="case-body home-container" aria-label="Decisiones y evidencia de Fintech PYME">
-        {copy.sections.map((section, index) => (
+      <CaseHero slug="fintech" title={copy.title} intro={copy.intro}
+        links={[{ href: "https://www.figma.com/design/ryoPAtXnEr6GqFaWHXPTvO?node-id=6735-1410", label: "Ver diseño en Figma ↗" }]}
+        presentationAlt="Mi diseño Fintech: portal PyME y superficie operativa en dos monitores completos" />
+      <CaseContext slug="fintech" scope={copy.scope} extra={copy.facts.filter(f => ["Año", "Contribución"].includes(f.label)).map(f => [f.label, f.value] as const)} />
+      <article className="case-body" aria-label="Decisiones y evidencia de Fintech PYME">
+        <CaseActs slug="fintech" items={copy.sections} last={<CaseNavigation prev={prev} next={next} />} render={(section, index) => (
           <section key={section.id} id={section.id} aria-label={section.heading}>
             <div className="case-editorial-row">
             <SectionHeader eyebrow={["Dos superficies", "KYC y recuperación", "Revisión y reglas", "Entrega", "Aprendizaje"][index]} heading={section.heading} />
@@ -119,9 +101,7 @@ export default function FintechCase({ prev, next }: { prev?: NavItem; next?: Nav
               <ul aria-labelledby="fintech-limits-caption">{fintechLimits.map(item => <li key={item}>{item}</li>)}</ul>
             </div></div>}
           </section>
-        ))}
-        
-        <CaseNavigation prev={prev} next={next} />
+        )} />
       </article>
     </main>
   );

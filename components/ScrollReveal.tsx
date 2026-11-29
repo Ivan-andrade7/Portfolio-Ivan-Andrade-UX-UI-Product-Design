@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * no se arma nada y el contenido queda visible. Solo se arman los elementos que todavía
  * están por debajo del viewport, así que nada visible parpadea al cargar.
  */
-const SELECTOR = ".portfolio-home .home-section-heading, .portfolio-home .home-project";
+const SELECTOR = ".portfolio-home .home-section-heading, .portfolio-home .home-project, .portfolio-home .bento-tile, .portfolio-home .skills-bento > *";
 
 export default function ScrollReveal() {
   useEffect(() => {

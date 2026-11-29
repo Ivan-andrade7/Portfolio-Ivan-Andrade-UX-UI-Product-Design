@@ -1,4 +1,3 @@
-import "@/app/proyectos/case-presentation.css";
 
 type PresentationProject = "garden-ads" | "crm" | "multi-brand" | "trainit" | "fellowship" | "fintech" | "nodo";
 /** Presentation only: the case evidence retains its own sources and enlargements. */

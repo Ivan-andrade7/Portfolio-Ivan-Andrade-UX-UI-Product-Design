@@ -1,5 +1,3 @@
-import "@/app/proyectos/documentary-evidence.css";
-import "@/app/proyectos/pending-cases-editorial.css";
 import CaseEvidence from "@/components/CaseEvidence";
 
 /** A labelled editorial synthesis; never a reconstructed historical artefact. */

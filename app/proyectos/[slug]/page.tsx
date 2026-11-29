@@ -7,9 +7,6 @@ import { getCaseNavigation } from "@/lib/case-navigation";
 import pendingCopy from "@/lib/pending-cases-editorial.json";
 import multiBrandCopy from "@/lib/multi-brand-editorial.json";
 import { fintechEditorial, fintechEvidence } from "@/lib/fintech-editorial";
-import "../pending-cases-editorial.css";
-import "../multi-brand-editorial.css";
-import "../fintech-editorial.css";
 
 // NODO y Fellowship tienen su propia ruta estática; acá viven los cinco casos editoriales.
 const SLUGS = ["fintech", "garden-ads", "multi-brand", "crm", "trainit"] as const;

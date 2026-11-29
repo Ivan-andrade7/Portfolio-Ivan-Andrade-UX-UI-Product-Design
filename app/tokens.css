@@ -114,6 +114,35 @@ html.light {
   --layer-offset: 6px;           /* placa trasera de la preview de proyecto */
   --layer-offset-active: 10px;
   --layer-lift: 2px;             /* el chip de índice sube al hacer hover */
+  --layer-mid: 5px;              /* capa media del showcase: la imagen se separa de la placa */
+  --layer-float: 9px;            /* capa superior: chips y etiquetas flotan más que la imagen */
+  /* Superficies elevadas (Bento) y cápsula translúcida: derivadas de los colores del tema, sin hex nuevos. */
+  --specular: color-mix(in srgb, var(--text-primary) 16%, transparent);  /* borde especular de 1 px arriba */
+  --surface-raised: color-mix(in srgb, var(--bg-secondary) 72%, var(--bg-primary));
+  --shadow-raised: inset 0 1px 0 var(--specular), 0 28px 48px -34px var(--overlay-scrim);
+  --glass: color-mix(in srgb, var(--bg-primary) 76%, transparent);
+  --glass-blur: 14px;
+  --motion-duration-live: 2400ms; /* pulso lento del punto «disponible»: único bucle del sitio */
+  --motion-blur-in: 8px;         /* excepción declarada: blur solo en entradas de una vez (titular y revelados) */
+
+  /* Escala editorial de los casos: una sola para los siete. */
+  --case-fs-display: clamp(36px, 4vw, 60px);
+  --case-fs-h2: clamp(28px, 2.6vw, 40px);
+  --case-fs-h3: 20px;
+  --case-fs-lead: clamp(18px, 1.5vw, 21px);
+  --case-fs-body: 17px;
+  --case-fs-small: 14px;
+  --case-fs-label: 12px;
+  --case-lh-body: 1.8;
+  --case-measure: 72ch;          /* medida de lectura de la prosa */
+  /* Espaciado vertical y de grilla de los casos. */
+  --case-space-xs: 8px;
+  --case-space-s: 16px;
+  --case-space-m: 24px;
+  --case-space-l: 40px;
+  --case-space-xl: clamp(56px, 7vw, 96px);
+  --case-rail: 176px;            /* ancho del riel de actos en desktop */
+  --case-gap: clamp(28px, 3.4vw, 56px);
 }
 html.light {
   --grain-opacity: .3;

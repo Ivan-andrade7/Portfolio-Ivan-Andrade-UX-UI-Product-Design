@@ -1,7 +1,7 @@
 import CaseContext from "@/components/CaseContext";
 import { getCaseNavigation } from "@/lib/case-navigation";
-import { BackToPortfolio, CaseExternalLink, CaseNavigation, SectionHeader } from "@/components/CaseStudyUI";
-import CasePresentation from "@/components/CasePresentation";
+import { CaseNavigation, SectionHeader } from "@/components/CaseStudyUI";
+import { CaseActs, CaseHero } from "@/components/CaseShell";
 import CaseEvidence from "@/components/CaseEvidence";
 import copy from "@/lib/multi-brand-editorial.json";
 
@@ -40,17 +40,12 @@ export default function MultiBrandCase() {
   const c = getCaseNavigation("multi-brand");
   const sections = copy.sections;
   return <main id="contenido-principal" tabIndex={-1} className="case-main multi-brand-case">
-    <header id="inicio" className="case-hero home-container">
-      <BackToPortfolio />
-      <div className="case-hero-layout">
-        <div className="case-hero-copy"><h1>{copy.title}</h1><p className="mb-intro">{copy.intro}</p><div className="case-project-links"><CaseExternalLink href={figma}>Ver diseño en Figma ↗</CaseExternalLink><CaseExternalLink href="https://nocountry.tech/showcase/simulacion-laboral-noviembre-2025/equipo-22-productdesign">Showcase del equipo ↗</CaseExternalLink></div></div>
-        <CasePresentation project="multi-brand" alt="Catálogos Academy y Kids del equipo en dos monitores desktop" />
-      </div>
-    </header>
-<CaseContext slug="multi-brand" />
-    <article className="case-body home-container" aria-label="Contribución UX y decisiones de Multi-Brand">
-      <section className="mb-context" aria-labelledby="mb-context-heading"><h2 id="mb-context-heading">Contexto y alcance</h2><dl>{copy.facts.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></section>
-      {sections.map((section, i) => <section key={section.id} id={`mb-${section.id}`} aria-labelledby={`mb-heading-${section.id}`}>
+    <CaseHero slug="multi-brand" title={copy.title} intro={copy.intro}
+      links={[{ href: figma, label: "Ver diseño en Figma ↗" }, { href: "https://nocountry.tech/showcase/simulacion-laboral-noviembre-2025/equipo-22-productdesign", label: "Showcase del equipo ↗" }]}
+      presentationAlt="Catálogos Academy y Kids del equipo en dos monitores desktop" />
+<CaseContext slug="multi-brand" extra={copy.facts.filter(f => ["Contribución individual", "Contribución compartida", "Alcance"].includes(f.label)).map(f => [f.label, f.value] as const)} />
+    <article className="case-body" aria-label="Contribución UX y decisiones de Multi-Brand">
+      <CaseActs slug="multi-brand" items={sections} last={<CaseNavigation prev={c.prev} next={c.next} />} render={(section, i) => <section key={section.id} id={`mb-${section.id}`} aria-labelledby={`mb-heading-${section.id}`}>
         <div className="case-editorial-row">
         <div className="mb-reading" id={`mb-heading-${section.id}`}><SectionHeader eyebrow={["Benchmark y definición UX", "Del criterio al componente", "Identidad", "Arquitectura", "Feedback", "Cierre"][i]} heading={section.heading} /></div>
         <div className="mb-prose">{section.paragraphs.map(p => <Paragraph key={p} text={p} />)}</div>
@@ -81,9 +76,7 @@ export default function MultiBrandCase() {
           <div><div className="mb-table-wrap"><table><caption>Ejemplo de vinculación · arquitectura del equipo</caption><thead><tr><th scope="col">Propiedad</th><th scope="col">Variable</th><th scope="col">Resolución</th></tr></thead><tbody><tr><th scope="row">Borde y título del panel</th><td><code>brand/primary</code></td><td>Modo Academy o Kids</td></tr><tr><th scope="row">Inputs de estos paneles</th><td>Variables base</td><td>Vinculación directa</td></tr></tbody></table></div><p className="mb-caption">Ejemplo de vinculación: borde y título usan <code>brand/primary</code>, resuelto por marca. Los inputs de estos paneles usan variables base directamente. Arquitectura y paneles: equipo. <Source href={`${figma}?node-id=40002120-1029`}>Panel Academy</Source> · <Source href={`${figma}?node-id=40002120-1111`}>Panel Kids</Source></p></div>
         </div>}
         {i === 4 && <div className="case-editorial-followup"><p className="mb-caption">Mismo problema y acción de recuperación, distinta voz de marca. Mensajes y reglas de uso documentados por el equipo. <Source href={`${figma}?node-id=229-2246`}>Guía Academy</Source> · <Source href={`${figma}?node-id=229-2324`}>Guía Kids</Source></p></div>}
-      </section>)}
-      
-      <CaseNavigation prev={c.prev} next={c.next} />
+      </section>} />
     </article>
   </main>;
 }

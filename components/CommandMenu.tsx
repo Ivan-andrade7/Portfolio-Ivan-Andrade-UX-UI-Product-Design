@@ -1,6 +1,7 @@
 "use client";
 
 import { CASE_SEQUENCE } from "@/lib/case-navigation";
+import { getCaseMeta, roleLabel } from "@/lib/case-meta";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -45,6 +46,42 @@ const ACTIONS: CommandAction[] = [
   }),
   ...ACTION_RECORDS.filter(action => action.category !== "Secciones" && action.category !== "Casos de estudio"),
 ];
+
+const PREVIEW_IMAGE: Record<string, string> = {
+  fintech: "/projects/devices/fintech-card-dos-caminos-8ea8197a452a.webp",
+  "garden-ads": "/projects/devices/garden-ads-card-1200.webp",
+  crm: "/projects/devices/crm-card-1200.webp",
+  "multi-brand": "/projects/devices/multi-brand-card-1200.webp",
+  trainit: "/projects/devices/trainit-card-1200.webp",
+  nodo: "/projects/devices/nodo-card-sistema-1200.webp",
+  fellowship: "/projects/devices/fellowship-card-1200.webp",
+};
+
+/** Panel de vista previa del resultado seleccionado: solo datos que ya existen en el sitio. */
+function CommandPreview({ action }: { action?: CommandAction }) {
+  if (!action) return <div className="command-preview" aria-hidden="true" />;
+  const image = PREVIEW_IMAGE[action.id];
+  if (image) {
+    const meta = getCaseMeta(action.id);
+    return (
+      <div className="command-preview" aria-hidden="true">
+        <div className="command-preview-media"><img src={image} alt="" width={1200} height={750} loading="lazy" /></div>
+        <p className="command-preview-kicker">{meta.nature}</p>
+        <p className="command-preview-title">{action.label}</p>
+        <p className="command-preview-role">{roleLabel(meta)}</p>
+        {meta.decision && <p className="command-preview-decision"><span>Decisión central</span>{meta.decision}</p>}
+      </div>
+    );
+  }
+  const detail = action.copy ? action.copy : action.external ? "Se abre en otra pestaña." : action.category === "Secciones" ? "Salta a esa sección del portfolio." : action.tag ?? "";
+  return (
+    <div className="command-preview" aria-hidden="true">
+      <p className="command-preview-kicker">{action.category}</p>
+      <p className="command-preview-title">{action.label}</p>
+      {detail && <p className="command-preview-role">{detail}</p>}
+    </div>
+  );
+}
 
 function openCommandMenu() {
   window.dispatchEvent(new Event("portfolio:open-command-menu"));
@@ -219,7 +256,7 @@ export default function CommandMenu() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="command-menu-title"
-            className="command-dialog flex w-full max-w-2xl flex-col overflow-hidden border border-[var(--border-default)] bg-[var(--bg-primary)] shadow-2xl"
+            className="command-dialog flex w-full max-w-4xl flex-col overflow-hidden border border-[var(--border-default)] bg-[var(--bg-primary)] shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-[var(--border-default)] px-4 py-3">
               <Search size={18} className="shrink-0 text-[var(--text-tertiary)]" />
@@ -249,6 +286,7 @@ export default function CommandMenu() {
             </div>
 
             <div id="command-menu-title" className="sr-only">Navegación rápida del portfolio</div>
+            <div className="command-body">
             <div id="command-results" className="command-results max-h-[min(60vh,480px)] overflow-y-auto p-2" role="listbox" aria-label="Resultados de navegación">
               {filteredActions.length === 0 ? (
                 <p className="px-4 py-8 text-center text-[14px] text-[var(--text-tertiary)]">No se encontraron resultados.</p>
@@ -279,6 +317,8 @@ export default function CommandMenu() {
                   </button>
                 );
               })}
+            </div>
+            <CommandPreview action={filteredActions[selectedIndex]} />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] px-4 py-3 text-[12px] text-[var(--text-tertiary)]">

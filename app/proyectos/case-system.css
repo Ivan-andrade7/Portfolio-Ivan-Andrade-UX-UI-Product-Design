@@ -1,0 +1,197 @@
+/* Sistema único de los siete casos. Contenedor, riel de actos, escala tipográfica, espaciado vertical y
+   componentes editoriales salen de acá y de los tokens de app/tokens.css. No hay estilos por caso:
+   las clases de cada caso (fintech-, mb-, fl-, pending-) comparten estas reglas con :is(). */
+
+/* ── Contenedor y ritmo ─────────────────────────────────────────────────────────────────────── */
+.portfolio-case .case-main { min-width: 0; background: var(--bg-primary); }
+.portfolio-case .case-main :is(.case-hero, .case-context, .case-act, .case-end) { width: min(1800px, calc(100% - clamp(96px, 8vw, 192px))); margin-inline: auto; min-width: 0; }
+.portfolio-case .case-main .case-hero { padding-block: var(--case-space-m) var(--case-space-xl); }
+.portfolio-case .case-act { display: grid; grid-template-columns: var(--case-rail) minmax(0, 1fr); gap: var(--case-gap); padding-block: var(--case-space-xl); border-top: 1px solid var(--border-default); }
+.portfolio-case .case-act-rail > p { position: sticky; top: 112px; display: grid; gap: 6px; font: 500 var(--case-fs-label)/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); }
+.portfolio-case .case-act-rail > p > span { color: var(--text-accent); }
+.portfolio-case .case-act-body { display: grid; gap: var(--case-space-xl); min-width: 0; }
+.portfolio-case .case-act-body > * { min-width: 0; }
+.portfolio-case .case-act-body > section, .portfolio-case .case-act-body > aside { display: grid; gap: var(--case-gap); padding: 0; border: 0; }
+.portfolio-case .case-act-body > section > *, .portfolio-case .case-act-body > aside > * { min-width: 0; }
+
+/* ── Tipografía ─────────────────────────────────────────────────────────────────────────────── */
+.portfolio-case .case-main h1 { font-size: var(--case-fs-display); font-weight: 550; line-height: 1.08; letter-spacing: -.045em; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.portfolio-case .case-main h2 { max-width: 28ch; font-size: var(--case-fs-h2); font-weight: 550; line-height: 1.15; letter-spacing: -.035em; margin: 0; text-wrap: pretty; }
+.portfolio-case .case-main h3 { font-size: var(--case-fs-h3); font-weight: 550; line-height: 1.35; margin: 0; }
+.portfolio-case .case-lead { max-width: 60ch; font-size: var(--case-fs-lead); line-height: 1.65; color: var(--text-secondary); }
+.portfolio-case .case-subtitle { max-width: 40ch; font-family: var(--home-serif); font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.45; color: var(--text-accent); }
+.portfolio-case :is(.fintech-prose, .mb-prose, .fl-prose, .pending-prose, .nodo-prose) { display: grid; gap: 20px; max-width: var(--case-measure); font-size: var(--case-fs-body); line-height: var(--case-lh-body); color: var(--text-secondary); }
+.portfolio-case :is(.fintech-prose, .mb-prose, .fl-prose, .pending-prose) p { font-size: inherit; line-height: inherit; color: inherit; }
+.portfolio-case .fintech-rule { font-weight: 600; color: var(--text-primary); }
+.portfolio-case :is(figcaption, .fintech-caption, .fintech-image-key, .mb-caption, .fl-caption, .pending-caption, .fintech-transcript, .mb-transcript, .fl-transcript, .documentary-note, .case-scope) { max-width: 90ch; font-size: var(--case-fs-small); line-height: 1.75; color: var(--text-secondary); }
+.portfolio-case :is(.fintech-label, .mb-label, .documentary-kind, .case-compare-control span) { display: block; font: 500 var(--case-fs-label)/1.6 var(--font-mono); letter-spacing: .04em; color: var(--text-accent); margin-bottom: 12px; overflow-wrap: anywhere; }
+.portfolio-case .case-main code { font-family: var(--font-mono); font-size: .92em; }
+.portfolio-case .case-main :is(ul, ol).fintech-edge-cases, .portfolio-case .case-main :is(.fintech-transcript, .fintech-edge-cases) ul, .portfolio-case .fl-transcript ul { list-style: disc; padding-left: 1.25em; display: grid; gap: 8px; }
+.portfolio-case .case-main ol.fl-transcript { list-style: decimal; padding-left: 1.5em; }
+
+/* ── Apertura: encabezado + ficha de contexto ───────────────────────────────────────────────── */
+.portfolio-case .case-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: var(--case-gap); margin-top: var(--case-space-l); }
+.portfolio-case .case-hero-copy { display: grid; gap: var(--case-space-m); min-width: 0; align-content: start; }
+.portfolio-case .case-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.portfolio-case .case-tag { border-radius: 2px; max-width: 100%; padding: 6px 10px; }
+.portfolio-case .case-tag span { font: 500 10px/1.5 var(--font-mono); letter-spacing: .05em; overflow-wrap: anywhere; }
+.portfolio-case .case-hero-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.portfolio-case .case-back { padding-inline: 0; border-radius: var(--control-radius); font-size: 13px; color: var(--text-secondary); }
+.portfolio-case .case-back:hover { color: var(--text-accent); background: transparent; text-decoration: underline; text-underline-offset: 5px; }
+.portfolio-case .case-presentation { display: block; width: 100%; min-width: 0; max-width: 920px; justify-self: center; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 4px; overflow: hidden; }
+.portfolio-case .case-presentation img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; max-height: 560px; }
+.portfolio-case .case-context { padding-block: var(--case-space-l) var(--case-space-xl); border-top: 1px solid var(--border-default); }
+.portfolio-case .case-context h2 { max-width: none; margin-bottom: var(--case-space-m); font: 500 var(--case-fs-label)/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-accent); }
+.portfolio-case .case-context dl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.portfolio-case .case-context dl > div { grid-column: span 4; min-width: 0; padding: 16px 18px; border: 1px solid var(--border-default); border-radius: 4px; background: var(--bg-secondary); }
+.portfolio-case .case-context dl > div[data-wide] { grid-column: span 12; border-color: var(--border-interactive); background: var(--brand-soft); }
+.portfolio-case .case-context dt { font: 500 11px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 6px; }
+.portfolio-case .case-context dd { font-size: 15px; line-height: 1.6; color: var(--text-primary); }
+.portfolio-case .case-context dl > div[data-wide] dd { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; font-weight: 500; letter-spacing: -.015em; max-width: 62ch; }
+.portfolio-case .case-scope { margin-top: var(--case-space-m); max-width: 90ch; }
+
+/* Encabezado de sección (SectionHeader) y filas editoriales */
+.portfolio-case .case-section-header { display: grid; gap: 8px; width: 100%; min-width: 0; }
+.portfolio-case .case-section-header > div:first-child > span:first-child { display: none; }
+.portfolio-case .case-section-header > div:first-child > span:last-child { font: 500 var(--case-fs-label)/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-accent); }
+.portfolio-case :is(.case-editorial-row, .fl-argument, .pending-argument) { display: grid; gap: var(--case-space-m); width: 100%; min-width: 0; align-content: start; }
+.portfolio-case .case-editorial-followup { display: block; width: 100%; }
+
+/* ── Evidencia: grillas, figuras, imágenes ampliables, tablas ───────────────────────────────── */
+.portfolio-case :is(.fintech-dual, .fintech-recovery, .mb-comparison, .mb-chain, .mb-architecture, .fl-wireframes, .fl-pair, .fl-mobile-pair, .fintech-states-desktop, .pending-layout-comparison .pending-evidence-group) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-gap); align-items: start; width: 100%; }
+.portfolio-case :is(.pending-evidence-group, .fl-contrast, .fl-process-comparison, .mb-designed, .fintech-states, .fintech-cover, .fintech-kyc-start, .fintech-operation-summary) { display: grid; gap: var(--case-space-m); min-width: 0; width: 100%; }
+.portfolio-case :is(figure, .mb-figure, .fl-figure, .pending-figure) { margin: 0; min-width: 0; }
+.portfolio-case :is(.fintech-image-trigger, .mb-image-trigger, .fl-image-trigger, .pending-image-trigger) { position: relative; display: block; width: 100%; min-width: 0; padding: 0; border: 1px solid var(--border-default); border-radius: 4px; background: var(--bg-secondary); cursor: zoom-in; text-align: left; }
+.portfolio-case :is(.fintech-image-trigger, .mb-image-trigger, .fl-image-trigger, .pending-image-trigger) img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; border-radius: 3px; }
+.portfolio-case :is(.fintech-enlarge, .mb-enlarge, .fl-enlarge, .pending-enlarge) { display: block; padding: 10px 12px; font: 400 var(--case-fs-label)/1.7 var(--font-mono); color: var(--text-accent); background: var(--bg-secondary); border-top: 1px solid var(--border-default); }
+.portfolio-case .fl-figure:not(:has(img[alt*="mobile"])) .fl-image-trigger { width: fit-content; max-width: 100%; }
+.portfolio-case .mb-reference, .portfolio-case .mb-editorial-review { padding: 20px; border: 1px dashed var(--border-default); border-radius: 4px; background: var(--bg-secondary); }
+.portfolio-case .mb-requirement { border-top: 1px solid var(--text-accent); padding-top: 16px; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+.portfolio-case .mb-requirement ul { list-style: disc; padding-left: 20px; margin-bottom: 12px; }
+.portfolio-case .mb-requirement dl, .portfolio-case .mb-editorial-pair dl { display: grid; gap: 16px; margin-bottom: 20px; }
+.portfolio-case .mb-messages { list-style: none; display: grid; gap: 20px; padding: 24px; border-left: 2px solid var(--text-accent); background: var(--bg-secondary); }
+.portfolio-case .mb-messages strong { display: block; color: var(--text-primary); }
+.portfolio-case .mb-editorial-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-space-m); margin-top: var(--case-space-m); }
+.portfolio-case .mb-editorial-pair article { padding: 24px; background: var(--bg-primary); border: 1px solid var(--border-default); border-radius: 4px; }
+.portfolio-case .mb-editorial-review summary { cursor: pointer; color: var(--text-accent); font-size: 15px; line-height: 1.7; }
+.portfolio-case .mb-end-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--case-space-m); }
+.portfolio-case :is(.mb-source, .fl-source) { color: var(--text-accent); text-decoration: underline; text-underline-offset: 4px; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.portfolio-case :is(.mb-source, figcaption a) { display: inline-block; white-space: nowrap; overflow-wrap: normal; }
+.portfolio-case :is(.fl-table-wrap, .mb-table-wrap, .pending-document, .nodo-contracts) { width: 100%; min-width: 0; overflow-x: auto; }
+.portfolio-case .case-main table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+.portfolio-case .case-main caption { text-align: left; font: 400 13px/1.6 var(--font-mono); color: var(--text-accent); padding-bottom: 12px; }
+.portfolio-case .case-main :is(th, td) { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--border-default); overflow-wrap: anywhere; }
+.portfolio-case .case-main th { font-weight: 550; color: var(--text-primary); }
+.portfolio-case .case-main thead { background: var(--bg-secondary); }
+.portfolio-case blockquote, .portfolio-case .fl-testimony blockquote { display: grid; gap: 18px; padding-left: 24px; border-left: 2px solid var(--text-accent); font-size: var(--case-fs-body); line-height: var(--case-lh-body); color: var(--text-secondary); }
+.portfolio-case .fl-preview-pan { max-width: 100%; overflow: auto; overscroll-behavior-x: contain; }
+.portfolio-case .fl-pan-hint { display: none; }
+.portfolio-case .fl-end { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+
+/* Evidencia documental (síntesis de documentos de cada caso) */
+.portfolio-case .documentary-evidence { width: 100%; min-width: 0; padding-block: var(--case-space-m); border-block: 1px solid var(--border-default); color: var(--text-secondary); }
+.portfolio-case .documentary-evidence:has(+ .documentary-evidence), .portfolio-case .case-act-body > section > .documentary-evidence:last-child { border-bottom: 0; }
+.portfolio-case .documentary-evidence h3 { color: var(--text-primary); margin-bottom: var(--case-space-m); }
+.portfolio-case .documentary-evidence dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.portfolio-case .documentary-evidence dt { font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--text-primary); margin-bottom: 8px; }
+.portfolio-case .documentary-evidence dd { font-size: 16px; line-height: 1.8; max-width: 65ch; }
+.portfolio-case .documentary-artifact { width: 100%; max-width: 800px; margin: 28px 0 0; min-width: 0; }
+.portfolio-case .documentary-artifact .pending-image-trigger { width: 100%; cursor: zoom-in; }
+.portfolio-case .documentary-artifact .pending-image-trigger img { max-height: 420px; }
+
+/* Galería de capturas (NODO) */
+.portfolio-case .case-gallery { display: grid; gap: var(--case-gap); min-width: 0; }
+.portfolio-case .case-gallery button { border-radius: var(--control-radius); text-align: left; min-width: 0; }
+.portfolio-case .case-gallery-note { background: var(--brand-soft); border: 1px solid var(--border-default); color: var(--text-secondary); border-radius: 4px; }
+.portfolio-case .case-capture { width: fit-content; max-width: 100%; border-radius: 4px; }
+.portfolio-case .case-capture img { max-height: 480px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+
+/* ── Comparador Antes / Después ─────────────────────────────────────────────────────────────── */
+.portfolio-case .case-compare { display: grid; gap: 12px; max-width: 1100px; width: 100%; --compare: 50%; }
+.portfolio-case .case-compare-stage { position: relative; overflow: hidden; border: 1px solid var(--border-default); border-radius: 4px; background: var(--bg-secondary); }
+.portfolio-case .case-compare-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left top; }
+.portfolio-case .case-compare-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--compare)); }
+.portfolio-case .case-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--compare); width: 2px; margin-left: -1px; background: var(--text-accent); pointer-events: none; }
+.portfolio-case .case-compare-tag { position: absolute; top: 12px; padding: 4px 8px; border-radius: 2px; background: var(--bg-primary); border: 1px solid var(--border-default); font: 500 11px/1.4 var(--font-mono); color: var(--text-primary); }
+.portfolio-case .case-compare-tag[data-side="before"] { left: 12px; }
+.portfolio-case .case-compare-tag[data-side="after"] { right: 12px; }
+.portfolio-case .case-compare-control { display: grid; gap: 4px; }
+.portfolio-case .case-compare-control span { margin-bottom: 0; }
+.portfolio-case .case-compare-control input { width: 100%; accent-color: var(--text-accent); min-height: 44px; }
+
+/* ── Cierre: siguiente caso ─────────────────────────────────────────────────────────────────── */
+.portfolio-case .case-end { padding-block: var(--case-space-xl); border-top: 1px solid var(--border-default); }
+.portfolio-case .case-act-body > nav[aria-label="Navegación entre casos"], .portfolio-case .case-end > nav { padding-block: 0; }
+.portfolio-case .case-nav-card { position: relative; border: 0; background: transparent; border-radius: 0; padding: 24px 0; }
+.portfolio-case .case-nav-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--text-accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--motion-duration-exit) var(--motion-easing-exit); }
+.portfolio-case .case-nav-card p { overflow-wrap: anywhere; }
+.portfolio-case .case-nav-card p:first-child { font-size: 24px; font-weight: 550; letter-spacing: -.025em; transition: color var(--motion-duration-feedback) var(--motion-easing-default); }
+.portfolio-case .case-nav-card p:last-child { font-size: 12px; font-weight: 400; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-case .case-nav-card:hover::before { transform: scaleX(1); transition: transform var(--motion-duration-transition) var(--motion-easing-expressive); }
+  .portfolio-case .case-nav-card:hover p:first-child { color: var(--text-accent); }
+}
+.portfolio-case .case-nav-card:focus-visible::before { transform: scaleX(1); }
+.portfolio-case .case-nav-card:focus-visible p:first-child { color: var(--text-accent); }
+.portfolio-case .case-nav-card:active::before { background: var(--text-primary); transform: scaleX(1); }
+.portfolio-case .case-nav-card:active p:first-child { color: var(--text-primary); }
+
+/* ── Barra de progreso de lectura (scroll-driven) ──────────────────────────────────────────── */
+.case-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .case-progress { display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; pointer-events: none; }
+  .case-progress > span { display: block; height: 100%; background: var(--text-accent); transform: scaleX(0); transform-origin: left center; animation: case-progress linear both; animation-timeline: scroll(root block); }
+  @keyframes case-progress { to { transform: scaleX(1); } }
+}
+
+/* ── Visor único de imágenes (CaseLightbox) ─────────────────────────────────────────────────── */
+.case-dialog { color: var(--text-primary); background: var(--overlay-card); border: 1px solid var(--border-default); border-radius: var(--control-radius); padding: 20px; width: min(1320px, calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; }
+.case-dialog::backdrop { background: var(--overlay-scrim); }
+.case-dialog-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.case-dialog-toolbar h3 { flex: 1 1 260px; font-size: 18px; line-height: 1.4; }
+.case-dialog-toolbar button { min-height: 44px; min-width: 44px; padding: 10px 14px; border: 1px solid var(--border-default); border-radius: var(--control-radius); font-size: 14px; color: var(--text-accent); cursor: pointer; }
+.case-dialog-toolbar button:disabled { color: var(--text-tertiary); cursor: not-allowed; }
+.case-dialog-counter { font: 14px/1 var(--font-mono); color: var(--text-secondary); }
+.case-dialog :is(button, [tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.case-dialog-viewport { width: 100%; max-height: 65dvh; overflow: auto; background: var(--bg-secondary); overscroll-behavior: contain; }
+.case-dialog-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 65dvh; margin-inline: auto; }
+.case-dialog-viewport.is-natural img { max-height: none; margin: 0; }
+.case-dialog-caption { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+/* ── Foco y movimiento ──────────────────────────────────────────────────────────────────────── */
+.portfolio-case .case-main :is(button, a, summary, input, [tabindex]):focus-visible { outline: 2px solid var(--text-accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .case-progress { display: none; }
+  .portfolio-case .case-nav-card::before, .portfolio-case .case-nav-card p:first-child { transition: none; }
+  .portfolio-case .case-gallery img { transition: none; transform: none; }
+}
+
+/* ── Tablet y móvil: el riel pasa arriba de cada acto; todas las grillas se apilan ──────────── */
+@media (max-width: 1199px) {
+  .portfolio-case .case-main :is(.case-hero, .case-context, .case-act, .case-end) { width: calc(100% - 40px); }
+  .portfolio-case .case-hero-layout { grid-template-columns: 1fr; }
+  .portfolio-case .case-presentation { justify-self: start; max-width: 760px; }
+  .portfolio-case .case-act { grid-template-columns: 1fr; gap: var(--case-space-m); }
+  .portfolio-case .case-act-rail > p { position: static; display: flex; gap: 12px; }
+  .portfolio-case .case-context dl > div { grid-column: span 6; }
+  .portfolio-case .case-context dl > div[data-wide] { grid-column: span 12; }
+}
+@media (max-width: 1023px) {
+  .portfolio-case :is(.fintech-dual, .fintech-recovery, .mb-comparison, .mb-chain, .mb-architecture, .fl-wireframes, .fl-pair, .fintech-states-desktop, .pending-layout-comparison .pending-evidence-group) { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  :root { --case-fs-body: 16px; }
+  .portfolio-case .case-context dl > div { grid-column: span 12; }
+  .portfolio-case :is(.fl-mobile-pair, .mb-editorial-pair, .documentary-evidence dl) { grid-template-columns: 1fr; }
+  .portfolio-case .case-main :is(th, td) { padding: 12px 8px; font-size: 13px; }
+  .portfolio-case .fintech-states-desktop { display: none; }
+  .portfolio-case .fintech-states-mobile { display: grid; gap: 32px; }
+  .portfolio-case .fintech-button-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .portfolio-case .fintech-button-cells .fintech-image-trigger img { width: 93px; max-width: 100%; margin-inline: auto; }
+  .portfolio-case .fintech-field-cells { display: grid; gap: 24px; }
+  .portfolio-case .fintech-state-key { display: none; }
+  .portfolio-case .fl-wide-preview .fl-image-trigger { min-width: 740px; }
+  .portfolio-case .fl-pan-hint { display: block; font-size: 12px; line-height: 1.7; color: var(--text-accent); margin-bottom: 8px; }
+  .case-dialog { padding: 16px; }
+}
+@media (min-width: 768px) { .portfolio-case .fintech-states-mobile { display: none; } }
