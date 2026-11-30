@@ -123,6 +123,11 @@ html.light {
   --glass: color-mix(in srgb, var(--bg-primary) 76%, transparent);
   --glass-blur: 14px;
   --motion-duration-live: 2400ms; /* pulso lento del punto «disponible»: único bucle del sitio */
+  /* Fondos de las capturas de los proyectos mostradas en marcos de dispositivo (color del sitio capturado, no de la interfaz) */
+  --capture-night: #030711;
+  --capture-lavender: #e9ecf5;
+  --capture-sky: #dce8f2;
+  --capture-paper: #f8f7f2;
   --motion-blur-in: 8px;         /* excepción declarada: blur solo en entradas de una vez (titular y revelados) */
 
   /* Escala editorial de los casos: una sola para los siete. */
