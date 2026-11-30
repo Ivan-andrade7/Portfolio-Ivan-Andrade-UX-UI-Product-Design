@@ -10,11 +10,13 @@ import CtaFinal from "@/components/CtaFinal";
 import Contact from "@/components/Contact";
 import ScrollReveal from "@/components/ScrollReveal";
 import PointerSpotlight from "@/components/PointerSpotlight";
+import WindowName from "@/components/WindowName";
 import "./home.css";
 
 export default function Home() {
   return (
     <div className="portfolio-home">
+      <WindowName name="ivan-portfolio" />
       <HomeNavbar />
       <ScrollReveal />
       <PointerSpotlight />

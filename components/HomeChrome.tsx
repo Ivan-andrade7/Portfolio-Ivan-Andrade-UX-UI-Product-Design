@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import CrossJourneyAccess from "@/components/CrossJourneyAccess";
@@ -24,7 +25,16 @@ function HomeLogo() {
   return <span className="home-logo"><span className="home-logo-image"><Image src={theme === "light" ? "/brand/ivan-andrade-monogram-light.svg" : "/brand/ivan-andrade-monogram-dark.svg"} width={358} height={310} alt="" className="home-logo-mark" /></span><span>Iván Andrade<span className="home-logo-role">UX/UI · Product Design</span></span></span>;
 }
 
-export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMode?: boolean; servicesMode?: boolean }) {
+/** Logo: en servicios vuelve al portfolio en su propia pestaña; en el portfolio es el inicio de la misma pestaña. */
+function BrandLink({ servicesMode }: { servicesMode: boolean }) {
+  return servicesMode
+    ? <a href="/" target="ivan-portfolio" aria-label="Iván Andrade · Portfolio (se abre en su propia pestaña)"><HomeLogo /></a>
+    : <Link href="/" aria-label="Iván Andrade · Inicio"><HomeLogo /></Link>;
+}
+
+export function HomeNavbar({ caseMode: caseModeProp = false, servicesMode = false }: { caseMode?: boolean; servicesMode?: boolean }) {
+  const pathname = usePathname();
+  const caseMode = caseModeProp || (servicesMode && pathname !== "/servicios-web");
   const links = servicesMode ? SERVICES_LINKS : LINKS;
   const { theme, toggle } = useTheme();
   const [themeTouched, setThemeTouched] = useState(false);
@@ -90,7 +100,7 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
     <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
     {!servicesMode && <CommandMenu />}
     <div className="home-container home-navbar">
-      <Link href="/" aria-label="Iván Andrade · Inicio"><HomeLogo /></Link>
+      <BrandLink servicesMode={servicesMode} />
       <nav ref={navRef} className="home-desktop-nav" aria-label="Navegación principal" onPointerLeave={() => setHovered(null)} onBlur={() => setHovered(null)}>{links.map(link => <a key={link.href} href={navHref(link.href)} data-nav-href={link.href} onClick={() => navigate(link.href)} onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(link.href); }} onFocus={() => setHovered(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}</a>)}<span className="home-nav-indicator" aria-hidden="true" /><CrossJourneyAccess destination={servicesMode ? "portfolio" : "services"} /></nav>
       <div className="home-nav-tools">
         {!servicesMode && <span className="home-search-trigger"><CommandMenuTrigger /></span>}
@@ -110,12 +120,14 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
   </header>;
 }
 
-export function HomeFooter({ caseMode = false, servicesMode = false }: { caseMode?: boolean; servicesMode?: boolean }) {
+export function HomeFooter({ caseMode: caseModeProp = false, servicesMode = false }: { caseMode?: boolean; servicesMode?: boolean }) {
+  const pathname = usePathname();
+  const caseMode = caseModeProp || (servicesMode && pathname !== "/servicios-web");
   const links = servicesMode ? SERVICES_LINKS : LINKS;
   const prefix = caseMode ? (servicesMode ? "/servicios-web" : "/") : "";
   return <footer className="home-footer"><div className="home-container">
-    <div className="home-footer-top"><Link href="/" aria-label="Iván Andrade · Inicio"><HomeLogo /></Link><p>{servicesMode ? <>Landings, sitios y tiendas online.<br />Diseño e implementación web por alcance.</> : <>UX/UI y Product Design.<br />Diseño e implementación web.</>}</p><a href="#inicio" className="home-text-link">Volver arriba ↑</a></div>
-    <div className="home-footer-links"><nav aria-label="Navegación del pie">{links.map(link => <a key={link.href} href={link.href.startsWith("#") ? `${prefix}${link.href}` : link.href}>{link.label}</a>)}{servicesMode && <a href="/">Portfolio</a>}</nav><nav aria-label="Perfiles y contacto"><a href="mailto:ivanandradeuxui@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/ivan-andrade-uxui/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://wa.me/5492346683761" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav></div>
+    <div className="home-footer-top"><BrandLink servicesMode={servicesMode} /><p>{servicesMode ? <>Landings, sitios y tiendas online.<br />Diseño e implementación web por alcance.</> : <>UX/UI y Product Design.<br />Diseño e implementación web.</>}</p><a href="#inicio" className="home-text-link">Volver arriba ↑</a></div>
+    <div className="home-footer-links"><nav aria-label="Navegación del pie">{links.map(link => <a key={link.href} href={link.href.startsWith("#") ? `${prefix}${link.href}` : link.href}>{link.label}</a>)}{servicesMode && <a href="/" target="ivan-portfolio">Portfolio<span className="sr-only"> (se abre en su propia pestaña)</span></a>}</nav><nav aria-label="Perfiles y contacto"><a href="mailto:ivanandradeuxui@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/ivan-andrade-uxui/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://wa.me/5492346683761" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav></div>
     <div className="home-footer-bottom"><span>© 2026 Iván Andrade</span><span>Chivilcoy, Provincia de Buenos Aires, Argentina · Diseño con criterio</span></div>
   </div></footer>;
 }

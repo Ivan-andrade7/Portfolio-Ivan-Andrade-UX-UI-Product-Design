@@ -16,10 +16,10 @@ export interface Project {
   images: ProjectImages;
 }
 
-export default function ProjectCard({ project, featured = false, compact = false, context = "home" }: { project: Project; featured?: boolean; compact?: boolean; context?: string }) {
+export default function ProjectCard({ project, featured = false, compact = false, context = "home", href, ctaLabel = "Ver caso", chipLabel }: { project: Project; featured?: boolean; compact?: boolean; context?: string; href?: string; ctaLabel?: string; chipLabel?: string }) {
   const titleId = `${context}-project-${project.id}`, metaId = `${context}-project-meta-${project.id}`;
   return (
-    <Link href={`/proyectos/${project.id}`} data-spotlight data-cursor-chip aria-labelledby={titleId} aria-describedby={metaId} className={`home-project${featured ? " home-project-featured" : ""}${compact ? " home-project-compact" : ""}`}>
+    <Link href={href ?? `/proyectos/${project.id}`} data-spotlight data-cursor-chip data-cursor-label={chipLabel} aria-labelledby={titleId} aria-describedby={metaId} className={`home-project${featured ? " home-project-featured" : ""}${compact ? " home-project-compact" : ""}`}>
       <div className="home-project-media">
       <span className="home-project-plate home-project-plate-back" aria-hidden="true" />
       <span className="home-project-plate" aria-hidden="true" />
@@ -36,7 +36,7 @@ export default function ProjectCard({ project, featured = false, compact = false
         {project.decision && !compact && <p className="home-project-decision"><span>Decisión de diseño</span>{project.decision}</p>}
         <p className="home-project-desc">{project.longDesc}</p>
         {!compact && <ul className="home-project-tags" aria-label="Temas del proyecto">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
-        <div className="home-project-bottom"><span>{project.role}</span><span className="home-text-link">Ver caso <ArrowUpRight size={16} aria-hidden /></span></div>
+        <div className="home-project-bottom"><span>{project.role}</span><span className="home-text-link">{ctaLabel} <ArrowUpRight size={16} aria-hidden /></span></div>
       </div>
     </Link>
   );

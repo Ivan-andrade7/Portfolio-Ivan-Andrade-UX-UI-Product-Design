@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Chip de cursor contextual: sobre una tarjeta con [data-cursor-chip] sigue al puntero con una
- * inercia corta y muestra «Explorar caso ↗». Es decorativo (aria-hidden): no reemplaza el foco ni
+ * inercia corta y muestra «Explorar caso ↗» (o el texto de data-cursor-label de la tarjeta). Es decorativo (aria-hidden): no reemplaza el foco ni
  * el enlace, que sigue siendo la tarjeta. Solo con puntero fino y hover; el resto no lo monta.
  * Con movimiento reducido no hay inercia: el chip aparece pegado al cursor.
  */
@@ -24,6 +24,8 @@ export default function CursorChip({ label = "Explorar caso" }: { label?: string
       if (event.pointerType !== "mouse") return;
       const card = (event.target as Element | null)?.closest("[data-cursor-chip]");
       if (!card) { if (inside) { inside = false; delete el.dataset.on; } return; }
+      const text = `${(card as HTMLElement).dataset.cursorLabel || label} ↗`;
+      if (el.textContent !== text) el.textContent = text;
       tx = event.clientX + 18; ty = event.clientY + 18;
       if (!inside) { inside = true; x = tx; y = ty; el.dataset.on = ""; }
       if (!frame) frame = requestAnimationFrame(tick);
@@ -35,6 +37,6 @@ export default function CursorChip({ label = "Explorar caso" }: { label?: string
     window.addEventListener("scroll", rescan, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
     return () => { document.removeEventListener("pointermove", move); window.removeEventListener("scroll", rescan); document.documentElement.removeEventListener("pointerleave", leave); cancelAnimationFrame(frame); };
-  }, []);
+  }, [label]);
   return <span ref={ref} className="cursor-chip" aria-hidden="true">{label} ↗</span>;
 }

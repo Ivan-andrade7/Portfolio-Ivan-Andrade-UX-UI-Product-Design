@@ -15,6 +15,8 @@ type CommandAction = {
   href?: string;
   tag?: string;
   external?: boolean;
+  /** Nombre de ventana: reutiliza la pestaña con ese nombre en lugar de abrir otra (sin noopener). */
+  windowName?: string;
   copy?: string;
 };
 
@@ -33,7 +35,7 @@ const ACTION_RECORDS: CommandAction[] = [
   { id: "nodo", label: "NODO Arquitectura", category: "Casos de estudio", href: "/proyectos/nodo", tag: "Diseño web" },
   { id: "fellowship", label: "Fellowship / No Country", category: "Casos de estudio", href: "/proyectos/fellowship", tag: "Diseño web · Trabajo real" },
   { id: "copy-email", label: "Copiar correo de contacto", category: "Acciones", copy: "ivanandradeuxui@gmail.com", tag: "Email" },
-  { id: "services-web", label: "Servicios web", category: "Enlaces", href: "/servicios-web", external: true, tag: "Diseño e implementación web" },
+  { id: "services-web", label: "Servicios web", category: "Enlaces", href: "/servicios-web", windowName: "ivan-servicios-web", tag: "Diseño e implementación web" },
   { id: "linkedin", label: "Abrir perfil de LinkedIn", category: "Enlaces", href: "https://www.linkedin.com/in/ivan-andrade-uxui/", external: true },
   { id: "cv", label: "Descargar CV actualizado", category: "Acciones", href: "/cv/Iván Andrade - Product Designer UX UI.pdf", tag: "PDF" },
 ];
@@ -74,7 +76,7 @@ function CommandPreview({ action }: { action?: CommandAction }) {
       </div>
     );
   }
-  const detail = action.copy ? action.copy : action.external ? "Se abre en otra pestaña." : action.category === "Secciones" ? "Salta a esa sección del portfolio." : action.tag ?? "";
+  const detail = action.copy ? action.copy : action.windowName ? "Se abre en su propia pestaña." : action.external ? "Se abre en otra pestaña." : action.category === "Secciones" ? "Salta a esa sección del portfolio." : action.tag ?? "";
   return (
     <div className="command-preview" aria-hidden="true">
       <p className="command-preview-kicker">{action.category}</p>
@@ -201,7 +203,9 @@ export default function CommandMenu() {
     }
 
     if (!action.href) return;
-    if (action.external) {
+    if (action.windowName) {
+      window.open(action.href, action.windowName);
+    } else if (action.external) {
       window.open(action.href, "_blank", "noopener,noreferrer");
     } else if (action.href !== pathname) {
       router.push(action.href);
