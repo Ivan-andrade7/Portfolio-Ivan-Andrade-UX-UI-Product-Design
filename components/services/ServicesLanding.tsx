@@ -1,4 +1,4 @@
-import HeroComposition from "@/components/HeroComposition";
+import { HeroSection } from "@/components/Hero";
 import ContactAlternatives from "@/components/services/ContactAlternatives";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import ServiceRow from "@/components/services/ServiceRow";
@@ -64,7 +64,33 @@ const FAQ = [
   { q: "¿Podés trabajar sobre una web o un diseño existente?", a: "Sí, después de revisar su estado, los materiales disponibles y las condiciones técnicas. Así definimos qué puede conservarse, qué se adapta y qué necesita rehacerse." },
   { q: "¿Qué sucede después de publicar?", a: "La entrega contempla el cierre y el soporte inicial acordados. El mantenimiento y las actualizaciones pueden definirse como un adicional, con tareas, frecuencia, tiempos de respuesta y límites propios." },
 ];
-export default function ServicesLanding(){ const content = <><span className="sw-eyebrow">Diseño y desarrollo web</span><h1 id="hero-title">Una web profesional que explique lo que hacés y facilite el contacto.</h1><p className="sw-lead">Diseño landings, sitios y tiendas online para profesionales y pequeños negocios, y te ayudo a ordenar cómo trabajás para que dejes de hacer todo a mano.</p><div className="sw-actions"><a className="sw-button home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a><a className="sw-button home-button home-button-secondary" href="#trabajos">Ver trabajos <ArrowDown size={18} aria-hidden /></a></div><p className="sw-support">Estrategia, UX/UI, diseño responsive e implementación dentro de un alcance claro.</p></>; return <main id="contenido-principal" tabIndex={-1}><section id="inicio" className="sw-integrated-hero" aria-labelledby="hero-title"><HeroComposition caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}>{content}</HeroComposition></section>
+export default function ServicesLanding(){ return <main id="contenido-principal" tabIndex={-1}><HeroSection
+  kicker="Iván Andrade · Diseño e implementación web"
+  words={[{ text: "Webs" }, { text: "que" }, { text: "explican", br: true }, { text: "lo" }, { text: "que" }, { text: "hacés.", em: true }]}
+  intro={<>Landings, sitios y tiendas online.<br />Y te ayudo a ordenar cómo trabajás, para dejar de hacer todo a mano.</>}
+  actions={<a className="home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a>}
+  caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}
+  bentoLabel="Primera consulta y áreas de trabajo"
+  bento={<>
+    <article className="bento-tile bento-status">
+      <span className="home-kicker">Primera consulta</span>
+      <p className="bento-big">Tres datos alcanzan</p>
+      <p className="bento-sub">Nombre, necesidad y contacto.</p>
+    </article>
+    <article className="bento-tile bento-pillars">
+      <span className="home-kicker">Qué diseño y construyo</span>
+      <ul>
+        <li><b>Sitios</b><span>Landings y sitios con una acción principal.</span></li>
+        <li><b>Tiendas</b><span>Tiendanube, Shopify o WooCommerce con tu catálogo.</span></li>
+        <li><b>Procesos</b><span>Automatización y paneles para evitar tareas a mano.</span></li>
+      </ul>
+    </article>
+    <article className="bento-tile bento-scope">
+      <p className="bento-big">UX/UI, responsive e implementación</p>
+      <p className="bento-sub">Estrategia dentro de un alcance claro. <a href="#trabajos" className="home-text-link">Ver trabajos <ArrowDown size={16} aria-hidden /></a></p>
+    </article>
+  </>}
+/>
 <section id="servicios" className="sw-wrap sw-section" aria-labelledby="services-title"><div className="sw-head"><span className="sw-eyebrow">Servicios</span><h2 id="services-title">Elegí por dónde empezar.</h2><p>Para que tu negocio se entienda, venda online y trabaje con menos tareas manuales. Elegí lo que necesitás y contame tu caso.</p></div>
 <div className="sw-cards">{SERVICE_GROUPS.map(group => <article className="sw-card" key={group.title}><h3>{group.title}</h3><p className="sw-card-lead">{group.lead}</p><div className="sw-rows">{group.items.map(item => <ServiceRow key={item.name} name={item.name} text={item.text} project={item.project} />)}</div></article>)}</div>
 <p className="sw-aside">Si ya tenés una web o un diseño, lo revisamos y vemos qué conservar. El mantenimiento y las actualizaciones se suman como complemento, con alcance acordado por separado.</p></section>

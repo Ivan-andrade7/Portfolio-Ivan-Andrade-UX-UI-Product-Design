@@ -43,7 +43,7 @@
 .portfolio-home .home-search-trigger button { min-height: 44px; border-radius: var(--control-radius); }
 .portfolio-home .home-icon-button, .portfolio-home .home-nav-cv { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; color: var(--text-primary); border: 1px solid var(--border-default); border-radius: var(--control-radius); }
 .portfolio-home .home-icon-button:hover, .portfolio-home .home-nav-cv:hover { background: var(--bg-secondary); border-color: var(--text-accent); }
-.portfolio-home .home-nav-cv { padding-inline: 12px; font-size: 12px; }
+.portfolio-home .home-nav-cv { width: 64px; padding-inline: 0; font-size: 12px; }
 .portfolio-home .home-menu-toggle { display: none; }
 .portfolio-home .home-footer { border-top: 1px solid var(--border-default); padding-block: 48px 24px; background: var(--bg-secondary); }
 .portfolio-home .home-footer-top { display: flex; gap: 24px; justify-content: space-between; align-items: flex-start; padding-bottom: 32px; }

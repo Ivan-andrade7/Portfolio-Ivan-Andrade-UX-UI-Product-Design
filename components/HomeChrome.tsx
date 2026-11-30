@@ -94,8 +94,10 @@ export function HomeNavbar({ caseMode = false, servicesMode = false }: { caseMod
       <nav ref={navRef} className="home-desktop-nav" aria-label="Navegación principal" onPointerLeave={() => setHovered(null)} onBlur={() => setHovered(null)}>{links.map(link => <a key={link.href} href={navHref(link.href)} data-nav-href={link.href} onClick={() => navigate(link.href)} onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(link.href); }} onFocus={() => setHovered(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}</a>)}<span className="home-nav-indicator" aria-hidden="true" /><CrossJourneyAccess destination={servicesMode ? "portfolio" : "services"} /></nav>
       <div className="home-nav-tools">
         {!servicesMode && <span className="home-search-trigger"><CommandMenuTrigger /></span>}
+        {servicesMode && <span className="home-search-trigger home-search-slot" aria-hidden="true" inert><CommandMenuTrigger /></span>}
         <button type="button" onClick={() => { setThemeTouched(true); toggle(); }} className="home-icon-button" aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}><span key={theme} className="home-theme-icon" data-animate={themeTouched}>{theme === "dark" ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}</span></button>
         {!servicesMode && <a href={CV} download className="home-nav-cv"><Download size={16} aria-hidden /><span>CV</span></a>}
+        {servicesMode && <a href="#contacto" className="home-nav-cv home-nav-cta" onClick={() => navigate("#contacto")}>Hablar</a>}
         <button ref={toggleRef} type="button" className="home-icon-button home-menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="home-mobile-nav" aria-label={open ? "Cerrar menú" : "Abrir menú"}>{open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}</button>
       </div>
     </div>

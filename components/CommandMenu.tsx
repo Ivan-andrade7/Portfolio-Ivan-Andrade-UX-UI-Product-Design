@@ -33,6 +33,7 @@ const ACTION_RECORDS: CommandAction[] = [
   { id: "nodo", label: "NODO Arquitectura", category: "Casos de estudio", href: "/proyectos/nodo", tag: "Diseño web" },
   { id: "fellowship", label: "Fellowship / No Country", category: "Casos de estudio", href: "/proyectos/fellowship", tag: "Diseño web · Trabajo real" },
   { id: "copy-email", label: "Copiar correo de contacto", category: "Acciones", copy: "ivanandradeuxui@gmail.com", tag: "Email" },
+  { id: "services-web", label: "Servicios web", category: "Enlaces", href: "/servicios-web", external: true, tag: "Diseño e implementación web" },
   { id: "linkedin", label: "Abrir perfil de LinkedIn", category: "Enlaces", href: "https://www.linkedin.com/in/ivan-andrade-uxui/", external: true },
   { id: "cv", label: "Descargar CV actualizado", category: "Acciones", href: "/cv/Iván Andrade - Product Designer UX UI.pdf", tag: "PDF" },
 ];

@@ -1,18 +1,60 @@
+import type { CSSProperties, ReactNode } from "react";
 import HeroComposition from "@/components/HeroComposition";
 import { ArrowDown } from "lucide-react";
 
-export default function Hero() {
+/** Palabra del titular: entra con el escalonado de `--i`; `em` va en cursiva; `br` corta línea solo en escritorio. */
+export type HeroWord = { text: string; em?: boolean; br?: boolean };
+
+type HeroSectionProps = {
+  kicker: string;
+  words: HeroWord[];
+  intro: ReactNode;
+  actions: ReactNode;
+  caption: ReactNode;
+  bento: ReactNode;
+  bentoLabel: string;
+};
+
+/**
+ * Un solo Hero para el portfolio y para /servicios-web: mismo contenedor, mismo marco del retrato,
+ * mismas clases y mismo Bento. Cada recorrido aporta solo su contenido.
+ */
+export function HeroSection({ kicker, words, intro, actions, caption, bento, bentoLabel }: HeroSectionProps) {
   return (
     <section id="inicio" className="home-hero" aria-labelledby="hero-heading">
-      <HeroComposition caption={<><span>Chivilcoy, Provincia de Buenos Aires</span><span>Remoto o híbrido</span></>}>
-        <p className="home-kicker">Iván Andrade · Product Designer UX/UI · IA aplicada</p>
-        <h1 id="hero-heading"><span className="hw" style={{ "--i": 0 } as React.CSSProperties}>Diseño</span>{" "}<span className="hw" style={{ "--i": 1 } as React.CSSProperties}>experiencias</span><br className="home-desktop-break" />{" "}<span className="hw" style={{ "--i": 2 } as React.CSSProperties}>digitales</span>{" "}<em className="hw" style={{ "--i": 3 } as React.CSSProperties}>claras.</em></h1>
-        <p className="home-hero-intro">En productos, servicios y plataformas.<br />Y en webs que conectan una propuesta con las personas.</p>
-        <div className="home-hero-actions">
-          <a href="#proyectos" className="home-button home-button-primary">Ver proyectos <ArrowDown size={18} aria-hidden /></a>
-        </div>
+      <HeroComposition caption={caption}>
+        <p className="home-kicker">{kicker}</p>
+        <h1 id="hero-heading">
+          {words.map((word, index) => {
+            const style = { "--i": index } as CSSProperties;
+            const Tag = word.em ? "em" : "span";
+            return (
+              <span key={`${word.text}-${index}`}>
+                <Tag className="hw" style={style}>{word.text}</Tag>
+                {word.br ? <br className="home-desktop-break" /> : null}
+                {index < words.length - 1 ? " " : null}
+              </span>
+            );
+          })}
+        </h1>
+        <p className="home-hero-intro">{intro}</p>
+        <div className="home-hero-actions">{actions}</div>
       </HeroComposition>
-      <div className="home-bento home-container" aria-label="Disponibilidad y áreas de trabajo">
+      <div className="home-bento home-container" aria-label={bentoLabel}>{bento}</div>
+    </section>
+  );
+}
+
+export default function Hero() {
+  return (
+    <HeroSection
+      kicker="Iván Andrade · Product Designer UX/UI · IA aplicada"
+      words={[{ text: "Diseño" }, { text: "experiencias", br: true }, { text: "digitales" }, { text: "claras.", em: true }]}
+      intro={<>En productos, servicios y plataformas.<br />Y en webs que conectan una propuesta con las personas.</>}
+      actions={<a href="#proyectos" className="home-button home-button-primary">Ver proyectos <ArrowDown size={18} aria-hidden /></a>}
+      caption={<><span>Chivilcoy, Provincia de Buenos Aires</span><span>Remoto o híbrido</span></>}
+      bentoLabel="Disponibilidad y áreas de trabajo"
+      bento={<>
         <article className="bento-tile bento-status">
           <p className="bento-live"><i aria-hidden />Abierto a oportunidades</p>
           <p className="bento-big">Full-time o part-time</p>
@@ -30,7 +72,7 @@ export default function Hero() {
           <p className="bento-big">Product Design, UX/UI e IA aplicada</p>
           <p className="bento-sub">Diseño e implementación web. Abierto a distintos sectores y contextos.</p>
         </article>
-      </div>
-    </section>
+      </>}
+    />
   );
 }

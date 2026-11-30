@@ -19,7 +19,7 @@ export default function ModeCard({ mode }: { mode: Mode }) {
         </span>
         <Plus className="sw-mode-icon" size={22} aria-hidden />
       </button>
-      <div id={panelId} role="region" aria-label={`Detalle de ${mode.title}`} className="sw-mode-panel">
+      <div id={panelId} role="region" aria-label={`Detalle de ${mode.title}`} className="sw-mode-panel" inert={!open}>
         <div className="sw-mode-panel-inner">
           <dl>
             {mode.rows.map(([label, text]) => (
