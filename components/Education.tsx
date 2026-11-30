@@ -35,11 +35,11 @@ const COMPLETED: EduItem[] = [
   },
   {
     courses: [
-      { name: "UX/UI", href: "/certificados/coderhouse-diseno-ux-ui.pdf" },
-      { name: "UX UI Avanzado", href: "/certificados/coderhouse-ux-ui-avanzado.pdf" },
+      { name: "Diseño UX/UI", href: "/certificados/coderhouse-diseno-ux-ui.pdf" },
+      { name: "Diseño UX/UI Avanzado", href: "/certificados/coderhouse-ux-ui-avanzado.pdf" },
       { name: "UX Research", href: "/certificados/coderhouse-ux-research.pdf" },
       { name: "UI", href: "/certificados/coderhouse-ui.png" },
-      { name: "Prototipado" },
+      { name: "Prototipado con Figma", href: "/certificados/coderhouse-prototipado.pdf" },
       { name: "Product Manager", href: "/certificados/coderhouse-product-manager.pdf" },
     ],
     institution: "Coderhouse",
@@ -49,7 +49,7 @@ const COMPLETED: EduItem[] = [
   {
     courses: [
       { name: "Introducción a la IA", href: "/certificados/talento-tech-introduccion-a-la-ia.pdf" },
-      { name: "UI Design", href: "/certificados/talento-tech-diseno-ui.pdf" },
+      { name: "Diseño UI", href: "/certificados/talento-tech-diseno-ui.pdf" },
     ],
     institution: "Talento Tech",
     status: "Completado",
