@@ -18,3 +18,5 @@ Antes de modificar el sitio:
 4. Verifica el resultado en el navegador despues de cambios visuales o funcionales.
 
 No copies la carpeta documental dentro de este repositorio. La relacion entre ambas se mantiene mediante este contexto y sus rutas canonicas.
+
+Regla de cierre de bloque: Cuando te diga 'cerramos bloque' o al finalizar una funcionalidad, actualizá `ESTADO.md` (en la raíz del repo) con: 1) qué se completó, 2) qué archivos se modificaron, 3) decisiones técnicas o de diseño tomadas, y 4) el próximo paso exacto.

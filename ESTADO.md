@@ -1,0 +1,40 @@
+# ESTADO — Portfolio-rediseno-2026-11
+
+Registro de cierre de bloques de este repositorio (ver la «Regla de cierre de bloque» al final de `AGENTS.md`). Cada bloque nuevo se agrega arriba del anterior.
+
+## Cierre de Etapa 1 · 07/12/2026 · Claude en IVANANDRADE (C:\Users\Ivan)
+
+Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta PC el 07/12/2026. No se ejecutaron build, tests ni navegador en este bloque.
+
+**Ramas**
+- Rama activa: `main`, en `ed4eb7f` y al día con `origin/main`.
+- `servicios-web-v2` apunta al mismo commit que `main` (`ed4eb7f`): su trabajo ya está integrado.
+- `ui-pro-max-v3` quedó en `f1d3cfe` (28/11/2026), 4 commits detrás de `main`; todo su contenido ya está en `main`.
+
+**1) Qué se completó**
+- Rediseño de Home, Hero y Bento:
+  - `22d5cd7` (28/11): rediseño 2026-11 de Home, casos unificados, `/servicios-web`, Bloque 4 y certificados.
+  - `9e4df3e` (28/11): pulido visual editorial, spotlight y microinteracciones nativas.
+  - `f1d3cfe` (28/11): salto visual Bento, showcase multicapa y casos de estudio unificados en 4 actos (`CaseShell`, `CaseCompare`, `case-system.css`; se retiraron los CSS editoriales por caso).
+  - `59a994e` (30/11): nivelación Bento, simetría del Hero (`components/Hero.tsx`, `lib/hero-composition.ts`) y apertura en pestaña nueva.
+- Alineación de `/servicios-web`:
+  - `f9ad5df` (30/11): pestañas con nombre (`WindowName`), hover multicapa y primeras vistas comerciales en `app/servicios-web/proyectos/[slug]`.
+  - `ed4eb7f` (30/11): vistas comerciales Bento con explorador interactivo (`CaseExplorer`, `CaseStage`, `CaseDevices`).
+- Casos comerciales: `lib/commercial-cases.ts` define dos casos, Fellowship («Landing para empresas · No Country») y NODO Arquitectura, que se ven en `/servicios-web/proyectos/fellowship` y `/servicios-web/proyectos/nodo`. Los casos de estudio completos siguen en `/proyectos/fellowship` y `/proyectos/nodo`.
+- Formación: `7405b6d` (30/11) suma Prototipado con Figma y los nombres oficiales de los cursos.
+
+**2) Archivos modificados en este bloque**
+- `AGENTS.md`: regla de cierre al final, apuntando a este `ESTADO.md` en la raíz. Backup previo fuera del repo: `OneDrive\Claude\90-Transicion\2026-12-06-Reorganizacion\backups-agents-md\Portfolio-rediseno-2026-11__AGENTS.md.IVANANDRADE-antes-regla-ESTADO-2026-12-07.bak`.
+- `ESTADO.md`: archivo nuevo, este.
+
+**3) Decisiones técnicas y de diseño registradas**
+- Stack: Next 16.2.9, React 19.2.4, Tailwind 4, TypeScript 5. Sitio estático, sin backend; el contacto abre un mailto.
+- Tokens: fuente de verdad en `app/tokens.css` (decidido por Iván el 27/11/2026, según `CLAUDE.md`); sin valores hardcodeados.
+- Casos de estudio con una estructura común de 4 actos en lugar de un CSS editorial por caso (`f1d3cfe`).
+- Los casos comerciales viven aparte de los casos de estudio, con datos propios en `lib/commercial-cases.ts`.
+- Estrategia, evidencia y narrativa viven fuera del repo, en la carpeta canónica que indica `AGENTS.md`.
+
+**4) Próximo paso exacto**
+1. Revisión final de `/servicios-web` y de sus vistas comerciales (`/servicios-web/proyectos/fellowship` y `/servicios-web/proyectos/nodo`) en 1440, 834 y 390.
+2. Build de producción: `npx tsc --noEmit` y `npm run build`.
+3. Deploy.
