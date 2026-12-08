@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Este repositorio contiene la implementacion del sitio del portfolio. La documentacion general, narrativa, evidencia y criterios de publicacion se mantienen en la carpeta canonica:
 
-`C:/Users/Ivan/OneDrive/Documentos/ChatGPT/Portfolio`
+`%USERPROFILE%\OneDrive\Documentos\ChatGPT\Portfolio` (escritorio: `C:\Users\Ivan\…`; notebook: `C:\Users\ivana\…`)
 
 Antes de modificar el sitio:
 
