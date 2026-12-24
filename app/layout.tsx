@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   title: "Iván Andrade — Product Designer UX/UI · IA aplicada",
   description:
     "Portfolio de Iván Andrade: Product Designer UX/UI con IA aplicada al diseño, al prototipado y a la automatización.",
+  icons: {
+    icon: [
+      { url: "/brand/ivan-andrade-monogram-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/brand/ivan-andrade-monogram-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/apple-icon.png",
+  },
   alternates: {
     canonical: "/",
   },
