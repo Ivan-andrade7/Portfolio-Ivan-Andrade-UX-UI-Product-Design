@@ -529,8 +529,9 @@
 .portfolio-home .tq-dots button[aria-pressed="true"], .portfolio-home .tq-dots button:hover, .portfolio-home .tq-arrow:hover { color: var(--text-accent); border-color: var(--text-accent); background: var(--brand-soft); }
 @media (max-width: 767px) {
   .portfolio-home .tq-card { padding: 22px 20px; }
-  .portfolio-home .tq-card[data-pos="next"] { transform: translate3d(7%, -10px, -120px) rotateY(-10deg); }
-  .portfolio-home .tq-card[data-pos="prev"] { transform: translate3d(-7%, -10px, -120px) rotateY(10deg); }
+  .portfolio-home .tq-deck { margin-bottom: 26px; }
+  .portfolio-home .tq-card[data-pos="next"] { transform: translate3d(0, 24px, -90px) rotateX(4deg); opacity: .6; }
+  .portfolio-home .tq-card[data-pos="prev"] { transform: translate3d(0, 46px, -180px) rotateX(6deg); opacity: .35; }
   .portfolio-home .tq-peek { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
