@@ -89,3 +89,9 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Pedido de Iván (15:19 UTC): seguir con Formación.
 - Hallazgos: dos columnas desbalanceadas (5 completados contra 1 en curso), Git antes que la diplomatura, 6 cursos de Coderhouse amontonados en un título con "|", la etiqueta "Completado" repetida bajo el título "Completado".
 - Hecho: diplomatura destacada (nota 9, contenidos como en el CV, trabajo final Freelancer CRM con enlace); Desarrollo Web en curso con punto animado; cursos por institución como etiquetas que abren su certificado; mismo armado de dos columnas que Sobre mí y Experiencia.
+
+## Cierre: llamado final, Contacto y pie · 28/12 mediodía
+- Pedido de Iván (15:33 UTC): revisar el llamado final, Contacto y el pie.
+- Llamado final: tenía un solo camino que llevaba a Contacto, que está justo debajo. Ahora tiene dos: equipos y reclutadores (Escribirme y Descargar CV) y negocios (Ver servicios web, en su propia pestaña).
+- Contacto: queda igual (formulario que prepara el correo, canales y zona horaria).
+- Pie: suma Servicios web y Descargar CV; el año se toma solo.
