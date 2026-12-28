@@ -106,11 +106,18 @@ export default function Testimonials() {
           })}
         </div>
         <div className="tq-controls">
-          <button type="button" className="tq-arrow" onClick={() => go(active - 1)} aria-label="Recomendación anterior"><ChevronLeft size={20} aria-hidden /></button>
-          <div role="group" aria-label="Seleccionar recomendación" className="tq-dots">
-            {TESTIMONIALS.map((item, i) => <button key={item.name} type="button" aria-label={`Mostrar recomendación de ${item.name}`} aria-pressed={active === i} onClick={() => go(i)}><span>{String(i + 1).padStart(2, "0")}</span></button>)}
+          <div role="group" aria-label="Seleccionar recomendación" className="tq-steps">
+            {TESTIMONIALS.map((item, i) => (
+              <button key={item.name} type="button" aria-label={`Mostrar recomendación de ${item.name}`} aria-pressed={active === i} onClick={() => go(i)}>
+                <span className="tq-step-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="tq-step-bar" aria-hidden />
+              </button>
+            ))}
           </div>
-          <button type="button" className="tq-arrow" onClick={() => go(active + 1)} aria-label="Siguiente recomendación"><ChevronRight size={20} aria-hidden /></button>
+          <div className="tq-arrows">
+            <button type="button" className="tq-arrow" onClick={() => go(active - 1)} aria-label="Recomendación anterior"><ChevronLeft size={20} aria-hidden /></button>
+            <button type="button" className="tq-arrow" onClick={() => go(active + 1)} aria-label="Siguiente recomendación"><ChevronRight size={20} aria-hidden /></button>
+          </div>
         </div>
         <p className="sr-only" aria-live="polite">Recomendación {active + 1} de {n}: {TESTIMONIALS[active].name}</p>
       </div>
