@@ -569,3 +569,6 @@
   .portfolio-home .tq-full, .portfolio-home .tq-toggle svg, .portfolio-home .tq-step-bar::after { transition: none; }
   .portfolio-home .home-values > li::before, .portfolio-home .home-values .home-kicker, .portfolio-home .home-values h3, .portfolio-home .home-about-built a, .portfolio-home .home-about-built svg { transition: none; }
 }
+@media (min-width: 1024px) {
+  .portfolio-home .home-about-layout > .home-section-heading { position: sticky; top: 120px; align-self: start; }
+}
