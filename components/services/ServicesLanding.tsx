@@ -6,9 +6,10 @@ import CommercialContact from "@/components/services/CommercialContact";
 import ProjectCard from "@/components/ProjectCard";
 import CursorChip from "@/components/CursorChip";
 const SERVICE_GROUPS = [
-  { title: "Negocios que venden productos", lead: "Kiosco, almacén, gastronomía o ropa: para vender online y tener tu negocio bajo control.", items: [
-    { name: "Web con pedidos conectada al sistema", text: "Diseño propio, catálogo, carrito y pedido por WhatsApp. Tus productos se cargan desde el sistema: altas, bajas, precios y el stock que se descuenta con cada venta.", project: "Web con pedidos o sistema de gestión" },
-    { name: "Sistema de gestión", text: "Un programa para tu negocio: cobrás, facturás, ves cuánto vendiste y qué te falta reponer. Planes mensuales; próximamente, con una semana de prueba gratis.", project: "Web con pedidos o sistema de gestión" },
+  { title: "Negocios que venden productos", lead: "Kiosco, almacén, gastronomía o ropa: para vender online, con o sin un sistema para tu caja y tu stock.", items: [
+    { name: "Tienda con pedidos por WhatsApp", text: "Tu catálogo online con carrito: el cliente elige y te llega el pedido armado por WhatsApp. Yo cargo tus productos al armarla y los cambios después los hago con el mantenimiento.", project: "Tienda, web con pedidos o sistema de gestión" },
+    { name: "Web con pedidos conectada al sistema", text: "Diseño propio, catálogo, carrito y pedido por WhatsApp. Tus productos se cargan desde el sistema: altas, bajas, precios y el stock que se descuenta con cada venta.", project: "Tienda, web con pedidos o sistema de gestión" },
+    { name: "Sistema de gestión", text: "Un programa para tu negocio: cobrás, facturás, ves cuánto vendiste y qué te falta reponer. Planes mensuales; próximamente, con una semana de prueba gratis.", project: "Tienda, web con pedidos o sistema de gestión" },
   ] },
   { title: "Profesionales, estudios y marcas personales", lead: "Para que te encuentren, entiendan qué hacés y te consulten.", items: [
     { name: "Página única (landing)", text: "Una sola página que explica lo que hacés y lleva a que te consulten, te reserven o te escriban.", project: "Landing, sitio o portfolio" },
@@ -26,7 +27,7 @@ const SERVICE_GROUPS = [
   ] },
 ];
 const PROBLEMS = [
-  { pain: "Te preguntan precios por WhatsApp todo el día", fix: "Una web con tu catálogo: el cliente elige y te llega el pedido armado por WhatsApp.", service: "Web con pedidos" },
+  { pain: "Te preguntan precios por WhatsApp todo el día", fix: "Una web con tu catálogo: el cliente elige y te llega el pedido armado por WhatsApp.", service: "Tienda con pedidos" },
   { pain: "No sabés bien cuánto vendiste ni qué te falta reponer", fix: "Un sistema para la caja y el stock, que usás desde la compu o el celular.", service: "Sistema de gestión" },
   { pain: "Te buscan y no encuentran nada claro de tu negocio", fix: "Una página que explica qué hacés y hace que te consulten.", service: "Página o sitio web" },
   { pain: "Tenés una web, pero nadie la actualiza", fix: "La mantengo segura y al día, con cambios chicos todos los meses.", service: "Mantenimiento" },
@@ -43,17 +44,21 @@ const DEPTHS = [
   { title: "Completo", tag: "De punta a punta", text: "Investigación, flujos, diseño, desarrollo, pruebas y puesta en marcha.", forWhat: "Para un sistema o un producto digital" },
 ];
 const PRICE_GROUPS = [
+  { title: "Tienda con pedidos por WhatsApp", badge: "Sin sistema", lead: "Tu catálogo online con carrito y pedido por WhatsApp. Yo cargo tus productos al armarla.", rows: [
+    { name: "Simple", text: "Hasta 40 productos, carrito y pedido por WhatsApp.", price: "$190.000" },
+    { name: "Media", text: "De 41 a 150 productos, con categorías y filtros.", price: "$320.000" },
+  ], foot: "Es un pago único. Para cambiar precios o productos después, usás el mantenimiento o me pedís el cambio. Si más adelante querés el sistema, conectamos tu tienda." },
+  { title: "Web con pedidos", badge: "Con el sistema", lead: "Tu catálogo online conectado al sistema: los productos, precios y stock se actualizan solos.", rows: [
+    { name: "Simple", text: "Hasta 40 productos, carrito y pedido por WhatsApp.", price: "$290.000" },
+    { name: "Media", text: "De 41 a 300 productos, con categorías y filtros.", price: "$495.000" },
+    { name: "Compleja", text: "Más de 300 productos, o productos con opciones: talles, colores o zonas de envío.", price: "Desde $750.000" },
+  ], foot: "Es un pago único: diseño y construyo tu web, la conecto al sistema y te dejo todo andando. Después pagás solo el plan mensual del sistema." },
   { title: "Sistema de gestión", badge: "Próximamente", lead: "Pagás por mes y elegís el plan según tu negocio. Vas a poder probarlo una semana gratis.", rows: [
     { name: "Emprende", text: "Para emprendimientos que venden por pedido.", price: "$18.000/mes" },
     { name: "Básico", text: "Caja y factura electrónica.", price: "$28.000/mes" },
     { name: "Intermedio", text: "Básico más gastos, fiado y proveedores.", price: "$39.000/mes" },
     { name: "Premium", text: "Intermedio más tienda online y encargos.", price: "$55.000/mes" },
   ], foot: "Alta: $0 si lo configurás vos, o $50.000 si te lo dejo andando y te enseño a usarlo." },
-  { title: "Web con pedidos", badge: "Con el sistema", lead: "Tu catálogo online conectado al sistema: los productos, precios y stock se actualizan solos.", rows: [
-    { name: "Simple", text: "Hasta 40 productos, carrito y pedido por WhatsApp.", price: "$290.000" },
-    { name: "Media", text: "De 41 a 300 productos, con categorías y filtros.", price: "$495.000" },
-    { name: "Compleja", text: "Más de 300 productos, o productos con opciones: talles, colores o zonas de envío.", price: "Desde $750.000" },
-  ], foot: "Es un pago único: diseño y construyo tu web, la conecto al sistema y te dejo todo andando. Después pagás solo el plan mensual del sistema." },
   { title: "Mantenimiento de tu web", lead: "Para que tu web siga andando y segura, sin que te tengas que acordar.", rows: [
     { name: "Cuidado", text: "Seguridad, copias, control mensual y 1 cambio chico.", price: "$25.000/mes" },
     { name: "Activo", text: "Cuidado más hasta 4 cambios chicos y respuesta en 48 h hábiles.", price: "$45.000/mes" },
@@ -62,7 +67,8 @@ const PRICE_GROUPS = [
   ], foot: "Un cambio chico es un texto, una foto, un precio, un horario o un dato de contacto." },
 ];
 const FAQ = [
-  { q: "¿Cuánto cuesta y cómo se paga?", a: "El sistema, la web con pedidos y el mantenimiento tienen precio fijo: están en la sección Precios. Las webs a medida y el diseño se cotizan según lo que necesitás, con una propuesta por escrito antes de empezar." },
+  { q: "¿Cuánto cuesta y cómo se paga?", a: "La tienda, la web con pedidos, el sistema y el mantenimiento tienen precio fijo: están en la sección Precios. Las webs a medida y el diseño se cotizan según lo que necesitás, con una propuesta por escrito antes de empezar." },
+  { q: "¿Necesito el sistema para tener una tienda online?", a: "No. Podés tener la tienda con pedidos por WhatsApp sola. La diferencia es quién actualiza los productos: sin sistema, los cambios los hago yo con el mantenimiento; con el sistema, los cargás vos y el stock se descuenta solo con cada venta." },
   { q: "¿Cuánto tarda y cuántas revisiones incluye?", a: "Depende del alcance, los materiales y los tiempos de feedback. La estimación y las instancias de revisión se detallan en la propuesta. Los cambios nuevos se evalúan por separado." },
   { q: "¿Qué necesito tener para comenzar?", a: "Una explicación de tu actividad, qué necesitás resolver y el material disponible: textos, imágenes, identidad, web o referencias. Si faltan elementos, los identificamos antes de cerrar la propuesta." },
   { q: "¿Y si todavía no tengo textos o imágenes definitivas?", a: "Podemos evaluar el proyecto con lo que tengas. La propuesta deja claro qué contenido necesitás aportar, qué trabajo puedo incluir y qué falta resolver antes de diseñar o publicar." },
@@ -87,7 +93,7 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
       <span className="home-kicker">Qué diseño y construyo</span>
       <ul>
         <li><b>Webs para tu marca</b><span>Páginas, sitios y portfolios.</span></li>
-        <li><b>Web y sistema para tu negocio</b><span>Pedidos online con tus productos y tu stock al día.</span></li>
+        <li><b>Tienda online para tu negocio</b><span>Pedidos por WhatsApp, con o sin sistema de stock.</span></li>
         <li><b>Mantenimiento de tu web</b><span>Seguridad, copias y cambios chicos cada mes.</span></li>
       </ul>
     </article>

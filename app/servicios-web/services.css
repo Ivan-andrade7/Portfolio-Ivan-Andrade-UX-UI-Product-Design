@@ -255,7 +255,7 @@
   .services-web .swc-step-card{animation:none}
 }
 /* Precios */
-.services-web .sw-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:64px}
+.services-web .sw-prices{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:64px}
 .services-web .sw-price-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:border-color var(--motion-duration-feedback) var(--motion-easing-default),transform var(--motion-duration-feedback) var(--motion-easing-default)}
 .services-web .sw-price-card:hover{border-color:var(--border-interactive);transform:translateY(-2px)}
 .services-web .sw-price-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -270,7 +270,6 @@
 .services-web .sw-price-list b{flex:none;font:600 15px/1.3 var(--font-mono);color:var(--text-accent);white-space:nowrap}
 .services-web .sw-section .sw-price-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-default);font-size:14px}
 .services-web .sw-price .sw-head h3{font-size:24px}
-@media(max-width:1199px){.services-web .sw-prices{grid-template-columns:1fr 1fr}}
 @media(max-width:899px){.services-web .sw-prices{grid-template-columns:1fr}}
 @media(max-width:599px){.services-web .sw-price-card{padding:24px}}
 @media(prefers-reduced-motion:reduce){.services-web .sw-price-card{transition:none}.services-web .sw-price-card:hover{transform:none}}
