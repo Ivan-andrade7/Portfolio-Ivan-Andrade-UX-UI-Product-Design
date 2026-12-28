@@ -95,3 +95,8 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Llamado final: tenía un solo camino que llevaba a Contacto, que está justo debajo. Ahora tiene dos: equipos y reclutadores (Escribirme y Descargar CV) y negocios (Ver servicios web, en su propia pestaña).
 - Contacto: queda igual (formulario que prepara el correo, canales y zona horaria).
 - Pie: suma Servicios web y Descargar CV; el año se toma solo.
+
+## Publicado · 28/12 12:42 ART
+- Iván respondió «Publicar» (15:42 UTC). main avanzó de 1dfac23 a de1de26 sin forzar.
+- Vercel: despliegue de producción dpl_4F6gucRNNd5JF9fHYaSPrw1imcB2 en READY.
+- Comprobado en el navegador (28/12): inicio con el cierre nuevo, /servicios-web y el CV nuevo de una página en portfolio-ivan-andrade-ux-ui-produc.vercel.app.
