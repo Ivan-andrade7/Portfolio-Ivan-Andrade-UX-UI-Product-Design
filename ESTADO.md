@@ -66,3 +66,10 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Hecho: components/Testimonials.tsx con frase textual de cada recomendación, texto completo desplegable, flechas, números, deslizar y teclado; estilos .tq-* en app/home.css.
 - En compu las de atrás se ven giradas a los costados; en celular se asoman por debajo (c556936).
 - Comprobado en vista previa ngxho9vao (28/12): compu 1440 y celular 500. Rama perfil-coherente-2026-12-28, sin publicar.
+
+## Controles de recomendaciones y Sobre mí · 28/12 mediodía
+- Pedido de Iván (14:29 UTC): números y flechas no deben verse iguales; revisar Sobre mí y los tres principios, con efecto al pasar el mouse.
+- Recomendaciones: números como pasos con línea a la izquierda; flechas redondas a la derecha, mismo estilo que el recorrido de proyectos.
+- Sobre mí: el párrafo largo pasó a una lista de 4 productos con enlace a su caso; título fijo al bajar en pantallas grandes.
+- Principios: textos en primera persona (el 03 suma construir con IA); al pasar el mouse crece la línea de arriba y se corren número y título.
+- Commits 2350985 y 7d0fd11. La primera vista previa falló por la descarga de una fuente de Google en Vercel; la volví a armar sin cambios y salió bien.
