@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const GROUPS = [
-  { title: "Estructura y flujos", items: "Arquitectura de información · User flows · Desk research y benchmark · Wireframes" },
-  { title: "Interfaces y sistemas", items: "UI responsive · Componentes y estados · Variables y tokens · Prototipado en Figma", probe: true },
-  { title: "Colaboración", items: "Documentación · Handoff · Trabajo multidisciplinario · Comunicación de decisiones" },
-  { title: "IA en el proceso", items: "Exploración · Síntesis · Documentación · Implementación asistida y revisión propia" },
+  { title: "Investigación y estructura", items: "Desk research y benchmark · Arquitectura de información · User flows · Wireframes · Pruebas de usabilidad", tools: ["FigJam", "Maze", "Notion"] },
+  { title: "Interfaces y sistemas", items: "UI responsive · Componentes, variantes y estados · Variables y tokens · Accesibilidad (WCAG) · Prototipado", tools: ["Figma"], probe: true },
+  { title: "Desarrollo web", items: "Landings, sitios y sistemas con desarrollo asistido por IA, publicados y mantenidos por mí", tools: ["Next.js", "Supabase", "Vercel", "Git y GitHub"] },
+  { title: "IA y automatización", items: "Investigar, prototipar, documentar e implementar con revisión propia · Agentes con skills y MCP · Flujos con webhooks y APIs", tools: ["Claude", "Claude Code", "n8n", "Make"] },
 ];
 
 /** Inspector: lee los tokens reales de este portfolio con getComputedStyle; cambia solo si cambia el tema. */
@@ -54,11 +54,12 @@ export default function Skills() {
 
   return (
     <section className="home-capabilities home-container" aria-labelledby="capabilities-heading">
-      <div className="home-capabilities-title"><p className="home-kicker">Herramientas y método</p><h2 id="capabilities-heading">Cómo lo trabajo</h2></div>
+      <div className="home-capabilities-title"><p className="home-kicker">04 / Herramientas y método</p><h2 id="capabilities-heading">Cómo lo trabajo</h2></div>
       <div className="skills-bento">
         {GROUPS.map(group => (
           <div key={group.title} className="bento-tile skills-group">
             <h3>{group.title}</h3><p>{group.items}</p>
+            <ul className="skills-tools" aria-label={`Herramientas de ${group.title}`}>{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
             {"probe" in group && group.probe && <button type="button" className="skills-probe" onClick={() => { setTab("color"); document.getElementById("token-inspector")?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>Ver los tokens de este sitio ↓</button>}
           </div>
         ))}

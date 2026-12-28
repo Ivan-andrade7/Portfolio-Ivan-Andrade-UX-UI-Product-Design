@@ -92,7 +92,7 @@ function CourseTitle({ courses }: { courses: EduCourse[] }) {
 export default function Education() {
   return (
     <section id="educacion" className="home-section home-container home-education" aria-labelledby="education-heading">
-      <div className="home-section-heading"><p className="home-kicker">05 / Formación</p><h2 id="education-heading">Una práctica en construcción.</h2></div>
+      <div className="home-section-heading"><p className="home-kicker">06 / Formación</p><h2 id="education-heading">Una práctica en construcción.</h2></div>
       <div className="home-education-grid">
         {COLUMNS.map((column, index) => (
           <div key={index}>

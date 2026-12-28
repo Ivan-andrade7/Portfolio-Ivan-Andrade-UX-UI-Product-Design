@@ -184,7 +184,7 @@ export default function Contact() {
       aria-labelledby="contact-heading"
     >
       <div className="home-section-heading">
-        <p className="home-kicker">06 / Contacto</p>
+        <p className="home-kicker">07 / Contacto</p>
         <h2 id="contact-heading" tabIndex={-1}>Empecemos por conversar.</h2>
         <p>Contame sobre el rol, el equipo o la colaboración profesional que proponés. Con ese contexto podemos evaluar el próximo paso.</p>
       </div>

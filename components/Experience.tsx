@@ -87,7 +87,7 @@ const EXPERIENCES: ExperienceItem[] = [
 export default function Experience() {
   return (
     <section id="experiencia" className="home-section home-container home-experience-layout" aria-labelledby="experience-heading">
-      <div className="home-section-heading"><p className="home-kicker">04 / Experiencia y práctica</p><h2 id="experience-heading">Aprender.<br />Colaborar.<br /><em>Hacer.</em></h2><p>Fellowship, simulaciones laborales y práctica formativa. Cada aporte, en su contexto.</p></div>
+      <div className="home-section-heading"><p className="home-kicker">05 / Experiencia y práctica</p><h2 id="experience-heading">Aprender.<br />Colaborar.<br /><em>Hacer.</em></h2><p>Fellowship, simulaciones laborales y práctica formativa. Cada aporte, en su contexto.</p></div>
       <div className="home-experience-list">
         {EXPERIENCES.map(item => <article key={item.title}>
           <p className="home-kicker" title={item.dateExact}>{item.date}</p>
