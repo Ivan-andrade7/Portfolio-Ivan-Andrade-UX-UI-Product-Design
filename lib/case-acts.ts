@@ -14,6 +14,10 @@ export const ACTS: Record<ActId, { number: string; label: string }> = {
 
 /** Acto de cada sección, en el orden en que aparece en cada caso. */
 export const CASE_ACTS = {
+  gaara: ["problema", "decisiones", "decisiones", "sistema", "cierre"],
+  "sistema-gestion": ["problema", "decisiones", "decisiones", "sistema", "cierre"],
+  "freelancer-crm": ["problema", "decisiones", "sistema", "cierre"],
+  "panel-decisiones": ["problema", "decisiones", "sistema", "cierre"],
   fintech: ["problema", "decisiones", "decisiones", "sistema", "cierre"],
   "garden-ads": ["problema", "decisiones", "decisiones", "decisiones", "sistema", "sistema", "cierre"],
   crm: ["problema", "decisiones", "decisiones", "decisiones", "decisiones", "sistema", "sistema", "cierre"],

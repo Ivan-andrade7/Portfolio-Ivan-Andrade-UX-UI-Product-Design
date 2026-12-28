@@ -1,6 +1,7 @@
 import { CASE_SEQUENCE } from "@/lib/case-navigation";
 import { getCaseMeta, roleLabel } from "@/lib/case-meta";
-import ProjectCard, { type Project } from "@/components/ProjectCard";
+import type { Project } from "@/components/ProjectCard";
+import ProjectExplorer, { type ExplorerProject } from "@/components/ProjectExplorer";
 import CursorChip from "@/components/CursorChip";
 import "@/app/fellowship-integration.css";
 
@@ -57,60 +58,45 @@ const PROJECT_RECORDS: Omit<Project, "index" | "nature" | "role" | "decision">[]
   },
 ];
 
-const PROJECTS: Project[] = CASE_SEQUENCE.map((item, index) => {
-  const project = PROJECT_RECORDS.find(project => project.id === item.slug);
-  if (!project) throw new Error(`Missing project card: ${item.slug}`);
-  const meta = getCaseMeta(item.slug);
-  return { ...project, nature: meta.nature, role: roleLabel(meta), decision: meta.decision, index: String(index + 1).padStart(2, "0") };
-});
-
-// Productos propios: diseñados y construidos por Iván con desarrollo asistido por IA.
-const OWN_PRODUCTS: { project: Project; href: string; ctaLabel: string }[] = [
+const OWN_RECORDS: Omit<Project, "index" | "nature" | "role" | "decision">[] = [
   {
-    project: {
-      id: "gaara", index: "01", category: "Diseño y desarrollo web", nature: "Trabajo real · Publicado",
-      title: "Gaara — Web de pedidos",
-      tags: ["Web con pedidos", "Catálogo", "WhatsApp"],
-      longDesc: "Web de pedidos para un emprendimiento gastronómico de Chivilcoy: catálogo, carrito y pedido por WhatsApp, conectada a mi sistema de gestión.",
-      role: "Diseño y desarrollo",
-      images: { treatment: "screen", image: "/projects/propios/gaara-card-1200.webp" },
-    },
-    href: "https://gaara-web.vercel.app", ctaLabel: "Ver web publicada",
+    id: "gaara", category: "Diseño y desarrollo web",
+    title: "Gaara — Web de pedidos",
+    tags: ["Web con pedidos", "Catálogo", "WhatsApp"],
+    longDesc: "Web de pedidos para un emprendimiento de pizzetas y panes de Chivilcoy: catálogo, carrito y pedido por WhatsApp, conectada a mi sistema de gestión.",
+    images: { treatment: "device", image: "/projects/propios/gaara-card-1200.webp" },
   },
   {
-    project: {
-      id: "sistema-gestion", index: "02", category: "Producto propio", nature: "Proyecto propio · En producción",
-      title: "Sistema de gestión comercial",
-      tags: ["Caja", "Stock", "Pedidos", "Facturación"],
-      longDesc: "Sistema web para kioscos, almacenes y negocios chicos: caja, stock, compras, pedidos, facturación y planes por suscripción. Alimenta los productos de la web de Gaara.",
-      role: "Diseño y desarrollo",
-      images: { treatment: "screen", image: "/projects/propios/sistema-card-1200.webp" },
-    },
-    href: "/servicios-web", ctaLabel: "Ver servicio",
+    id: "sistema-gestion", category: "Producto propio",
+    title: "Sistema de gestión comercial",
+    tags: ["Caja", "Stock", "Pedidos", "Facturación"],
+    longDesc: "Sistema web para kioscos, almacenes y negocios chicos: caja, stock, compras, pedidos desde la web y facturación, con planes mensuales.",
+    images: { treatment: "device", image: "/projects/propios/sistema-gestion-card-1200.webp" },
   },
   {
-    project: {
-      id: "freelancer-crm", index: "03", category: "Producto propio", nature: "Proyecto propio · En uso",
-      title: "Freelancer CRM",
-      tags: ["CRM", "Pipeline", "MCP"],
-      longDesc: "CRM para mi trabajo freelance, con clientes, proyectos, finanzas y portal de entregables. Trabajo final de la Diplomatura en IA de la UBA; hoy lo uso a diario y lo opero desde Claude vía MCP.",
-      role: "Diseño y desarrollo",
-      images: { treatment: "screen", image: "/projects/propios/freelancer-crm-card-1200.webp" },
-    },
-    href: "https://www.linkedin.com/in/ivan-andrade-uxui/details/projects/", ctaLabel: "Ver en LinkedIn",
+    id: "freelancer-crm", category: "Producto propio",
+    title: "Freelancer CRM",
+    tags: ["CRM", "Revisión humana", "MCP"],
+    longDesc: "CRM para mi trabajo freelance, con clientes, proyectos, finanzas y portal del cliente. Trabajo final de la Diplomatura en IA de la UBA, conectado a Claude por MCP.",
+    images: { treatment: "device", image: "/projects/propios/freelancer-crm-card-1200.webp" },
   },
   {
-    project: {
-      id: "panel-decisiones", index: "04", category: "Producto propio", nature: "Proyecto propio · En uso",
-      title: "Panel de decisiones",
-      tags: ["Agentes de IA", "Aprobación humana", "Supabase"],
-      longDesc: "Panel propio donde agentes de IA proponen ideas y borradores, y solo se publica lo que yo apruebo.",
-      role: "Diseño y desarrollo",
-      images: { treatment: "screen", image: "/projects/propios/panel-card-1200.webp" },
-    },
-    href: "https://www.linkedin.com/in/ivan-andrade-uxui/details/projects/", ctaLabel: "Ver en LinkedIn",
+    id: "panel-decisiones", category: "Producto propio",
+    title: "Panel de decisiones",
+    tags: ["Automatización", "Aprobación humana", "n8n"],
+    longDesc: "Panel donde tareas automáticas preparan vacantes, ideas y borradores, y nada avanza sin mi aprobación.",
+    images: { treatment: "device", image: "/projects/propios/panel-decisiones-card-1200.webp" },
   },
 ];
+
+const RECORDS = [...OWN_RECORDS, ...PROJECT_RECORDS];
+
+const PROJECTS: ExplorerProject[] = CASE_SEQUENCE.map((item, index) => {
+  const project = RECORDS.find(project => project.id === item.slug);
+  if (!project) throw new Error(`Missing project card: ${item.slug}`);
+  const meta = getCaseMeta(item.slug);
+  return { ...project, group: meta.group, nature: meta.nature, role: roleLabel(meta), decision: meta.decision, index: String(index + 1).padStart(2, "0") };
+});
 
 export default function Projects() {
   return (
@@ -118,20 +104,9 @@ export default function Projects() {
       <div className="home-section-heading">
         <p className="home-kicker">01 / Trabajo seleccionado</p>
         <h2 id="projects-heading">El criterio, en práctica.</h2>
-        <p>Productos que diseñé y construí, y casos de diseño con sus decisiones. Cada proyecto conserva su contexto: trabajo real, producto propio, simulación, práctica formativa o proyecto personal.</p>
+        <p>Productos que diseñé y construí, y casos de diseño con sus decisiones. Elegí el tipo de proyecto y recorrelos de a uno: cada caso indica su contexto (trabajo real, producto propio, simulación, práctica formativa o proyecto personal).</p>
       </div>
-      <p className="home-group-label">Construido por mí <span>04 proyectos</span></p>
-      <div className="home-project-grid">
-        {OWN_PRODUCTS.map(({ project, href, ctaLabel }, i) => <ProjectCard key={project.id} project={project} featured={i === 0} context="propios" href={href} ctaLabel={ctaLabel} />)}
-      </div>
-      <p className="home-group-label">Producto, interfaces y sistemas <span>05 proyectos</span></p>
-      <div className="home-project-grid">
-        {PROJECTS.filter(p => p.id !== "nodo" && p.id !== "fellowship").map((project, i) => <ProjectCard key={project.id} project={project} featured={i === 0} />)}
-      </div>
-      <p className="home-group-label">Diseño web <span>02 proyectos</span></p>
-      <div className="home-project-grid">
-        {PROJECTS.filter(p => p.id === "nodo" || p.id === "fellowship").map(project => <ProjectCard key={project.id} project={project} featured />)}
-      </div>
+      <ProjectExplorer projects={PROJECTS} />
       <CursorChip />
     </section>
   );

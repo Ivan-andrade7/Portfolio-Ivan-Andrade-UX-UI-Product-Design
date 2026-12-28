@@ -27,6 +27,10 @@ const ACTION_RECORDS: CommandAction[] = [
   { id: "experience", label: "Experiencia", category: "Secciones", href: "/#experiencia" },
   { id: "education", label: "Educación", category: "Secciones", href: "/#educacion" },
   { id: "contact", label: "Contacto", category: "Secciones", href: "/#contactos" },
+  { id: "gaara", label: "Gaara — Web de pedidos", category: "Casos de estudio", href: "/proyectos/gaara", tag: "Trabajo real · Diseño y desarrollo" },
+  { id: "sistema-gestion", label: "Sistema de gestión comercial", category: "Casos de estudio", href: "/proyectos/sistema-gestion", tag: "Producto propio · En producción" },
+  { id: "freelancer-crm", label: "Freelancer CRM", category: "Casos de estudio", href: "/proyectos/freelancer-crm", tag: "Producto propio · Diplomatura UBA" },
+  { id: "panel-decisiones", label: "Panel de decisiones", category: "Casos de estudio", href: "/proyectos/panel-decisiones", tag: "Producto propio · IA con aprobación" },
   { id: "garden-ads", label: "GardenAds — Attribution & Tracking Health", category: "Casos de estudio", href: "/proyectos/garden-ads", tag: "Analytics SaaS" },
   { id: "fintech", label: "Fintech PYME — Plataforma de Créditos B2B", category: "Casos de estudio", href: "/proyectos/fintech", tag: "Fintech" },
   { id: "multi-brand", label: "Multi-Brand Design System", category: "Casos de estudio", href: "/proyectos/multi-brand", tag: "Design System" },
@@ -51,6 +55,10 @@ const ACTIONS: CommandAction[] = [
 ];
 
 const PREVIEW_IMAGE: Record<string, string> = {
+  gaara: "/projects/propios/gaara-card-1200.webp",
+  "sistema-gestion": "/projects/propios/sistema-gestion-card-1200.webp",
+  "freelancer-crm": "/projects/propios/freelancer-crm-card-1200.webp",
+  "panel-decisiones": "/projects/propios/panel-decisiones-card-1200.webp",
   fintech: "/projects/devices/fintech-card-dos-caminos-8ea8197a452a.webp",
   "garden-ads": "/projects/devices/garden-ads-card-1200.webp",
   crm: "/projects/devices/crm-card-1200.webp",

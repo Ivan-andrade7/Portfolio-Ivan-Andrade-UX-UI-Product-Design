@@ -195,3 +195,10 @@
   .case-dialog { padding: 16px; }
 }
 @media (min-width: 768px) { .portfolio-case .fintech-states-mobile { display: none; } }
+
+/* Proyectos propios: listas de módulos y capturas de celular */
+.portfolio-case .own-points { display: grid; gap: 10px; max-width: var(--case-measure); margin: 0; padding: 0; list-style: none; }
+.portfolio-case .own-points li { position: relative; padding-left: 22px; font-size: var(--case-fs-body); line-height: var(--case-lh-body); color: var(--text-secondary); }
+.portfolio-case .own-points li::before { content: ""; position: absolute; left: 0; top: .75em; width: 10px; height: 2px; background: var(--text-accent); }
+.portfolio-case .own-figure-mobile { max-width: 340px; }
+.portfolio-case .own-figure-mobile .pending-image-trigger img { max-height: 640px; }

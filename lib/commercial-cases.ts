@@ -22,7 +22,7 @@ export interface CommercialStep {
   mobile: CommercialShot;
 }
 export interface CommercialCase {
-  slug: "nodo" | "fellowship";
+  slug: "nodo" | "fellowship" | "gaara";
   title: string;
   /** Nombre corto para chips y botones. */
   name: string;
@@ -53,8 +53,62 @@ const f = (src: string, width: number, height: number, alt: string, fit: "cover"
 
 const N = "/projects/nodo/";
 const F = "/projects/fellowship-editorial/";
+const G = "/projects/propios/evidencia/";
 
 export const COMMERCIAL_CASES: CommercialCase[] = [
+  {
+    slug: "gaara",
+    title: "Gaara · Web de pedidos",
+    name: "Gaara",
+    category: "Web con pedidos · Conectada al sistema",
+    honesty: "Trabajo real y publicado para un emprendimiento de Chivilcoy. Hice el diseño y el desarrollo; las fotos y los precios son del negocio. No hay métricas de ventas publicadas.",
+    headline: "Una web para que te encarguen sin preguntar todo por mensaje",
+    lead: "Tus productos con su precio, el pedido armado con día y forma de entrega, y todo llega por WhatsApp. Los productos y precios se actualizan desde el sistema de gestión.",
+    chips: ["Diseño a medida", "Pedidos por WhatsApp", "Conectada al sistema"],
+    summary: {
+      type: "Web de pedidos por encargo para un emprendimiento gastronómico.",
+      solved: "Que el cliente sepa qué hay, cuánto sale y cuándo lo recibe antes de escribir, y que el pedido llegue completo.",
+      included: ["Catálogo con precios por variante", "Carrito con retiro o envío y calendario de entrega", "Pedido armado por WhatsApp", "Productos cargados desde el sistema de gestión"],
+      key: "El pedido llega completo: producto, día, forma de entrega y datos de contacto.",
+    },
+    steps: [
+      {
+        title: "Primera impresión clara",
+        lead: "Qué entiende el cliente apenas entra.",
+        sees: "Cada producto con su foto, su precio por pack y dos botones: ver el producto o cómo encargar.",
+        doubt: "«¿Qué venden y cuánto sale?»",
+        gain: "El cliente ve el precio sin tener que preguntarlo.",
+        desktop: f(G + "gaara-inicio-desktop.webp", 1389, 868, "Portada de Gaara en computadora con el producto, su precio y los botones de acción", "contain", "var(--capture-paper)", { x: 5, y: 26, w: 40, h: 54 }),
+        mobile: f(G + "gaara-inicio-mobile.webp", 500, 992, "Portada de Gaara en el celular con el selector de familias y el precio", "cover", "var(--capture-paper)", { x: 4, y: 62, w: 92, h: 22 }),
+      },
+      {
+        title: "Información ordenada",
+        lead: "Cómo elige sin perderse.",
+        sees: "El catálogo por familias y cada producto con sus opciones: tamaño y si lleva muzza.",
+        doubt: "«¿Qué opciones tengo?»",
+        gain: "Elige la variante correcta antes de pedir.",
+        desktop: f(G + "gaara-catalogo-desktop.webp", 1389, 868, "Catálogo de Gaara con pizzetas y panes saborizados y sus precios", "contain", "var(--capture-paper)", { x: 6, y: 28, w: 88, h: 52 }),
+        mobile: f(G + "gaara-producto-mobile.webp", 500, 992, "Página de producto en el celular con fotos y opciones", "cover", "var(--capture-paper)", { x: 4, y: 20, w: 92, h: 50 }),
+      },
+      {
+        title: "Pedido sin vueltas",
+        lead: "Cómo pasa de mirar a encargar.",
+        sees: "Retiro o envío, un calendario que solo muestra días posibles y el resumen con el botón para mandar el pedido por WhatsApp.",
+        doubt: "«¿Para cuándo lo puedo tener?»",
+        gain: "El pedido llega completo y con un día posible.",
+        caption: "Pedido de prueba armado para la captura: no se envió.",
+        desktop: f(G + "gaara-pedido-desktop.webp", 1389, 868, "Pantalla Tu pedido con entrega, calendario y resumen", "contain", "var(--capture-paper)", { x: 58, y: 23, w: 36, h: 50 }),
+        mobile: f(G + "gaara-pedido-mobile.webp", 500, 992, "Pantalla Tu pedido en el celular con retiro o envío y calendario", "cover", "var(--capture-paper)", { x: 4, y: 40, w: 92, h: 50 }),
+      },
+    ],
+    live: { href: "https://gaara-web.vercel.app", label: "Ver web en vivo" },
+    technicalHref: "/proyectos/gaara",
+    stage: {
+      desktop: f(G + "gaara-inicio-desktop.webp", 1389, 868, "Portada de Gaara en computadora", "contain", "var(--capture-paper)", { x: 0, y: 0, w: 0, h: 0 }),
+      mobile: f(G + "gaara-inicio-mobile.webp", 500, 992, "Portada de Gaara en el celular", "cover", "var(--capture-paper)", { x: 0, y: 0, w: 0, h: 0 }),
+    },
+    metaDescription: "Web de pedidos por encargo para un emprendimiento de Chivilcoy: catálogo, calendario de entrega y pedido por WhatsApp, conectada al sistema de gestión.",
+  },
   {
     slug: "fellowship",
     title: "Landing para empresas · No Country",

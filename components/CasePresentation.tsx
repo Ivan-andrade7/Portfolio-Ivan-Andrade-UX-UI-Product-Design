@@ -1,5 +1,6 @@
 
-type PresentationProject = "garden-ads" | "crm" | "multi-brand" | "trainit" | "fellowship" | "fintech" | "nodo";
+import type { CaseSlug } from "@/lib/case-meta";
+type PresentationProject = CaseSlug;
 /** Presentation only: the case evidence retains its own sources and enlargements. */
 export default function CasePresentation({ project, alt }: { project: PresentationProject; alt: string }) {
   const root = project === "nodo" ? "/projects/devices/nodo-responsive-25-47-hero" : project === "fintech" ? "/projects/devices/fintech-dos-caminos-8ea8197a452a" : `/projects/devices/${project}-hero`;
