@@ -1,6 +1,6 @@
 import { HeroSection } from "@/components/Hero";
 import ContactAlternatives from "@/components/services/ContactAlternatives";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ServiceRow from "@/components/services/ServiceRow";
 import CommercialContact from "@/components/services/CommercialContact";
 import ProjectCard from "@/components/ProjectCard";
@@ -46,8 +46,8 @@ const PRICE_GROUPS = [
   { title: "Web con pedidos", badge: "Con el sistema", lead: "Tu catálogo online conectado al sistema: los productos, precios y stock se actualizan solos.", rows: [
     { name: "Simple", text: "Hasta 40 productos, carrito y pedido por WhatsApp.", price: "$290.000" },
     { name: "Media", text: "De 41 a 300 productos, con categorías y filtros.", price: "$495.000" },
-    { name: "Compleja", text: "Más de 300 productos o reglas especiales.", price: "$750.000" },
-  ], foot: "Es un pago único de alta, más el plan mensual del sistema que elijas." },
+    { name: "Compleja", text: "Más de 300 productos, o productos con opciones: talles, colores o zonas de envío.", price: "Desde $750.000" },
+  ], foot: "Es un pago único: diseño y construyo tu web, la conecto al sistema y te dejo todo andando. Después pagás solo el plan mensual del sistema." },
   { title: "Mantenimiento de tu web", lead: "Para que tu web siga andando y segura, sin que te tengas que acordar.", rows: [
     { name: "Cuidado", text: "Seguridad, copias, control mensual y 1 cambio chico.", price: "$25.000/mes" },
     { name: "Activo", text: "Cuidado más hasta 4 cambios chicos y respuesta en 48 h hábiles.", price: "$45.000/mes" },
@@ -55,15 +55,8 @@ const PRICE_GROUPS = [
     { name: "A demanda", text: "Sin abono: pagás solo los cambios que pedís.", price: "Por cambio" },
   ], foot: "Un cambio chico es un texto, una foto, un precio, un horario o un dato de contacto." },
 ];
-const INCLUDED = [
-  "Qué páginas, secciones y funciones incluye el trabajo.",
-  "Qué aporta cada parte: textos, imágenes, identidad y accesos.",
-  "Plazos, instancias de revisión y controles previos a publicar.",
-  "Anticipo, etapas y medios de pago.",
-  "Soporte inicial y costos externos (suscripciones, dominios y herramientas), que paga el cliente aparte.",
-];
 const FAQ = [
-  { q: "¿Cuánto cuesta y cómo se paga?", a: "El sistema, la web con pedidos y el mantenimiento tienen precio fijo: están en la sección Precios. Las webs a medida y el diseño se cotizan con una propuesta por escrito que indica el precio, el anticipo, las etapas y los medios de pago antes de empezar." },
+  { q: "¿Cuánto cuesta y cómo se paga?", a: "El sistema, la web con pedidos y el mantenimiento tienen precio fijo: están en la sección Precios. Las webs a medida y el diseño se cotizan según lo que necesitás, con una propuesta por escrito antes de empezar." },
   { q: "¿Cuánto tarda y cuántas revisiones incluye?", a: "Depende del alcance, los materiales y los tiempos de feedback. La estimación y las instancias de revisión se detallan en la propuesta. Los cambios nuevos se evalúan por separado." },
   { q: "¿Qué necesito tener para comenzar?", a: "Una explicación de tu actividad, qué necesitás resolver y el material disponible: textos, imágenes, identidad, web o referencias. Si faltan elementos, los identificamos antes de cerrar la propuesta." },
   { q: "¿Y si todavía no tengo textos o imágenes definitivas?", a: "Podemos evaluar el proyecto con lo que tengas. La propuesta deja claro qué contenido necesitás aportar, qué trabajo puedo incluir y qué falta resolver antes de diseñar o publicar." },
@@ -108,8 +101,7 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
 <div className="sw-modes-block"><h3>¿Cuánto investigamos antes de diseñar?</h3><p className="sw-modes-intro">Depende de tu proyecto. En la primera charla te recomiendo una de estas tres formas; ninguna cambia la calidad del trabajo.</p><ol className="sw-depth">{DEPTHS.map((depth, index) => <li key={depth.title}><span className="sw-depth-level" aria-hidden>{Array.from({ length: 3 }, (_, dot) => <i key={dot} data-on={dot <= index} />)}</span><strong>{depth.title}</strong><span className="sw-depth-tag">{depth.tag}</span><p>{depth.text}</p><span className="sw-depth-for">{depth.forWhat}</span></li>)}</ol><p className="sw-note">Lo que no entra en el alcance se acuerda aparte y por escrito, antes de hacerlo.</p><a className="sw-modes-cta" href="#contacto">Contame tu proyecto y te digo cuál conviene</a></div></div></section>
 <section id="precio" className="sw-wrap sw-section" aria-labelledby="price-title"><div className="sw-head"><span className="sw-eyebrow">Precios</span><h2 id="price-title">Precios claros desde el principio.</h2><p>Lo que tiene precio fijo está acá. Las webs a medida y el diseño se cotizan según lo que necesitás, siempre por escrito antes de empezar.</p></div>
 <div className="sw-prices">{PRICE_GROUPS.map(group => <article className="sw-price-card" key={group.title}><div className="sw-price-top"><h3>{group.title}</h3>{group.badge && <span className="sw-price-badge">{group.badge}</span>}</div><p className="sw-price-lead">{group.lead}</p><ul className="sw-price-list">{group.rows.map(row => <li key={row.name}><span><strong>{row.name}</strong><small>{row.text}</small></span><b>{row.price}</b></li>)}</ul>{group.foot && <p className="sw-price-foot">{group.foot}</p>}</article>)}</div>
-<div className="sw-price"><div className="sw-head"><h3>Webs a medida y diseño: propuesta por escrito</h3><p>Landing, sitio institucional, portfolio, diseño UX/UI y automatizaciones se cotizan en pesos, con validez de 15 días. La propuesta indica:</p></div><ul className="sw-checks">{INCLUDED.map(text => <li key={text}><Check size={18} aria-hidden />{text}</li>)}</ul></div>
-<p className="sw-note sw-exclusions-note">Precios en pesos argentinos. Los abonos mensuales se actualizan cada 3 meses (enero, abril, julio y octubre) según la inflación del INDEC. Los primeros 5 clientes tienen un descuento de lanzamiento.</p>
+<div className="sw-quote"><h3>Webs a medida y diseño</h3><p>La landing, el sitio institucional, el portfolio, el diseño UX/UI y las automatizaciones se cotizan según lo que necesitás. Te paso una propuesta por escrito con qué incluye, cuánto sale y cuándo está listo.</p><a className="home-text-link" href="#contacto">Pedir una propuesta <ArrowDown size={16} aria-hidden /></a></div>
 <p className="sw-note sw-exclusions-note"><strong>Fuera del alcance inicial, salvo cotización específica:</strong> branding completo, fotografías, redacción extensa, backend personalizado, cuentas de usuario, pagos online, logística, integraciones complejas, campañas y SEO mensual.</p></section>
 <section id="preguntas" className="sw-wrap sw-section sw-faq-layout" aria-labelledby="faq-title"><div className="sw-head"><span className="sw-eyebrow">Preguntas frecuentes</span><h2 id="faq-title">Antes de dar el primer paso.</h2></div><div className="sw-faq-list">{FAQ.map(item => <details className="sw-disclosure" key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 

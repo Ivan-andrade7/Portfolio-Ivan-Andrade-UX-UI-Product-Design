@@ -287,3 +287,7 @@
 .services-web .sw-depth-for{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-default);font-size:14px;color:var(--text-secondary)}
 @media(max-width:899px){.services-web .sw-depth{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.services-web .sw-depth li{transition:none}.services-web .sw-depth li:hover{transform:none}}
+.services-web .sw-quote{display:grid;gap:12px;max-width:760px;padding:32px;border:1px solid var(--border-default);border-radius:12px;margin-bottom:32px}
+.services-web .sw-section .sw-quote h3{font-size:24px}
+.services-web .sw-quote .home-text-link{justify-self:start;display:inline-flex;align-items:center;gap:6px}
+@media(max-width:599px){.services-web .sw-quote{padding:24px}}
