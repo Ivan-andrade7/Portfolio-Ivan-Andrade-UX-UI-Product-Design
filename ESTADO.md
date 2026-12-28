@@ -60,3 +60,9 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 1. Revisión final de `/servicios-web` y de sus vistas comerciales (`/servicios-web/proyectos/fellowship` y `/servicios-web/proyectos/nodo`) en 1440, 834 y 390.
 2. Build de producción: `npx tsc --noEmit` y `npm run build`.
 3. Deploy.
+
+## Recomendaciones en pila 3D · 28/12 tarde
+- Pedido de Iván (14:16 UTC): sección más chica, una tarjeta al frente y las otras dos detrás.
+- Hecho: components/Testimonials.tsx con frase textual de cada recomendación, texto completo desplegable, flechas, números, deslizar y teclado; estilos .tq-* en app/home.css.
+- En compu las de atrás se ven giradas a los costados; en celular se asoman por debajo (c556936).
+- Comprobado en vista previa ngxho9vao (28/12): compu 1440 y celular 500. Rama perfil-coherente-2026-12-28, sin publicar.
