@@ -14,7 +14,7 @@ const LINKS = [
   { href: "#proyectos", label: "Proyectos" },
   { href: "#sobre-mi", label: "Sobre mí" },
   { href: "#experiencia", label: "Experiencia" },
-  { href: "#educacion", label: "Educación" },
+  { href: "#educacion", label: "Formación" },
   { href: "#contactos", label: "Contacto" },
 ];
 const SERVICES_LINKS = [{href:"#servicios",label:"Servicios"},{href:"#trabajos",label:"Trabajos"},{href:"#proceso",label:"Cómo trabajo"},{href:"#preguntas",label:"Preguntas"},{href:"#contacto",label:"Contacto"}];

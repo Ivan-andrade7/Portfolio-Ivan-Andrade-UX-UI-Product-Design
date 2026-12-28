@@ -25,7 +25,7 @@ const ACTION_RECORDS: CommandAction[] = [
   { id: "projects", label: "Proyectos", category: "Secciones", href: "/#proyectos", tag: "UX/UI · Product Design" },
   { id: "about", label: "Sobre mí", category: "Secciones", href: "/#sobre-mi" },
   { id: "experience", label: "Experiencia", category: "Secciones", href: "/#experiencia" },
-  { id: "education", label: "Educación", category: "Secciones", href: "/#educacion" },
+  { id: "education", label: "Formación", category: "Secciones", href: "/#educacion" },
   { id: "contact", label: "Contacto", category: "Secciones", href: "/#contactos" },
   { id: "gaara", label: "Gaara — Web de pedidos", category: "Casos de estudio", href: "/proyectos/gaara", tag: "Trabajo real · Diseño y desarrollo" },
   { id: "sistema-gestion", label: "Sistema de gestión comercial", category: "Casos de estudio", href: "/proyectos/sistema-gestion", tag: "Producto propio · En producción" },
