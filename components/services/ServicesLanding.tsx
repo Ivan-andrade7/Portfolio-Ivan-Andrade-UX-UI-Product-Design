@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/Hero";
 import ContactAlternatives from "@/components/services/ContactAlternatives";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import ServiceRow from "@/components/services/ServiceRow";
-import ModeCard from "@/components/services/ModeCard";
 import CommercialContact from "@/components/services/CommercialContact";
 import ProjectCard from "@/components/ProjectCard";
 import CursorChip from "@/components/CursorChip";
@@ -32,25 +31,10 @@ const STEPS = [
   { title: "Diseñar y construir", text: "Estructura, diseño responsive e implementación, con revisiones dentro del alcance acordado.", stages: "Diseño · Desarrollo" },
   { title: "Entregar", text: "Controles finales, publicación, accesos y el soporte inicial acordado.", stages: "Revisión · Publicación" },
 ];
-const MODES = [
-  { title: "Esencial", tag: "Ir directo", suggested: "Suele alcanzar para una landing o un cambio puntual", rows: [
-    ["Cuándo conviene", "Ya sabés qué necesitás y el trabajo es acotado: una landing, una web simple o un ajuste sobre algo que ya tenés."],
-    ["Qué hacemos", "Definimos juntos el contenido y el alcance, y lo diseño y lo construyo con eso."],
-    ["Qué recibís", "El trabajo terminado y publicado, dentro del alcance acordado."],
-    ["Qué queda afuera", "La investigación previa con tus clientes y las pruebas con personas."],
-  ] },
-  { title: "Estándar", tag: "Confirmar antes de diseñar", suggested: "Lo más común para una web con pedidos o un sitio profesional", rows: [
-    ["Cuándo conviene", "No tenés claro qué mostrar primero, cómo tienen que pedir tus clientes o a quién le hablás."],
-    ["Qué hacemos", "Lo del Esencial, más una etapa previa para entender a tus clientes y cómo trabaja tu negocio antes de diseñar."],
-    ["Qué recibís", "Una web o un sitio terminado, con decisiones apoyadas en lo que aprendimos."],
-    ["Qué queda afuera", "Un sistema a medida o un producto digital completo."],
-  ] },
-  { title: "Completo", tag: "Sistemas y productos", suggested: "Para un sistema, un producto digital o un sitio grande", rows: [
-    ["Cuándo conviene", "Un sistema para tu negocio, un producto digital o un sitio con muchas secciones, donde equivocarse sale caro."],
-    ["Qué hacemos", "Recorremos el proceso entero: investigación, flujos, diseño, desarrollo, pruebas y puesta en marcha."],
-    ["Qué recibís", "El producto completo, con la estructura y las reglas pensadas de punta a punta."],
-    ["Qué queda afuera", "Lo que no está en el alcance firmado; los cambios se acuerdan aparte."],
-  ] },
+const DEPTHS = [
+  { title: "Esencial", tag: "Vamos directo", text: "Ya sabés qué necesitás. Definimos el contenido juntos y lo diseño y construyo con eso.", forWhat: "Para una landing o un cambio puntual" },
+  { title: "Estándar", tag: "Primero entendemos a tus clientes", text: "Antes de diseñar, vemos cómo trabaja tu negocio y cómo te compran o te consultan.", forWhat: "Lo más común para una web con pedidos o un sitio" },
+  { title: "Completo", tag: "De punta a punta", text: "Investigación, flujos, diseño, desarrollo, pruebas y puesta en marcha.", forWhat: "Para un sistema o un producto digital" },
 ];
 const PRICE_GROUPS = [
   { title: "Sistema de gestión", badge: "Próximamente", lead: "Pagás por mes y elegís el plan según tu negocio. Vas a poder probarlo una semana gratis.", rows: [
@@ -121,7 +105,7 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
 <div className="sw-work"><ProjectCard context="services" compact href="/servicios-web/proyectos/gaara" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "gaara", index: "", category: "Web con pedidos", nature: "Trabajo real · Publicado", title: "Gaara", tags: [], longDesc: "Web de pedidos para un emprendimiento de pizzetas de Chivilcoy, conectada a mi sistema de gestión.", role: "Diseño y desarrollo", images: { image: "/projects/propios/gaara-card-1200.webp", treatment: "device" } }} /><ProjectCard context="services" compact href="/servicios-web/proyectos/nodo" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "nodo", index: "", category: "Diseño e implementación web", nature: "Proyecto conceptual personal", title: "NODO", tags: [], longDesc: "Trabajé la estrategia, la identidad visual, el diseño responsive, la implementación y la publicación de un sitio para un estudio de arquitectura conceptual.", role: "No representa un cliente ni resultados comerciales.", images: { image: "/projects/devices/nodo-card-sistema-1200.webp", treatment: "device" } }} /><ProjectCard context="services" compact href="/servicios-web/proyectos/fellowship" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "fellowship", index: "", category: "Diseño web responsive", nature: "Trabajo real colaborativo · No Country", title: "Fellowship · UI Empresas", tags: [], longDesc: "Diseñé la experiencia responsive y preparé la entrega para el equipo de desarrollo de No Country.", role: "Diseño y entrega para desarrollo · No Country", images: { image: "/projects/devices/fellowship-card-1200.webp", treatment: "device" } }} /></div><CursorChip label="Ver proyecto" /></section>
 <section id="proceso" className="sw-band" aria-labelledby="process-title"><div className="sw-wrap sw-section"><div className="sw-head"><span className="sw-eyebrow">Cómo trabajo</span><h2 id="process-title">Primero lo definimos. Después lo construimos.</h2><p>Un recorrido simple, de la primera conversación a la publicación. Se adapta a lo que ya tengas: contenido, identidad, diseño o una web existente.</p></div>
 <ol className="sw-steps">{STEPS.map((step, index) => <li key={step.title}><span className="sw-step">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p><span className="sw-step-stages">{step.stages}</span></li>)}</ol>
-<div className="sw-modes-block"><h3>Tres formas de trabajar, según lo que necesite tu proyecto</h3><p className="sw-modes-intro">Sirven para cualquiera de los servicios de arriba: cambian cuánto investigamos antes de diseñar, no la calidad del trabajo. En la primera conversación te digo cuál te recomiendo y por qué. El mantenimiento mensual va aparte, con su propio plan.</p><div className="sw-modes">{MODES.map(mode => <ModeCard key={mode.title} mode={mode} />)}</div><p className="sw-note">Si elegís menos de lo que tu proyecto pide, lo dejamos por escrito: qué se omite y qué implica. Así decidís con toda la información.</p><a className="sw-modes-cta" href="#contacto">Contame tu proyecto y te digo cuál conviene</a></div></div></section>
+<div className="sw-modes-block"><h3>¿Cuánto investigamos antes de diseñar?</h3><p className="sw-modes-intro">Depende de tu proyecto. En la primera charla te recomiendo una de estas tres formas; ninguna cambia la calidad del trabajo.</p><ol className="sw-depth">{DEPTHS.map((depth, index) => <li key={depth.title}><span className="sw-depth-level" aria-hidden>{Array.from({ length: 3 }, (_, dot) => <i key={dot} data-on={dot <= index} />)}</span><strong>{depth.title}</strong><span className="sw-depth-tag">{depth.tag}</span><p>{depth.text}</p><span className="sw-depth-for">{depth.forWhat}</span></li>)}</ol><p className="sw-note">Lo que no entra en el alcance se acuerda aparte y por escrito, antes de hacerlo.</p><a className="sw-modes-cta" href="#contacto">Contame tu proyecto y te digo cuál conviene</a></div></div></section>
 <section id="precio" className="sw-wrap sw-section" aria-labelledby="price-title"><div className="sw-head"><span className="sw-eyebrow">Precios</span><h2 id="price-title">Precios claros desde el principio.</h2><p>Lo que tiene precio fijo está acá. Las webs a medida y el diseño se cotizan según lo que necesitás, siempre por escrito antes de empezar.</p></div>
 <div className="sw-prices">{PRICE_GROUPS.map(group => <article className="sw-price-card" key={group.title}><div className="sw-price-top"><h3>{group.title}</h3>{group.badge && <span className="sw-price-badge">{group.badge}</span>}</div><p className="sw-price-lead">{group.lead}</p><ul className="sw-price-list">{group.rows.map(row => <li key={row.name}><span><strong>{row.name}</strong><small>{row.text}</small></span><b>{row.price}</b></li>)}</ul>{group.foot && <p className="sw-price-foot">{group.foot}</p>}</article>)}</div>
 <div className="sw-price"><div className="sw-head"><h3>Webs a medida y diseño: propuesta por escrito</h3><p>Landing, sitio institucional, portfolio, diseño UX/UI y automatizaciones se cotizan en pesos, con validez de 15 días. La propuesta indica:</p></div><ul className="sw-checks">{INCLUDED.map(text => <li key={text}><Check size={18} aria-hidden />{text}</li>)}</ul></div>
