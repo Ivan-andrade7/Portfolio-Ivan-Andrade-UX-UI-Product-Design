@@ -101,8 +101,11 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Vercel: despliegue de producción dpl_4F6gucRNNd5JF9fHYaSPrw1imcB2 en READY.
 - Comprobado en el navegador (28/12): inicio con el cierre nuevo, /servicios-web y el CV nuevo de una página en portfolio-ivan-andrade-ux-ui-produc.vercel.app.
 
-## Landing de servicios por sección · 28/12 tarde (vista previa, sin publicar)
+## Landing de servicios por sección · 28/12 tarde (publicada 28/12 13:58 ART)
 - Portada: Gaara como prueba real; tarjeta "Todo por escrito antes de empezar".
 - Precios (Iván eligió mostrarlos): sistema Emprende 18.000 / Básico 28.000 / Intermedio 39.000 / Premium 55.000 por mes, alta $0 o $50.000; web con pedidos Simple 290.000 / Media 495.000 / Compleja desde 750.000 (incluye dejar el sistema andando); mantenimiento Cuidado 25.000 / Activo 45.000 / Prioritario 80.000 / a demanda.
 - Regla de Iván (28/12): en la landing nada de ofertas, descuentos ni condiciones de contrato (inflación, validez, anticipo). Semana de prueba del sistema: se deja.
 - Cómo trabajo: tres formas sin desplegables. Trabajos: suma el sistema de gestión. Repaso de preguntas, contacto y pie.
+- Lectura como cliente sin conocimientos técnicos: bloque "¿Te pasa alguna de estas?" con 4 problemas y su solución; pasos, servicios y trabajos en lenguaje simple.
+- Lectura como reclutador del portfolio: bien armado. Iván decidió NO sumar "Junior" al título (28/12): queda "Product Designer UX/UI".
+- Publicado: main ad39308, deploy dpl_EMD3JfGPsHk2JH7sbb1J4sx8mRhF READY; /servicios-web comprobada en el sitio el 28/12 con el navegador en la nube (formulario activo).
