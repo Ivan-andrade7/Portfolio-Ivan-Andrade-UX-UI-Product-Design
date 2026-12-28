@@ -601,7 +601,7 @@
 .portfolio-home .exp-projects a > span { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; }
 .portfolio-home .exp-projects strong { font-size: 15px; font-weight: 600; }
 .portfolio-home .exp-projects small { font: 500 11px/1.4 var(--font-mono); color: var(--text-secondary); }
-.portfolio-home .exp-projects em { grid-column: 1 / -1; font-style: normal; font-size: 13px; color: var(--text-secondary); }
+.portfolio-home .exp-projects em { grid-column: 1 / -1; font-style: normal; font-family: inherit; letter-spacing: normal; font-size: 13px; color: var(--text-secondary); }
 .portfolio-home .exp-projects svg { flex-shrink: 0; color: var(--text-accent); transition: transform var(--motion-duration-transition) var(--motion-easing-expressive); }
 .portfolio-home .exp-projects a:hover { background: var(--brand-soft); padding-inline: 12px; }
 .portfolio-home .exp-projects a:hover svg { transform: translateX(4px); }
