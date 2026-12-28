@@ -109,3 +109,10 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Lectura como cliente sin conocimientos técnicos: bloque "¿Te pasa alguna de estas?" con 4 problemas y su solución; pasos, servicios y trabajos en lenguaje simple.
 - Lectura como reclutador del portfolio: bien armado. Iván decidió NO sumar "Junior" al título (28/12): queda "Product Designer UX/UI".
 - Publicado: main ad39308, deploy dpl_EMD3JfGPsHk2JH7sbb1J4sx8mRhF READY; /servicios-web comprobada en el sitio el 28/12 con el navegador en la nube (formulario activo).
+
+## Tienda con pedidos por WhatsApp sin sistema · 28/12 (publicada 16:00 ART)
+- Iván aprobó sumar una tienda sin sistema para quien no quiere el sistema (28/12). Simple hasta 40 productos $190.000; Media 41 a 150 productos $320.000. Pago único; cambios después por mantenimiento o a demanda; "si más adelante querés el sistema, conectamos tu tienda" (sin precio en la landing).
+- Referencias de mercado leídas el 28/12: Ideas Web catálogo con pedido por WhatsApp desde $200.000 (con panel); Pablo Canelo $525.900 (hasta 30 productos); Faro Studio tienda $350.000–700.000 (mayo 2026); ElCatálogo $12.000/mes hecho por el dueño.
+- Pendiente de decisión de Iván: cuánto cobrar al conectar una tienda sin sistema al sistema (propuesta: la diferencia, $100.000 en Simple).
+- Cambios: precios en 2x2 (tienda, web con sistema, sistema, mantenimiento), servicio nuevo, bento, problema 1, pregunta "¿Necesito el sistema...?", opción del formulario.
+- Publicado: main 29477b6, deploy dpl_H492L8vzVa5Bw2iw48YCguTc4936 READY; /servicios-web comprobada en el sitio el 28/12 con el navegador en la nube (formulario activo).
