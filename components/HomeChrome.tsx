@@ -22,7 +22,7 @@ const CV = "/cv/Iván Andrade - Product Designer UX UI.pdf";
 
 function HomeLogo() {
   const { theme } = useTheme();
-  return <span className="home-logo"><span className="home-logo-image"><Image src={theme === "light" ? "/brand/ivan-andrade-monogram-light.svg" : "/brand/ivan-andrade-monogram-dark.svg"} width={358} height={310} alt="" className="home-logo-mark" /></span><span>Iván Andrade<span className="home-logo-role">UX/UI · Product Design</span></span></span>;
+  return <span className="home-logo"><span className="home-logo-image"><Image src={theme === "light" ? "/brand/ivan-andrade-monogram-light.svg" : "/brand/ivan-andrade-monogram-dark.svg"} width={358} height={310} alt="" className="home-logo-mark" /></span><span>Iván Andrade<span className="home-logo-role">Product Design · UX/UI · Webs con IA</span></span></span>;
 }
 
 /** Logo: en servicios vuelve al portfolio en su propia pestaña; en el portfolio es el inicio de la misma pestaña. */
