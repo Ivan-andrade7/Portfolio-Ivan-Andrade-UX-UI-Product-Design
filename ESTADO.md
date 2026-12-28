@@ -73,3 +73,9 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Sobre mí: el párrafo largo pasó a una lista de 4 productos con enlace a su caso; título fijo al bajar en pantallas grandes.
 - Principios: textos en primera persona (el 03 suma construir con IA); al pasar el mouse crece la línea de arriba y se corren número y título.
 - Commits 2350985 y 7d0fd11. La primera vista previa falló por la descarga de una fuente de Google en Vercel; la volví a armar sin cambios y salió bien.
+
+## Cómo lo trabajo · 28/12 mediodía
+- Pedido de Iván (14:52 UTC): analizar la sección y mejorarla.
+- Hallazgos: no nombraba ninguna herramienta, faltaba desarrollo web y era la única sección sin número.
+- Hecho: 4 grupos (Investigación y estructura, Interfaces y sistemas, Desarrollo web, IA y automatización) con sus herramientas, las mismas del CV; efecto al pasar el mouse; numeración 04 a 07 (Experiencia 05, Formación 06, Contacto 07). El inspector de tokens queda igual.
+- CV general: la frase "uso a diario un CRM propio" pasó a "que empiezo a usar con mis proyectos freelance"; actualizado en el portfolio y en OneDrive (archivos -propuesta).

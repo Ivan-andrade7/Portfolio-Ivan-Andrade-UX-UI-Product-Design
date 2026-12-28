@@ -576,6 +576,7 @@
 .portfolio-home .skills-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; list-style: none; }
 .portfolio-home .skills-tools li { padding: 4px 10px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--bg-primary); font: 500 11px/1.4 var(--font-mono); color: var(--text-secondary); }
 .portfolio-home .skills-group > .skills-tools { order: 4; }
+.portfolio-home .skills-group > .skills-probe { align-self: flex-start; }
 @media (hover: hover) and (pointer: fine) {
   .portfolio-home .skills-group:hover { border-color: var(--border-interactive); transform: translateY(-2px); }
   .portfolio-home .skills-group:hover .skills-tools li { color: var(--text-primary); }
