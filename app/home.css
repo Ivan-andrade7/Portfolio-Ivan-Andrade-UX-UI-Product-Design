@@ -609,3 +609,46 @@
 @media (hover: hover) { .portfolio-home .exp-role:hover::before { background: var(--text-accent); transform: scale(1.2); } }
 @media (min-width: 1024px) { .portfolio-home .home-experience-layout > .home-section-heading { position: sticky; top: 120px; align-self: start; } }
 @media (prefers-reduced-motion: reduce) { .portfolio-home .exp-role::before, .portfolio-home .exp-projects a, .portfolio-home .exp-projects svg { transition: none; } }
+/* Formación: diplomatura destacada, curso en marcha y cursos con certificado */
+.portfolio-home .edu-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 80px; }
+.portfolio-home .edu-layout .home-section-heading p:not(.home-kicker) { margin-top: 16px; font-size: 15px; color: var(--text-secondary); }
+.portfolio-home .edu-content { display: grid; gap: 16px; min-width: 0; }
+.portfolio-home .edu-feature { display: grid; gap: 10px; padding: 28px; border: 1px solid var(--border-interactive); border-radius: 14px; background: var(--surface-raised, var(--bg-primary)); box-shadow: var(--shadow-raised); }
+.portfolio-home .edu-feature-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; }
+.portfolio-home .edu-badge { font: 500 12px/1.4 var(--font-mono); color: var(--text-secondary); }
+.portfolio-home .edu-grade { padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); font: 600 12px/1.4 var(--font-mono); color: var(--text-accent); }
+.portfolio-home .edu-feature h3 { font-size: 22px; line-height: 1.3; font-weight: 550; letter-spacing: -.02em; color: var(--text-primary); }
+.portfolio-home .edu-org { font-size: 13px; color: var(--text-secondary); }
+.portfolio-home .edu-topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; padding: 0; list-style: none; }
+.portfolio-home .edu-topics li { padding: 4px 10px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--bg-primary); font-size: 12px; color: var(--text-secondary); }
+.portfolio-home .edu-final { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; margin-top: 6px; padding: 10px 14px; border-radius: 10px; background: var(--bg-primary); border: 1px solid var(--border-default); color: var(--text-primary); transition: background-color var(--motion-duration-feedback) var(--motion-easing-default), border-color var(--motion-duration-feedback) var(--motion-easing-default); }
+.portfolio-home .edu-final > span { display: grid; gap: 2px; }
+.portfolio-home .edu-final small { font: 500 11px/1.4 var(--font-mono); color: var(--text-secondary); }
+.portfolio-home .edu-final strong { font-size: 15px; font-weight: 600; }
+.portfolio-home .edu-final svg { color: var(--text-accent); transition: transform var(--motion-duration-transition) var(--motion-easing-expressive); }
+.portfolio-home .edu-final:hover { background: var(--brand-soft); border-color: var(--border-interactive); }
+.portfolio-home .edu-final:hover svg { transform: translateX(4px); }
+.portfolio-home .edu-now { display: flex; align-items: flex-start; gap: 14px; padding: 20px 24px; border: 1px dashed var(--border-interactive); border-radius: 14px; }
+.portfolio-home .edu-now h3 { margin-top: 4px; font-size: 17px; font-weight: 600; color: var(--text-primary); }
+.portfolio-home .edu-now-label { font: 500 11px/1.4 var(--font-mono); color: var(--text-accent); }
+.portfolio-home .edu-live { position: relative; flex-shrink: 0; width: 10px; height: 10px; margin-top: 3px; border-radius: 999px; background: var(--text-accent); }
+.portfolio-home .edu-live::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid var(--text-accent); opacity: 0; animation: edu-pulse 2.4s var(--motion-easing-default) infinite; }
+@keyframes edu-pulse { 0% { transform: scale(.6); opacity: .6; } 100% { transform: scale(1.6); opacity: 0; } }
+.portfolio-home .edu-courses { margin-top: 12px; }
+.portfolio-home .edu-courses-title { font: 500 12px/1.4 var(--font-mono); color: var(--text-accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.portfolio-home .edu-courses-title span { text-transform: none; letter-spacing: 0; color: var(--text-tertiary); }
+.portfolio-home .edu-courses > ul { list-style: none; padding: 0; margin: 0; }
+.portfolio-home .edu-course-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px 24px; padding: 18px 0; border-top: 1px solid var(--border-default); }
+.portfolio-home .edu-course-org { display: grid; gap: 2px; align-content: start; }
+.portfolio-home .edu-course-org strong { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.portfolio-home .edu-course-org span { font: 500 11px/1.4 var(--font-mono); color: var(--text-tertiary); }
+.portfolio-home .edu-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.portfolio-home .edu-chips a, .portfolio-home .edu-chips span:only-child { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--bg-primary); font-size: 13px; color: var(--text-primary); }
+.portfolio-home .edu-chips a { transition: color var(--motion-duration-feedback) var(--motion-easing-default), border-color var(--motion-duration-feedback) var(--motion-easing-default), background-color var(--motion-duration-feedback) var(--motion-easing-default); }
+.portfolio-home .edu-chips a > span[aria-hidden] { margin-left: 4px; color: var(--text-tertiary); font-size: .85em; }
+.portfolio-home .edu-chips a:hover { color: var(--text-accent); border-color: var(--text-accent); background: var(--brand-soft); }
+.portfolio-home .edu-chips a:focus-visible, .portfolio-home .edu-final:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (min-width: 1024px) { .portfolio-home .edu-layout > .home-section-heading { position: sticky; top: 120px; align-self: start; } }
+@media (max-width: 1023px) { .portfolio-home .edu-layout { gap: 40px; } }
+@media (max-width: 767px) { .portfolio-home .edu-layout { grid-template-columns: 1fr; gap: 32px; } .portfolio-home .edu-feature { padding: 22px 20px; } .portfolio-home .edu-course-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-home .edu-live::after { animation: none; } .portfolio-home .edu-final, .portfolio-home .edu-final svg, .portfolio-home .edu-chips a { transition: none; } }

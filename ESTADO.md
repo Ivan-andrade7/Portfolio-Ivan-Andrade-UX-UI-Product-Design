@@ -84,3 +84,8 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Pedido de Iván (15:09 UTC): ver si Experiencia conviene armarla de otra forma.
 - Hallazgos: 7 entradas sueltas (4 eran simulaciones de No Country), fechas en formatos distintos, "UX UI" vs "UX/UI", subtítulo sin freelance, etiquetas definidas que no se mostraban.
 - Hecho: línea de tiempo con 4 roles igual que el CV (freelance, Fellow, UX/UI Designer en simulaciones con 4 proyectos dentro, TrainiT); fechas mes y año; tipo de experiencia como etiqueta; cada proyecto lleva a su caso; título fijo al bajar.
+
+## Formación · 28/12 mediodía
+- Pedido de Iván (15:19 UTC): seguir con Formación.
+- Hallazgos: dos columnas desbalanceadas (5 completados contra 1 en curso), Git antes que la diplomatura, 6 cursos de Coderhouse amontonados en un título con "|", la etiqueta "Completado" repetida bajo el título "Completado".
+- Hecho: diplomatura destacada (nota 9, contenidos como en el CV, trabajo final Freelancer CRM con enlace); Desarrollo Web en curso con punto animado; cursos por institución como etiquetas que abren su certificado; mismo armado de dos columnas que Sobre mí y Experiencia.

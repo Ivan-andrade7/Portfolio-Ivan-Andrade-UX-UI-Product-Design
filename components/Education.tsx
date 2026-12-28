@@ -1,115 +1,91 @@
-interface EduCourse {
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+interface Course {
   name: string;
   /** Ruta bajo /certificados. Solo se completa si el archivo existe en public/certificados. */
   href?: string;
 }
 
-interface EduItem {
-  courses: EduCourse[];
-  institution: string;
-  status: "Próximo" | "En curso" | "Completado";
-  date: string;
-}
-
-const UPCOMING: EduItem[] = [
-  {
-    courses: [{ name: "Desarrollo Web" }],
-    institution: "Coderhouse",
-    status: "En curso",
-    date: "Desde dic 2026 · 10 semanas",
-  },
+const DIPLOMATURA_TOPICS = [
+  "Modelos de lenguaje y Context Engineering",
+  "Webs con IA y deploy",
+  "Automatizaciones con n8n y Make",
+  "Agentes con skills y MCP",
+  "IA multimodal",
+  "Gobernanza y datos personales",
 ];
 
-const COMPLETED: EduItem[] = [
+const COURSES: { institution: string; date: string; courses: Course[] }[] = [
   {
-    courses: [{ name: "Curso profesional de Git", href: "/certificados/codigo-facilito-curso-profesional-de-git.pdf" }],
-    institution: "Código Facilito",
-    status: "Completado",
-    date: "Nov 2026",
-  },
-  {
-    courses: [{ name: "Diplomatura en Inteligencia Artificial Aplicada a Entornos Digitales de Gestión" }],
-    institution: "Universidad de Buenos Aires · Facultad de Ciencias Económicas · Cursada en el CUCH, Chivilcoy",
-    status: "Completado",
-    date: "Abr 2026 — Oct 2026 · Aprobada con 9",
-  },
-  {
+    institution: "Coderhouse",
+    date: "2024 — 2026",
     courses: [
       { name: "Diseño UX/UI", href: "/certificados/coderhouse-diseno-ux-ui.pdf" },
       { name: "Diseño UX/UI Avanzado", href: "/certificados/coderhouse-ux-ui-avanzado.pdf" },
       { name: "UX Research", href: "/certificados/coderhouse-ux-research.pdf" },
-      { name: "UI", href: "/certificados/coderhouse-ui.png" },
-      { name: "Prototipado con Figma", href: "/certificados/coderhouse-prototipado.pdf" },
+      { name: "UI Design", href: "/certificados/coderhouse-ui.png" },
+      { name: "Prototipado", href: "/certificados/coderhouse-prototipado.pdf" },
       { name: "Product Manager", href: "/certificados/coderhouse-product-manager.pdf" },
     ],
-    institution: "Coderhouse",
-    status: "Completado",
-    date: "2024 — 2026",
   },
   {
-    courses: [
-      { name: "Introducción a la IA", href: "/certificados/talento-tech-introduccion-a-la-ia.pdf" },
-      { name: "Diseño UI", href: "/certificados/talento-tech-diseno-ui.pdf" },
-    ],
     institution: "Talento Tech",
-    status: "Completado",
     date: "2025",
+    courses: [
+      { name: "Diseño UI", href: "/certificados/talento-tech-diseno-ui.pdf" },
+      { name: "Introducción a la IA", href: "/certificados/talento-tech-introduccion-a-la-ia.pdf" },
+    ],
   },
   {
-    courses: [{ name: "Introducción al Desarrollo Web" }],
+    institution: "Código Facilito",
+    date: "Nov 2026",
+    courses: [{ name: "Curso profesional de Git", href: "/certificados/codigo-facilito-curso-profesional-de-git.pdf" }],
+  },
+  {
     institution: "Desafío Latam",
-    status: "Completado",
     date: "2024",
+    courses: [{ name: "Introducción al Desarrollo Web" }],
   },
 ];
-
-const COLUMNS = [
-  [{ title: "Completado", items: COMPLETED }],
-  [{ title: "En curso", items: UPCOMING }],
-];
-
-function CourseTitle({ courses }: { courses: EduCourse[] }) {
-  return (
-    <h4>
-      {courses.map((course, index) => (
-        <span key={course.name}>
-          {index > 0 && <span className="home-course-separator" aria-hidden="true"> | </span>}
-          {course.href ? (
-            <a className="home-course-link" href={course.href} target="_blank" rel="noopener noreferrer">
-              {course.name}
-              <span className="home-course-arrow" aria-hidden="true"> ↗</span>
-              <span className="sr-only"> (ver certificado, se abre en otra pestaña)</span>
-            </a>
-          ) : (
-            course.name
-          )}
-        </span>
-      ))}
-    </h4>
-  );
-}
 
 export default function Education() {
   return (
-    <section id="educacion" className="home-section home-container home-education" aria-labelledby="education-heading">
-      <div className="home-section-heading"><p className="home-kicker">06 / Formación</p><h2 id="education-heading">Una práctica en construcción.</h2></div>
-      <div className="home-education-grid">
-        {COLUMNS.map((column, index) => (
-          <div key={index}>
-            {column.map(group => (
-              <div key={group.title}>
-                <h3>{group.title}</h3>
-                {group.items.map(item => (
-                  <article key={item.courses.map(course => course.name).join("|")}>
-                    <div><CourseTitle courses={item.courses} /><span className="home-status">{item.status}</span></div>
-                    <p>{item.institution}</p>
-                    <p className="home-education-date">{item.date}</p>
-                  </article>
-                ))}
-              </div>
+    <section id="educacion" className="home-section home-container edu-layout" aria-labelledby="education-heading">
+      <div className="home-section-heading"><p className="home-kicker">06 / Formación</p><h2 id="education-heading">Una práctica en construcción.</h2><p>Una diplomatura universitaria en IA, cursos de diseño y producto, y desarrollo web en curso.</p></div>
+      <div className="edu-content">
+        <article className="edu-feature">
+          <div className="edu-feature-head"><span className="edu-badge">Universidad de Buenos Aires · Abr — Oct 2026</span><span className="edu-grade">Aprobada con 9</span></div>
+          <h3>Diplomatura en Inteligencia Artificial Aplicada a Entornos Digitales de Gestión</h3>
+          <p className="edu-org">Facultad de Ciencias Económicas · Cursada en el CUCH, Chivilcoy</p>
+          <ul className="edu-topics" aria-label="Contenidos de la diplomatura">{DIPLOMATURA_TOPICS.map(topic => <li key={topic}>{topic}</li>)}</ul>
+          <Link href="/proyectos/freelancer-crm" className="edu-final"><span><small>Trabajo final</small><strong>Freelancer CRM</strong></span><ArrowRight size={18} aria-hidden="true" /></Link>
+        </article>
+
+        <article className="edu-now">
+          <span className="edu-live" aria-hidden="true" />
+          <div><p className="edu-now-label">En curso · desde dic 2026 · 10 semanas</p><h3>Desarrollo Web</h3><p className="edu-org">Coderhouse</p></div>
+        </article>
+
+        <div className="edu-courses">
+          <p className="edu-courses-title">Cursos completados <span>· cada curso con ↗ abre su certificado</span></p>
+          <ul>
+            {COURSES.map(group => (
+              <li key={group.institution} className="edu-course-row">
+                <div className="edu-course-org"><strong>{group.institution}</strong><span>{group.date}</span></div>
+                <ul className="edu-chips">
+                  {group.courses.map(course => (
+                    <li key={course.name}>
+                      {course.href ? (
+                        <a href={course.href} target="_blank" rel="noopener noreferrer">{course.name}<span aria-hidden="true"> ↗</span><span className="sr-only"> (ver certificado, se abre en otra pestaña)</span></a>
+                      ) : <span>{course.name}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </li>
             ))}
-          </div>
-        ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
