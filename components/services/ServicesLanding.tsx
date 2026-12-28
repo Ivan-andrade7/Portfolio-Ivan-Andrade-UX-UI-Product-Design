@@ -8,7 +8,7 @@ import CursorChip from "@/components/CursorChip";
 const SERVICE_GROUPS = [
   { title: "Negocios que venden productos", lead: "Kiosco, almacén, gastronomía o ropa: para vender online y tener tu negocio bajo control.", items: [
     { name: "Web con pedidos conectada al sistema", text: "Diseño propio, catálogo, carrito y pedido por WhatsApp. Tus productos se cargan desde el sistema: altas, bajas, precios y el stock que se descuenta con cada venta.", project: "Web con pedidos o sistema de gestión" },
-    { name: "Sistema de gestión", text: "Caja, stock, pedidos y facturación en un solo lugar, con planes mensuales Básico, Intermedio, Premium y Emprende. Próximamente, con una semana de prueba gratis.", project: "Web con pedidos o sistema de gestión" },
+    { name: "Sistema de gestión", text: "Caja, stock, pedidos y facturación en un solo lugar, con planes mensuales Emprende, Básico, Intermedio y Premium. Próximamente, con una semana de prueba gratis.", project: "Web con pedidos o sistema de gestión" },
   ] },
   { title: "Profesionales, estudios y marcas personales", lead: "Para que te encuentren, entiendan qué hacés y te consulten.", items: [
     { name: "Landing profesional", text: "Una página con una acción principal: consultar, reservar o contactarte.", project: "Landing, sitio o portfolio" },
@@ -60,9 +60,9 @@ const FAQ = [
   { q: "¿Cuánto tarda y cuántas revisiones incluye?", a: "Depende del alcance, los materiales y los tiempos de feedback. La estimación y las instancias de revisión se detallan en la propuesta. Los cambios nuevos se evalúan por separado." },
   { q: "¿Qué necesito tener para comenzar?", a: "Una explicación de tu actividad, qué necesitás resolver y el material disponible: textos, imágenes, identidad, web o referencias. Si faltan elementos, los identificamos antes de cerrar la propuesta." },
   { q: "¿Y si todavía no tengo textos o imágenes definitivas?", a: "Podemos evaluar el proyecto con lo que tengas. La propuesta deja claro qué contenido necesitás aportar, qué trabajo puedo incluir y qué falta resolver antes de diseñar o publicar." },
-  { q: "¿El dominio y el hosting están incluidos?", a: "Se definen en cada propuesta. Si no los tenés, puedo orientarte y contemplar su configuración. Las suscripciones y servicios de terceros se identifican por separado." },
+  { q: "¿El dominio y el hosting están incluidos?", a: "El dominio (por ejemplo, tunegocio.com.ar) queda a tu nombre y lo pagás vos. El alojamiento de la web lo configuro yo y te explico qué necesitás antes de empezar." },
   { q: "¿Podés trabajar sobre una web o un diseño existente?", a: "Sí, después de revisar su estado, los materiales disponibles y las condiciones técnicas. Así definimos qué puede conservarse, qué se adapta y qué necesita rehacerse." },
-  { q: "¿Quién cuida mi web después?", a: "La entrega incluye el soporte inicial acordado. Después podés sumar un plan de mantenimiento mensual: actualizaciones, copias de seguridad y cambios chicos incluidos." },
+  { q: "¿Quién cuida mi web después?", a: "Te entrego la web andando y te acompaño los primeros días. Después podés sumar un plan de mantenimiento mensual (Cuidado, Activo o Prioritario) o pedirme cambios cuando los necesites." },
 ];
 export default function ServicesLanding(){ return <main id="contenido-principal" tabIndex={-1}><HeroSection
   kicker="Iván Andrade · Webs y sistemas para negocios"
@@ -70,7 +70,7 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
   intro={<>Diseño y construyo webs para negocios y profesionales, y el sistema para que vendas con tu stock al día.<br />Diseño propio, hecho en Chivilcoy, con soporte después.</>}
   actions={<a className="home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a>}
   caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}
-  bentoLabel="Primera consulta y áreas de trabajo"
+  bentoLabel="Trabajo real y áreas de trabajo"
   bento={<>
     <article className="bento-tile bento-status">
       <span className="home-kicker">Trabajo real · Publicado</span>
@@ -105,4 +105,4 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
 <p className="sw-note sw-exclusions-note"><strong>Fuera del alcance inicial, salvo cotización específica:</strong> branding completo, fotografías, redacción extensa, backend personalizado, cuentas de usuario, pagos online, logística, integraciones complejas, campañas y SEO mensual.</p></section>
 <section id="preguntas" className="sw-wrap sw-section sw-faq-layout" aria-labelledby="faq-title"><div className="sw-head"><span className="sw-eyebrow">Preguntas frecuentes</span><h2 id="faq-title">Antes de dar el primer paso.</h2></div><div className="sw-faq-list">{FAQ.map(item => <details className="sw-disclosure" key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
-<section id="contacto" className="sw-wrap sw-section sw-contact" aria-labelledby="contact-title"><div className="sw-contact-copy"><span className="sw-eyebrow">Primera consulta</span><h2 id="contact-title">Contame sobre tu proyecto.</h2><p>Con tres datos ya puedo orientarte: quién sos, qué necesitás y cómo contactarte.</p><div className="sw-next"><p>Revisaré tu necesidad y el material disponible para proponerte un siguiente paso.</p></div><ContactAlternatives /></div><CommercialContact /></section></main>; }
+<section id="contacto" className="sw-wrap sw-section sw-contact" aria-labelledby="contact-title"><div className="sw-contact-copy"><span className="sw-eyebrow">Primera consulta</span><h2 id="contact-title">Contame sobre tu proyecto.</h2><p>Con tres datos ya puedo orientarte: quién sos, qué necesitás y cómo contactarte.</p><div className="sw-next"><p>Te respondo con un siguiente paso concreto: qué te conviene y cómo seguimos.</p></div><ContactAlternatives /></div><CommercialContact /></section></main>; }
