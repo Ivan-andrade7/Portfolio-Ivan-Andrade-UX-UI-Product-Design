@@ -582,3 +582,30 @@
   .portfolio-home .skills-group:hover .skills-tools li { color: var(--text-primary); }
 }
 @media (prefers-reduced-motion: reduce) { .portfolio-home .skills-group { transition: none; } .portfolio-home .skills-group:hover { transform: none; } }
+/* Experiencia: línea de tiempo con las simulaciones agrupadas, como en el CV */
+.portfolio-home .exp-timeline { position: relative; list-style: none; padding: 0 0 0 28px; margin: 0; display: grid; gap: 8px; }
+.portfolio-home .exp-timeline::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--border-default); }
+.portfolio-home .exp-role { position: relative; padding: 4px 0 28px; }
+.portfolio-home .exp-role::before { content: ""; position: absolute; left: -28px; top: 6px; width: 11px; height: 11px; border-radius: 999px; border: 2px solid var(--text-accent); background: var(--bg-primary); transition: background-color var(--motion-duration-feedback) var(--motion-easing-default), transform var(--motion-duration-transition) var(--motion-easing-expressive); }
+.portfolio-home .exp-role:first-child::before { background: var(--text-accent); }
+.portfolio-home .exp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.portfolio-home .exp-period { font: 500 12px/1.4 var(--font-mono); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.portfolio-home .exp-type { padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); font: 500 11px/1.4 var(--font-mono); color: var(--text-accent); }
+.portfolio-home .exp-role h3 { margin-top: 10px; font-size: 20px; line-height: 1.35; font-weight: 550; letter-spacing: -.02em; color: var(--text-primary); }
+.portfolio-home .exp-org { margin-top: 2px; font-size: 13px; color: var(--text-accent); }
+.portfolio-home .exp-desc { margin-top: 10px; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+.portfolio-home .exp-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+.portfolio-home .exp-projects { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--border-default); }
+.portfolio-home .exp-projects li { border-bottom: 1px solid var(--border-default); }
+.portfolio-home .exp-projects a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 4px; color: var(--text-primary); transition: background-color var(--motion-duration-feedback) var(--motion-easing-default), padding var(--motion-duration-transition) var(--motion-easing-expressive); }
+.portfolio-home .exp-projects a > span { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; }
+.portfolio-home .exp-projects strong { font-size: 15px; font-weight: 600; }
+.portfolio-home .exp-projects small { font: 500 11px/1.4 var(--font-mono); color: var(--text-secondary); }
+.portfolio-home .exp-projects em { grid-column: 1 / -1; font-style: normal; font-size: 13px; color: var(--text-secondary); }
+.portfolio-home .exp-projects svg { flex-shrink: 0; color: var(--text-accent); transition: transform var(--motion-duration-transition) var(--motion-easing-expressive); }
+.portfolio-home .exp-projects a:hover { background: var(--brand-soft); padding-inline: 12px; }
+.portfolio-home .exp-projects a:hover svg { transform: translateX(4px); }
+.portfolio-home .exp-projects a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) { .portfolio-home .exp-role:hover::before { background: var(--text-accent); transform: scale(1.2); } }
+@media (min-width: 1024px) { .portfolio-home .home-experience-layout > .home-section-heading { position: sticky; top: 120px; align-self: start; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-home .exp-role::before, .portfolio-home .exp-projects a, .portfolio-home .exp-projects svg { transition: none; } }

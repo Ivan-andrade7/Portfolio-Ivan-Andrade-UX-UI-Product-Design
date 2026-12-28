@@ -79,3 +79,8 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Hallazgos: no nombraba ninguna herramienta, faltaba desarrollo web y era la única sección sin número.
 - Hecho: 4 grupos (Investigación y estructura, Interfaces y sistemas, Desarrollo web, IA y automatización) con sus herramientas, las mismas del CV; efecto al pasar el mouse; numeración 04 a 07 (Experiencia 05, Formación 06, Contacto 07). El inspector de tokens queda igual.
 - CV general: la frase "uso a diario un CRM propio" pasó a "que empiezo a usar con mis proyectos freelance"; actualizado en el portfolio y en OneDrive (archivos -propuesta).
+
+## Experiencia · 28/12 mediodía
+- Pedido de Iván (15:09 UTC): ver si Experiencia conviene armarla de otra forma.
+- Hallazgos: 7 entradas sueltas (4 eran simulaciones de No Country), fechas en formatos distintos, "UX UI" vs "UX/UI", subtítulo sin freelance, etiquetas definidas que no se mostraban.
+- Hecho: línea de tiempo con 4 roles igual que el CV (freelance, Fellow, UX/UI Designer en simulaciones con 4 proyectos dentro, TrainiT); fechas mes y año; tipo de experiencia como etiqueta; cada proyecto lleva a su caso; título fijo al bajar.

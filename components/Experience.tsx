@@ -1,102 +1,83 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-interface ExperienceItem {
-  date: string;
-  dateExact?: string;
-  title: string;
-  company: string;
+interface Role {
+  period: string;
+  role: string;
+  org: string;
+  type: string;
   desc: string;
-  link?: {
-    href: string;
-    label: string;
-  };
-  accentTags: string[];
-  neutralTags: string[];
+  links?: { href: string; label: string }[];
+  projects?: { name: string; period: string; text: string; href: string }[];
 }
 
-const EXPERIENCES: ExperienceItem[] = [
+const ROLES: Role[] = [
   {
-    date: "Dic 2026 — actualidad",
-    title: "Diseñador y desarrollador web — Freelance",
-    company: "Profesional independiente · Trabajo real · Remoto",
-    desc: "Diseñé y publiqué la web de pedidos de Gaara, conectada al sistema de gestión comercial que construyo para negocios chicos. Ofrezco landings, sitios institucionales, webs con pedidos y mantenimiento mensual, con desarrollo asistido por IA.",
-    link: { href: "/servicios-web", label: "Ver servicios web" },
-    accentTags: ["Freelance", "Web con pedidos"],
-    neutralTags: ["Next.js", "IA"],
+    period: "Dic 2026 — actualidad",
+    role: "Diseñador y desarrollador web freelance",
+    org: "Profesional independiente · Remoto",
+    type: "Trabajo real",
+    desc: "Diseñé y publiqué la web de pedidos de Gaara, conectada al sistema de gestión comercial que construyo para negocios chicos. Ofrezco landings, sitios institucionales, webs con pedidos y mantenimiento mensual.",
+    links: [{ href: "/proyectos/gaara", label: "Ver caso de Gaara" }, { href: "/servicios-web", label: "Ver servicios web" }],
   },
   {
-    date: "3 ago — 31 ago 2026",
-    dateExact: "03/08/2026–31/08/2026",
-    title: "Web Designer — Fellowship — No Country",
-    company: "No Country · Trabajo real · Fellowship / voluntariado · Remoto",
-    desc: "Trabajé en el diseño y la documentación de una landing mobile-first para el área de Comunicación / Sales & Marketing, con branding definido y en coordinación continua con desarrollo.",
-    link: {
-      href: "/proyectos/fellowship",
-      label: "Ver caso completo de Fellowship",
-    },
-    accentTags: ["Fellowship", "Web Design"],
-    neutralTags: ["Mobile-first"],
+    period: "Ago 2026",
+    role: "Web Designer Fellow",
+    org: "No Country · Remoto",
+    type: "Trabajo real · Fellowship",
+    desc: "Diseñé y documenté una landing mobile-first para el área de Comunicación / Sales & Marketing, con branding definido y en coordinación continua con desarrollo.",
+    links: [{ href: "/proyectos/fellowship", label: "Ver caso" }],
   },
   {
-    date: "9 mar — 18 abr 2026",
-    title: "UX UI Designer — ChatCRM",
-    company: "No Country · Simulación laboral · equipo de 5 · único diseñador UX/UI",
-    desc: "Diseñé un concepto UX/UI para relacionar conversaciones, contactos y seguimiento; personas, JTBD y oportunidad se presentan como hipótesis o síntesis de desk research.",
-    link: { href: "/proyectos/crm", label: "Ver caso completo de ChatCRM" },
-    accentTags: ["CRM", "Conversaciones"],
-    neutralTags: ["Handoff"],
+    period: "Sep 2025 — Abr 2026",
+    role: "UX/UI Designer",
+    org: "No Country · Remoto",
+    type: "Simulaciones laborales",
+    desc: "Cuatro simulaciones con equipos multidisciplinarios, tres de ellas como único diseñador UX/UI.",
+    projects: [
+      { name: "ChatCRM", period: "Mar — Abr 2026", text: "CRM para centralizar conversaciones y seguimiento, en un equipo de 5.", href: "/proyectos/crm" },
+      { name: "GardenAds", period: "Ene — Mar 2026", text: "SaaS B2B de analytics para detectar fallos de tracking, con benchmark de 6 competidores.", href: "/proyectos/garden-ads" },
+      { name: "Multi-Brand Design System", period: "Nov — Dic 2025", text: "Tokens compartidos para dos marcas EdTech, como 1 de 4 diseñadores.", href: "/proyectos/multi-brand" },
+      { name: "Fintech PYME", period: "Sep — Nov 2025", text: "Créditos B2B con onboarding KYC y paneles según el rol.", href: "/proyectos/fintech" },
+    ],
   },
   {
-    date: "26 ene — 7 mar 2026",
-    title: "UX UI Designer — GardenAds",
-    company: "No Country · Simulación laboral · único diseñador UX/UI",
-    desc: "Diseñé una propuesta de plataforma de tracking health con benchmark colaborativo de seis competidores, arquitectura y prototipos.",
-    accentTags: ["Analytics", "SaaS B2B"],
-    link: { href: "/proyectos/garden-ads", label: "Ver caso completo de GardenAds" },
-    neutralTags: ["Tracking Health"],
-  },
-  {
-    date: "10 nov — 14 dic 2025",
-    title: "UX UI Designer — Multi-Brand DS",
-    company: "No Country · Simulación laboral colaborativa · 1 de 4 UX/UI en equipo de 5",
-    desc: "Contribuí a una arquitectura de tokens compartida para Academy y Kids, con componentes, variantes, estados y documentación de handoff.",
-    link: { href: "/proyectos/multi-brand", label: "Ver caso completo de Multi-Brand" },
-    accentTags: ["DS", "Tokens"],
-    neutralTags: ["EdTech"],
-  },
-  {
-    date: "29 sep — 2 nov 2025",
-    title: "UX UI Designer — Fintech PYME",
-    company: "No Country · Simulación laboral · único diseñador UX/UI",
-    desc: "Diseñé una plataforma dual de créditos B2B con onboarding KYC y superficies diferenciadas para solicitantes y supervisores.",
-    link: { href: "/proyectos/fintech", label: "Ver caso completo de Fintech" },
-    accentTags: ["Fintech", "KYC"],
-    neutralTags: ["RBAC"],
-  },
-  {
-    date: "23 jun — 15 oct 2025",
-    title: "Junior UX/UI Designer — TrainiT",
-    company: "Programa TrainiT (PGT) · Pasantía/práctica formativa",
-    desc: "Lideré el workstream Grupo 1/UI Components durante sprints concretos, coordinando a dos diseñadoras y trabajando nomenclatura, estados, tamaños, paddings e inventario de íconos dentro del sistema colaborativo.",
-    link: { href: "/proyectos/trainit", label: "Ver caso completo de TrainiT" },
-    accentTags: ["UI Components", "Design System"],
-    neutralTags: ["Práctica formativa"],
+    period: "Jun — Oct 2025",
+    role: "Junior UX/UI Designer",
+    org: "TrainiT · Remoto",
+    type: "Práctica formativa",
+    desc: "Lideré el workstream de UI Components durante sprints concretos y coordiné a dos diseñadoras: nomenclatura, estados, tamaños e íconos del sistema colaborativo.",
+    links: [{ href: "/proyectos/trainit", label: "Ver caso" }],
   },
 ];
 
 export default function Experience() {
   return (
     <section id="experiencia" className="home-section home-container home-experience-layout" aria-labelledby="experience-heading">
-      <div className="home-section-heading"><p className="home-kicker">05 / Experiencia y práctica</p><h2 id="experience-heading">Aprender.<br />Colaborar.<br /><em>Hacer.</em></h2><p>Fellowship, simulaciones laborales y práctica formativa. Cada aporte, en su contexto.</p></div>
-      <div className="home-experience-list">
-        {EXPERIENCES.map(item => <article key={item.title}>
-          <p className="home-kicker" title={item.dateExact}>{item.date}</p>
-          <h3>{item.title}</h3>
-          <p className="home-experience-context">{item.company}</p>
-          <p>{item.desc}</p>
-          {item.link && (item.link.href.startsWith("/") ? <Link href={item.link.href} className="home-text-link">{item.link.label} →</Link> : <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="home-text-link">{item.link.label} ↗</a>)}
-        </article>)}
-      </div>
+      <div className="home-section-heading"><p className="home-kicker">05 / Experiencia y práctica</p><h2 id="experience-heading">Aprender.<br />Colaborar.<br /><em>Hacer.</em></h2><p>Freelance, fellowship, simulaciones laborales y práctica formativa. Cada aporte, en su contexto.</p></div>
+      <ol className="exp-timeline">
+        {ROLES.map(item => (
+          <li key={item.role + item.period} className="exp-role">
+            <div className="exp-meta"><span className="exp-period">{item.period}</span><span className="exp-type">{item.type}</span></div>
+            <h3>{item.role}</h3>
+            <p className="exp-org">{item.org}</p>
+            <p className="exp-desc">{item.desc}</p>
+            {item.projects && (
+              <ul className="exp-projects" aria-label={`Proyectos en ${item.org}`}>
+                {item.projects.map(project => (
+                  <li key={project.href}>
+                    <Link href={project.href}>
+                      <span><strong>{project.name}</strong><small>{project.period}</small><em>{project.text}</em></span>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {item.links && <div className="exp-links">{item.links.map(link => <Link key={link.href} href={link.href} className="home-text-link">{link.label} →</Link>)}</div>}
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
