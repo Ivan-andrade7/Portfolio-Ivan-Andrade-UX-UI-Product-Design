@@ -7,6 +7,14 @@ Registro de cierre de bloques de este repositorio (ver la «Regla de cierre de b
 
 Rama local `perfil-coherente-2026-12-28` desde `main` en `1dfac23`. Commit y push de la rama con el sí de Iván del 28/12 («Subir a vista previa»); sin unir a `main` ni publicar.
 
+**Segunda pasada · 28/12 mediodía (pedido de Iván del 28/12 10:49 ART)**
+- Proyectos de la Home: la lista larga pasó a un recorrido (`components/ProjectExplorer.tsx`): filtros por tipo, un proyecto en escena con transición, flechas, contador y tira de miniaturas. Respeta movimiento reducido.
+- Casos nuevos dentro del portfolio para Gaara, Sistema de gestión, Freelancer CRM y Panel de decisiones (`lib/own-cases-editorial.ts`, `components/OwnEditorialCase.tsx`), con la misma estructura de actos y navegación entre los 11 casos. Ya no enlazan a LinkedIn ni a la tienda.
+- Tarjetas propias rehechas con monitor (y celular en Gaara) sobre fondo transparente, como las demás; sin la franja oscura. Capturas reales en `public/projects/propios/evidencia/`.
+- Servicios: caso comercial de Gaara en `/servicios-web/proyectos/gaara`; «Tres formas de trabajar» reescrito para todos los servicios; pie sin «tiendas online».
+- Sobre mí: el CRM figura como «que empiezo a usar», igual que en el «Acerca de» de LinkedIn (corregido el 28/12).
+- Pendiente: capturas internas del sistema de gestión (hoy solo la pantalla de ingreso); la pantalla de ingreso en producción dice «Laboratorio local».
+
 **Qué se hizo (pedido de Iván del 28/12 y textos aprobados el 27/12 en el doc «Presencia profesional»)**
 - CV descargable reemplazado por el CV general del 28/12 (mismo nombre de archivo, así no cambian los enlaces).
 - Portfolio: hero «Diseño productos digitales y los llevo a la web.», etiqueta y meta nuevas; Sobre mí con el texto de LinkedIn; experiencia freelance desde dic 2026; formación con Desarrollo Web en curso y la diplomatura aprobada con 9; grupo nuevo «Construido por mí» con Gaara, Sistema de gestión, Freelancer CRM y Panel de decisiones (imágenes en `public/projects/propios/`).
