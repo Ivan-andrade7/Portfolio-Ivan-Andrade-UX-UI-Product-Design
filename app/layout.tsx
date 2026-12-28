@@ -10,9 +10,9 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ivan-andrade-ux-ui-produc.vercel.app"),
-  title: "Iván Andrade — Product Designer UX/UI · IA aplicada",
+  title: "Iván Andrade — Product Designer UX/UI · Diseño y construyo productos web con IA",
   description:
-    "Portfolio de Iván Andrade: Product Designer UX/UI con IA aplicada al diseño, al prototipado y a la automatización.",
+    "Portfolio de Iván Andrade: Product Designer UX/UI que diseña productos digitales y los construye con IA, desde el primer flujo hasta webs y sistemas publicados.",
   icons: {
     icon: [
       { url: "/brand/ivan-andrade-monogram-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },

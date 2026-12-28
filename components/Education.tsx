@@ -15,8 +15,8 @@ const UPCOMING: EduItem[] = [
   {
     courses: [{ name: "Desarrollo Web" }],
     institution: "Coderhouse",
-    status: "Próximo",
-    date: "Inicia 12 dic 2026 · 10 semanas",
+    status: "En curso",
+    date: "Desde dic 2026 · 10 semanas",
   },
 ];
 
@@ -31,7 +31,7 @@ const COMPLETED: EduItem[] = [
     courses: [{ name: "Diplomatura en Inteligencia Artificial Aplicada a Entornos Digitales de Gestión" }],
     institution: "Universidad de Buenos Aires · Facultad de Ciencias Económicas · Cursada en el CUCH, Chivilcoy",
     status: "Completado",
-    date: "Abr 2026 — Oct 2026",
+    date: "Abr 2026 — Oct 2026 · Aprobada con 9",
   },
   {
     courses: [
@@ -65,7 +65,7 @@ const COMPLETED: EduItem[] = [
 
 const COLUMNS = [
   [{ title: "Completado", items: COMPLETED }],
-  [{ title: "Próximo a comenzar", items: UPCOMING }],
+  [{ title: "En curso", items: UPCOMING }],
 ];
 
 function CourseTitle({ courses }: { courses: EduCourse[] }) {

@@ -2,6 +2,20 @@
 
 Registro de cierre de bloques de este repositorio (ver la «Regla de cierre de bloque» al final de `AGENTS.md`). Cada bloque nuevo se agrega arriba del anterior.
 
+
+## Bloque perfil coherente · 28/12/2026 · Claude (sesión en la nube, no en IVAN ni IVANANDRADE)
+
+Rama local `perfil-coherente-2026-12-28` desde `main` en `1dfac23`. Commit y push de la rama con el sí de Iván del 28/12 («Subir a vista previa»); sin unir a `main` ni publicar.
+
+**Qué se hizo (pedido de Iván del 28/12 y textos aprobados el 27/12 en el doc «Presencia profesional»)**
+- CV descargable reemplazado por el CV general del 28/12 (mismo nombre de archivo, así no cambian los enlaces).
+- Portfolio: hero «Diseño productos digitales y los llevo a la web.», etiqueta y meta nuevas; Sobre mí con el texto de LinkedIn; experiencia freelance desde dic 2026; formación con Desarrollo Web en curso y la diplomatura aprobada con 9; grupo nuevo «Construido por mí» con Gaara, Sistema de gestión, Freelancer CRM y Panel de decisiones (imágenes en `public/projects/propios/`).
+- /servicios-web: servicios en 4 grupos por tipo de cliente (negocios que venden, profesionales, mantenimiento, empresas), hero y bento nuevos, Gaara primero en Trabajos, pregunta frecuente de mantenimiento, opciones del formulario alineadas. Sin precios, como pidió Iván.
+
+**Verificación**: `npx tsc --noEmit` y `npm run build` en verde el 28/12 (lint no corre: el repo no tiene eslint.config). Revisión visual en la vista previa de Vercel.
+
+**Próximo paso**: con el sí de Iván, commit de estos archivos, push de la rama y revisión en la vista previa de Vercel antes de unir a `main`.
+
 ## Cierre de Etapa 1 · 07/12/2026 · Claude en IVANANDRADE (C:\Users\Ivan)
 
 Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta PC el 07/12/2026. No se ejecutaron build, tests ni navegador en este bloque.

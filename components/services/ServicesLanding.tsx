@@ -7,20 +7,23 @@ import CommercialContact from "@/components/services/CommercialContact";
 import ProjectCard from "@/components/ProjectCard";
 import CursorChip from "@/components/CursorChip";
 const SERVICE_GROUPS = [
-  { title: "Diseño UX/UI y Sistemas de Diseño", lead: "Para definir una pantalla, un flujo o un producto digital antes de construirlo.", items: [
-    { name: "Diseño UX/UI", text: "Para una pantalla, un flujo o un producto digital, con la profundidad que elijas.", project: "Diseño UX/UI y sistema de diseño" },
-    { name: "Sistema de diseño", text: "Tokens, componentes y reglas de uso para que tu producto o tu web se mantenga coherente cuando crece.", project: "Diseño UX/UI y sistema de diseño" },
+  { title: "Negocios que venden productos", lead: "Kiosco, almacén, gastronomía o ropa: para vender online y tener tu negocio bajo control.", items: [
+    { name: "Web con pedidos conectada al sistema", text: "Diseño propio, catálogo, carrito y pedido por WhatsApp. Tus productos se cargan desde el sistema: altas, bajas, precios y el stock que se descuenta con cada venta.", project: "Web con pedidos o sistema de gestión" },
+    { name: "Sistema de gestión", text: "Caja, stock, pedidos y facturación en un solo lugar, con planes mensuales Básico, Intermedio, Premium y Emprende. Próximamente, con una semana de prueba gratis.", project: "Web con pedidos o sistema de gestión" },
   ] },
-  { title: "Landings y Sitios Web", lead: "Para cuando tu información está dispersa en redes y cuesta entender qué ofrecés.", items: [
-    { name: "Landing profesional", text: "Una página con una acción principal: consultar, reservar o contactarte.", project: "Landing o sitio web" },
-    { name: "Sitio institucional", text: "Varias secciones para explicar quién sos, qué hacés y cómo trabajás.", project: "Landing o sitio web" },
+  { title: "Profesionales, estudios y marcas personales", lead: "Para que te encuentren, entiendan qué hacés y te consulten.", items: [
+    { name: "Landing profesional", text: "Una página con una acción principal: consultar, reservar o contactarte.", project: "Landing, sitio o portfolio" },
+    { name: "Sitio institucional", text: "Varias secciones para explicar quién sos, qué hacés y cómo trabajás.", project: "Landing, sitio o portfolio" },
+    { name: "Portfolio personal", text: "Para profesionales y creativos que buscan trabajo o clientes.", project: "Landing, sitio o portfolio" },
   ] },
-  { title: "Tiendas Online", lead: "Para cuando querés vender tus productos y no sabés por dónde empezar.", items: [
-    { name: "Tienda online", text: "La configuro en Tiendanube, Shopify o WooCommerce con tu catálogo y las reglas de tu rubro. Las suscripciones y comisiones de la plataforma las pagás vos.", project: "Tienda online" },
+  { title: "Si ya tenés una web: mantenimiento mensual", lead: "Para que tu web siga andando y segura, sin que te tengas que acordar.", items: [
+    { name: "Planes Cuidado, Activo y Prioritario", text: "Actualizaciones de seguridad, copias de seguridad, control mensual y cambios chicos incluidos según el plan.", project: "Mantenimiento de mi web" },
+    { name: "A demanda", text: "Sin abono: me pedís cambios cuando los necesitás y pagás solo esos.", project: "Mantenimiento de mi web" },
   ] },
-  { title: "Automatización y Paneles a medida", lead: "Para cuando perdés tiempo repitiendo pedidos, consultas y planillas a mano.", items: [
-    { name: "Automatización de un proceso", text: "Miramos cómo trabajás hoy y conecto herramientas para que una tarea repetida deje de hacerse a mano.", project: "Automatización o panel a medida" },
-    { name: "Panel de control", text: "Un tablero con los números que mirás todos los días.", project: "Automatización o panel a medida" },
+  { title: "Empresas y equipos de producto", lead: "Para definir una pantalla, un flujo o un producto digital antes de construirlo.", items: [
+    { name: "Diseño UX/UI", text: "Investigación, flujos, pantallas y prototipo, con la profundidad que elijas.", project: "Diseño UX/UI y sistema de diseño" },
+    { name: "Sistema de diseño", text: "Tokens, componentes y reglas de uso para que tu producto se mantenga coherente cuando crece.", project: "Diseño UX/UI y sistema de diseño" },
+    { name: "Automatizaciones y paneles con IA", text: "Paneles que buscan y ordenan la información, y te dejan solo aprobar.", project: "Automatización o panel a medida" },
   ] },
 ];
 const STEPS = [
@@ -63,12 +66,12 @@ const FAQ = [
   { q: "¿Y si todavía no tengo textos o imágenes definitivas?", a: "Podemos evaluar el proyecto con lo que tengas. La propuesta deja claro qué contenido necesitás aportar, qué trabajo puedo incluir y qué falta resolver antes de diseñar o publicar." },
   { q: "¿El dominio y el hosting están incluidos?", a: "Se definen en cada propuesta. Si no los tenés, puedo orientarte y contemplar su configuración. Las suscripciones y servicios de terceros se identifican por separado." },
   { q: "¿Podés trabajar sobre una web o un diseño existente?", a: "Sí, después de revisar su estado, los materiales disponibles y las condiciones técnicas. Así definimos qué puede conservarse, qué se adapta y qué necesita rehacerse." },
-  { q: "¿Qué sucede después de publicar?", a: "La entrega contempla el cierre y el soporte inicial acordados. El mantenimiento y las actualizaciones pueden definirse como un adicional, con tareas, frecuencia, tiempos de respuesta y límites propios." },
+  { q: "¿Quién cuida mi web después?", a: "La entrega incluye el soporte inicial acordado. Después podés sumar un plan de mantenimiento mensual: actualizaciones, copias de seguridad y cambios chicos incluidos." },
 ];
 export default function ServicesLanding(){ return <main id="contenido-principal" tabIndex={-1}><HeroSection
-  kicker="Iván Andrade · Diseño e implementación web"
+  kicker="Iván Andrade · Webs y sistemas para negocios"
   words={[{ text: "Webs" }, { text: "que" }, { text: "explican", br: true }, { text: "lo" }, { text: "que" }, { text: "hacés.", em: true }]}
-  intro={<>Landings, sitios y tiendas online.<br />Y te ayudo a ordenar cómo trabajás, para dejar de hacer todo a mano.</>}
+  intro={<>Te armo la web y el sistema para que vendas y tengas tu negocio bajo control.<br />Diseño propio, hecho en Chivilcoy, con soporte después.</>}
   actions={<a className="home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a>}
   caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}
   bentoLabel="Primera consulta y áreas de trabajo"
@@ -81,9 +84,9 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
     <article className="bento-tile bento-pillars">
       <span className="home-kicker">Qué diseño y construyo</span>
       <ul>
-        <li><b>Sitios</b><span>Landings y sitios con una acción principal.</span></li>
-        <li><b>Tiendas</b><span>Tiendanube, Shopify o WooCommerce con tu catálogo.</span></li>
-        <li><b>Procesos</b><span>Automatización y paneles para evitar tareas a mano.</span></li>
+        <li><b>Webs para tu marca</b><span>Landings, sitios institucionales y portfolios.</span></li>
+        <li><b>Web y sistema para tu negocio</b><span>Pedidos online con tus productos y tu stock al día.</span></li>
+        <li><b>Mantenimiento de tu web</b><span>Seguridad, copias y cambios chicos cada mes.</span></li>
       </ul>
     </article>
     <article className="bento-tile bento-scope">
@@ -92,16 +95,16 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
     </article>
   </>}
 />
-<section id="servicios" className="sw-wrap sw-section" aria-labelledby="services-title"><div className="sw-head"><span className="sw-eyebrow">Servicios</span><h2 id="services-title">Elegí por dónde empezar.</h2><p>Para que tu negocio se entienda, venda online y trabaje con menos tareas manuales. Elegí lo que necesitás y contame tu caso.</p></div>
+<section id="servicios" className="sw-wrap sw-section" aria-labelledby="services-title"><div className="sw-head"><span className="sw-eyebrow">Servicios</span><h2 id="services-title">¿Qué tipo de negocio tenés?</h2><p>Elegí el grupo que se parece a tu caso y contame qué necesitás.</p></div>
 <div className="sw-cards">{SERVICE_GROUPS.map(group => <article className="sw-card" key={group.title}><h3>{group.title}</h3><p className="sw-card-lead">{group.lead}</p><div className="sw-rows">{group.items.map(item => <ServiceRow key={item.name} name={item.name} text={item.text} project={item.project} />)}</div></article>)}</div>
-<p className="sw-aside">Si ya tenés una web o un diseño, lo revisamos y vemos qué conservar. El mantenimiento y las actualizaciones se suman como complemento, con alcance acordado por separado.</p></section>
-<section id="trabajos" className="sw-wrap sw-section" aria-labelledby="work-title"><div className="sw-head" id="proyectos"><span className="sw-eyebrow">Trabajos</span><h2 id="work-title">Dos casos para ver cómo trabajo.</h2><p>Una muestra de diseño web y trabajo responsive. Cada caso indica su contexto y su atribución.</p></div>
-<div className="sw-work"><ProjectCard context="services" compact href="/servicios-web/proyectos/nodo" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "nodo", index: "", category: "Diseño e implementación web", nature: "Proyecto conceptual personal", title: "NODO", tags: [], longDesc: "Trabajé la estrategia, la identidad visual, el diseño responsive, la implementación y la publicación de un sitio para un estudio de arquitectura conceptual.", role: "No representa un cliente ni resultados comerciales.", images: { image: "/projects/devices/nodo-card-sistema-1200.webp", treatment: "device" } }} /><ProjectCard context="services" compact href="/servicios-web/proyectos/fellowship" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "fellowship", index: "", category: "Diseño web responsive", nature: "Trabajo real colaborativo · No Country", title: "Fellowship · UI Empresas", tags: [], longDesc: "Diseñé la experiencia responsive y preparé la entrega para el equipo de desarrollo de No Country.", role: "Diseño y entrega para desarrollo · No Country", images: { image: "/projects/devices/fellowship-card-1200.webp", treatment: "device" } }} /></div><CursorChip label="Ver proyecto" /></section>
+<p className="sw-aside">Si ya tenés una web o un diseño, lo revisamos y vemos qué conservar. Las tiendas en Tiendanube, Shopify o WooCommerce también se pueden evaluar.</p></section>
+<section id="trabajos" className="sw-wrap sw-section" aria-labelledby="work-title"><div className="sw-head" id="proyectos"><span className="sw-eyebrow">Trabajos</span><h2 id="work-title">Trabajos reales y proyectos propios.</h2><p>Cada caso indica su contexto y su atribución.</p></div>
+<div className="sw-work"><ProjectCard context="services" compact href="https://gaara-web.vercel.app" ctaLabel="Ver web publicada" chipLabel="Ver web" project={{ id: "gaara", index: "", category: "Web con pedidos", nature: "Trabajo real · Publicado", title: "Gaara", tags: [], longDesc: "Web de pedidos para un emprendimiento de pizzetas de Chivilcoy, conectada a su sistema de gestión.", role: "Diseño y desarrollo", images: { image: "/projects/propios/gaara-card-1200.webp", treatment: "screen" } }} /><ProjectCard context="services" compact href="/servicios-web/proyectos/nodo" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "nodo", index: "", category: "Diseño e implementación web", nature: "Proyecto conceptual personal", title: "NODO", tags: [], longDesc: "Trabajé la estrategia, la identidad visual, el diseño responsive, la implementación y la publicación de un sitio para un estudio de arquitectura conceptual.", role: "No representa un cliente ni resultados comerciales.", images: { image: "/projects/devices/nodo-card-sistema-1200.webp", treatment: "device" } }} /><ProjectCard context="services" compact href="/servicios-web/proyectos/fellowship" ctaLabel="Ver proyecto" chipLabel="Ver proyecto" project={{ id: "fellowship", index: "", category: "Diseño web responsive", nature: "Trabajo real colaborativo · No Country", title: "Fellowship · UI Empresas", tags: [], longDesc: "Diseñé la experiencia responsive y preparé la entrega para el equipo de desarrollo de No Country.", role: "Diseño y entrega para desarrollo · No Country", images: { image: "/projects/devices/fellowship-card-1200.webp", treatment: "device" } }} /></div><CursorChip label="Ver proyecto" /></section>
 <section id="proceso" className="sw-band" aria-labelledby="process-title"><div className="sw-wrap sw-section"><div className="sw-head"><span className="sw-eyebrow">Cómo trabajo</span><h2 id="process-title">Primero lo definimos. Después lo construimos.</h2><p>Un recorrido simple, de la primera conversación a la publicación. Se adapta a lo que ya tengas: contenido, identidad, diseño o una web existente.</p></div>
 <ol className="sw-steps">{STEPS.map((step, index) => <li key={step.title}><span className="sw-step">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p><span className="sw-step-stages">{step.stages}</span></li>)}</ol>
 <div className="sw-modes-block"><h3>Tres formas de trabajar, según lo que necesite tu proyecto</h3><p className="sw-modes-intro">A veces alcanza con ir directo a lo que hay que resolver. Otras conviene entender mejor a tus clientes antes de diseñar. En la primera conversación te digo cuál te recomiendo y por qué.</p><div className="sw-modes">{MODES.map(mode => <ModeCard key={mode.title} mode={mode} />)}</div><p className="sw-note">Si elegís menos de lo que tu proyecto pide, lo dejamos por escrito: qué se omite y qué implica. Así decidís con toda la información.</p><a className="sw-modes-cta" href="#contacto">Contame tu proyecto y te digo cuál conviene</a></div></div></section>
 <section id="precio" className="sw-wrap sw-section" aria-labelledby="price-title"><div className="sw-price"><div className="sw-head"><span className="sw-eyebrow">Precio y alcance</span><h2 id="price-title">Una propuesta clara antes de empezar.</h2><p>No tengo precios de lista: cada proyecto se cotiza según lo que necesita. La propuesta indica el precio en dólares con su equivalente en pesos el día en que se envía, y hasta cuándo vale.</p></div><ul className="sw-checks">{INCLUDED.map(text => <li key={text}><Check size={18} aria-hidden />{text}</li>)}</ul></div>
-<p className="sw-note sw-exclusions-note"><strong>Fuera del alcance inicial, salvo cotización específica:</strong> branding completo, fotografías, redacción extensa, backend personalizado, cuentas de usuario, pagos, stock, logística, CMS, integraciones complejas, campañas, SEO mensual y mantenimiento indefinido.</p></section>
+<p className="sw-note sw-exclusions-note"><strong>Fuera del alcance inicial, salvo cotización específica:</strong> branding completo, fotografías, redacción extensa, backend personalizado, cuentas de usuario, pagos online, logística, integraciones complejas, campañas y SEO mensual. El stock y los pedidos van con el sistema de gestión.</p></section>
 <section id="preguntas" className="sw-wrap sw-section sw-faq-layout" aria-labelledby="faq-title"><div className="sw-head"><span className="sw-eyebrow">Preguntas frecuentes</span><h2 id="faq-title">Antes de dar el primer paso.</h2></div><div className="sw-faq-list">{FAQ.map(item => <details className="sw-disclosure" key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
 <section id="contacto" className="sw-wrap sw-section sw-contact" aria-labelledby="contact-title"><div className="sw-contact-copy"><span className="sw-eyebrow">Primera consulta</span><h2 id="contact-title">Contame sobre tu proyecto.</h2><p>Con tres datos ya puedo orientarte: quién sos, qué necesitás y cómo contactarte.</p><div className="sw-next"><p>Revisaré tu necesidad y el material disponible para proponerte un siguiente paso.</p></div><ContactAlternatives /></div><CommercialContact /></section></main>; }

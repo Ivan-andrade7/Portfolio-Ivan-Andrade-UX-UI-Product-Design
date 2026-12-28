@@ -6,7 +6,7 @@ export default function About() {
         <div className="home-about-copy">
           <p>Soy Iván, Product Designer (UX/UI) y trabajo con IA aplicada al diseño y al producto. Busco sumarme a un equipo, full-time o part-time, para trabajar en productos, servicios y plataformas de distintos sectores.</p>
           <p>Mis proyectos actuales incluyen SaaS B2B, Fintech, CRM y sistemas de componentes. Son ejemplos de mi práctica: me interesa entender el problema, ordenar la información y diseñar interfaces claras.</p>
-          <p>En paralelo, desarrollo una oferta web directa que conecta estructura, UX/UI, responsive e implementación asistida por IA. Diseñé e implementé este portfolio y desarrollé un CRM propio para gestionar mi trabajo freelance, con desarrollo asistido por IA y con decisiones y revisión propias. También armo automatizaciones con n8n; una de ellas convierte videos de YouTube en informes en Notion.</p>
+          <p>Lo que me diferencia es que no me quedo en el diseño: con IA (Claude y Claude Code) llevo mis ideas a productos que funcionan. Tengo publicada la web de pedidos de Gaara, un emprendimiento gastronómico de Chivilcoy, conectada a un sistema de gestión comercial que construyo para kioscos, almacenes y negocios chicos. También armé un panel propio que busca oportunidades e ideas, prepara borradores y publica solo lo que yo apruebo, y uso a diario Freelancer CRM, el CRM que diseñé y construí como trabajo final de la Diplomatura en IA de la UBA. Además armo automatizaciones con n8n.</p>
           <a href="#experiencia" className="home-text-link">Conocer mi recorrido</a>
         </div>
       </div>

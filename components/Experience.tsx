@@ -16,6 +16,15 @@ interface ExperienceItem {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
+    date: "Dic 2026 — actualidad",
+    title: "Diseñador y desarrollador web — Freelance",
+    company: "Profesional independiente · Trabajo real · Remoto",
+    desc: "Diseñé y publiqué la web de pedidos de Gaara, conectada al sistema de gestión comercial que construyo para negocios chicos. Ofrezco landings, sitios institucionales, webs con pedidos y mantenimiento mensual, con desarrollo asistido por IA.",
+    link: { href: "/servicios-web", label: "Ver servicios web" },
+    accentTags: ["Freelance", "Web con pedidos"],
+    neutralTags: ["Next.js", "IA"],
+  },
+  {
     date: "3 ago — 31 ago 2026",
     dateExact: "03/08/2026–31/08/2026",
     title: "Web Designer — Fellowship — No Country",

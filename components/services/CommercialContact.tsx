@@ -6,7 +6,7 @@ import { EMAIL_RE, detectEmailTypo } from "@/lib/contact-validation";
 
 import { COMMERCIAL_ENABLED, submitCommercial, type SubmissionResult } from "@/lib/commercial-form";
 
-const PROJECTS = ["Diseño UX/UI y sistema de diseño", "Landing o sitio web", "Tienda online", "Automatización o panel a medida", "Otro"];
+const PROJECTS = ["Web con pedidos o sistema de gestión", "Landing, sitio o portfolio", "Mantenimiento de mi web", "Diseño UX/UI y sistema de diseño", "Automatización o panel a medida", "Otro"];
 const INITIAL = { nombre: "", email: "", actividad: "", tipo: "", necesidad: "", web: "", plazo: "", presupuesto: "" };
 type Field = keyof typeof INITIAL;
 export default function CommercialContact() {

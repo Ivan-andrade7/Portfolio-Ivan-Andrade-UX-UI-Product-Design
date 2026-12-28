@@ -48,9 +48,9 @@ export function HeroSection({ kicker, words, intro, actions, caption, bento, ben
 export default function Hero() {
   return (
     <HeroSection
-      kicker="Iván Andrade · Product Designer UX/UI · IA aplicada"
-      words={[{ text: "Diseño" }, { text: "experiencias", br: true }, { text: "digitales" }, { text: "claras.", em: true }]}
-      intro={<>En productos, servicios y plataformas.<br />Y en webs que conectan una propuesta con las personas.</>}
+      kicker="Iván Andrade · Product Design · UX/UI · Webs con IA"
+      words={[{ text: "Diseño" }, { text: "productos" }, { text: "digitales", br: true }, { text: "y" }, { text: "los" }, { text: "llevo" }, { text: "a" }, { text: "la" }, { text: "web.", em: true }]}
+      intro={<>Product Designer UX/UI. Investigo, diseño en Figma y construyo con IA:<br />desde el primer flujo hasta webs y sistemas publicados.</>}
       actions={<a href="#proyectos" className="home-button home-button-primary">Ver proyectos <ArrowDown size={18} aria-hidden /></a>}
       caption={<><span>Chivilcoy, Provincia de Buenos Aires</span><span>Remoto o híbrido</span></>}
       bentoLabel="Disponibilidad y áreas de trabajo"
