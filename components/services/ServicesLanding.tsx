@@ -71,15 +71,15 @@ const FAQ = [
 export default function ServicesLanding(){ return <main id="contenido-principal" tabIndex={-1}><HeroSection
   kicker="Iván Andrade · Webs y sistemas para negocios"
   words={[{ text: "Webs" }, { text: "que" }, { text: "explican", br: true }, { text: "lo" }, { text: "que" }, { text: "hacés.", em: true }]}
-  intro={<>Te armo la web y el sistema para que vendas y tengas tu negocio bajo control.<br />Diseño propio, hecho en Chivilcoy, con soporte después.</>}
+  intro={<>Diseño y construyo webs para negocios y profesionales, y el sistema para que vendas con tu stock al día.<br />Diseño propio, hecho en Chivilcoy, con soporte después.</>}
   actions={<a className="home-button home-button-primary" href="#contacto">Contame sobre tu proyecto <ArrowUpRight size={18} aria-hidden /></a>}
   caption={<><span>Iván Andrade</span><span>Diseño e implementación web</span></>}
   bentoLabel="Primera consulta y áreas de trabajo"
   bento={<>
     <article className="bento-tile bento-status">
-      <span className="home-kicker">Primera consulta</span>
-      <p className="bento-big">Tres datos alcanzan</p>
-      <p className="bento-sub">Nombre, necesidad y contacto.</p>
+      <span className="home-kicker">Trabajo real · Publicado</span>
+      <p className="bento-big">Gaara ya toma pedidos con su web</p>
+      <p className="bento-sub">Pizzetas y panes de Chivilcoy, con productos y precios cargados desde mi sistema. <a href="/servicios-web/proyectos/gaara" className="home-text-link">Ver el caso <ArrowUpRight size={16} aria-hidden /></a></p>
     </article>
     <article className="bento-tile bento-pillars">
       <span className="home-kicker">Qué diseño y construyo</span>
@@ -90,8 +90,8 @@ export default function ServicesLanding(){ return <main id="contenido-principal"
       </ul>
     </article>
     <article className="bento-tile bento-scope">
-      <p className="bento-big">UX/UI, responsive e implementación</p>
-      <p className="bento-sub">Estrategia dentro de un alcance claro. <a href="#trabajos" className="home-text-link">Ver trabajos <ArrowDown size={16} aria-hidden /></a></p>
+      <p className="bento-big">Todo por escrito antes de empezar</p>
+      <p className="bento-sub">Qué incluye, cuánto sale y cuándo está listo. Funciona en celular y computadora. <a href="#proceso" className="home-text-link">Ver cómo trabajo <ArrowDown size={16} aria-hidden /></a></p>
     </article>
   </>}
 />
