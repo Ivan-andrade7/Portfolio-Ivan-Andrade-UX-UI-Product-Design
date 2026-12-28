@@ -64,7 +64,7 @@ export default function ProjectExplorer({ projects }: { projects: ExplorerProjec
 
       <div className="pe-stage" aria-live="polite">
         <div key={active.id} className="pe-slide">
-          <ProjectCard project={active} featured context="explorer" ctaLabel="Ver caso" />
+          <ProjectCard project={{ ...active, index: String(index + 1).padStart(2, "0") }} featured context="explorer" ctaLabel="Ver caso" />
         </div>
       </div>
 
