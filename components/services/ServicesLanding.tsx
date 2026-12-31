@@ -54,7 +54,6 @@ const PRICE_GROUPS = [
     { name: "Compleja", text: "Más de 300 productos, o productos con opciones: talles, colores o zonas de envío.", price: "Desde $750.000" },
   ], foot: "Es un pago único: diseño y construyo tu web, la conecto al sistema y te dejo todo andando. Después pagás solo el plan mensual del sistema." },
   { title: "Sistema de gestión", badge: "Próximamente", lead: "Pagás por mes y elegís el plan según tu negocio. Vas a poder probarlo una semana gratis.", rows: [
-    { name: "Emprende", text: "Para emprendimientos que venden por pedido.", price: "$18.000/mes" },
     { name: "Básico", text: "Caja y factura electrónica.", price: "$28.000/mes" },
     { name: "Intermedio", text: "Básico más gastos, fiado y proveedores.", price: "$39.000/mes" },
     { name: "Premium", text: "Intermedio más tienda online y encargos.", price: "$55.000/mes" },

@@ -116,3 +116,10 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Pendiente de decisión de Iván: cuánto cobrar al conectar una tienda sin sistema al sistema (propuesta: la diferencia, $100.000 en Simple).
 - Cambios: precios en 2x2 (tienda, web con sistema, sistema, mantenimiento), servicio nuevo, bento, problema 1, pregunta "¿Necesito el sistema...?", opción del formulario.
 - Publicado: main 29477b6, deploy dpl_H492L8vzVa5Bw2iw48YCguTc4936 READY; /servicios-web comprobada en el sitio el 28/12 con el navegador en la nube (formulario activo).
+
+## Precios: sale el plan Emprende · 31/12 13:11 ART (notebook IVAN, Claude Code)
+- Decisión de Iván (31/12): el sistema muestra solo los planes del 26/12: Básico 28.000 / Intermedio 39.000 / Premium 55.000 por mes. Se saca Emprende 18.000. Tiendas, webs con pedidos, alta y mantenimiento quedan igual.
+- Archivo: components/services/ServicesLanding.tsx (una línea menos).
+- Pruebas: next build correcto (incluye TypeScript). /servicios-web vista en local a 1440 y 390 px, sin desborde ni errores de consola. El proyecto no tiene lint ni tests.
+- Iván autorizó publicar el 31/12 (13:11 ART).
+- Próximo paso: Iván va a revisar los precios más adelante.
