@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CASE_META } from "@/lib/case-meta";
+import { COMMERCIAL_CASES } from "@/lib/commercial-cases";
 
 const BASE_URL = "https://portfolio-ivan-andrade-ux-ui-produc.vercel.app";
 // Se evalúa en cada build: refleja el último despliegue en lugar de una fecha fija.
@@ -14,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...COMMERCIAL_CASES.map(({ slug }) => ({
+      url: `${BASE_URL}/servicios-web/proyectos/${slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

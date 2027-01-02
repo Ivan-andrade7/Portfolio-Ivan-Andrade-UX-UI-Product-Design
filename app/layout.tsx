@@ -26,17 +26,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    title: "Iván Andrade — UX/UI Designer · Product Design",
+    title: "Iván Andrade — Product Designer UX/UI",
     description:
-      "Casos de UX/UI y Product Design en productos digitales, con IA aplicada al proceso de diseño.",
+      "Diseño productos digitales y los construyo con IA, desde el primer flujo hasta webs y sistemas publicados.",
     locale: "es_AR",
-    siteName: "Iván Andrade — UX/UI Designer · Product Design",
+    siteName: "Iván Andrade — Product Designer",
+    images: [{ url: "/brand/compartir-portfolio.png", width: 1200, height: 630, alt: "Iván Andrade, Product Designer UX/UI. Diseño productos digitales y los llevo a la web." }],
   },
   twitter: {
-    card: "summary",
-    title: "Iván Andrade — UX/UI Designer · Product Design",
+    card: "summary_large_image",
+    images: ["/brand/compartir-portfolio.png"],
+    title: "Iván Andrade — Product Designer UX/UI",
     description:
-      "Casos de UX/UI y Product Design en productos digitales, con IA aplicada al proceso de diseño.",
+      "Diseño productos digitales y los construyo con IA, desde el primer flujo hasta webs y sistemas publicados.",
   },
 };
 

@@ -106,7 +106,6 @@ export const OWN_CASES: Record<OwnCaseSlug, OwnCase> = {
         label: "02 · Planes", title: "Un mismo sistema que crece con el negocio",
         body: [
           "En lugar de armar una versión distinta para cada rubro, el sistema es uno solo y los planes mensuales suman módulos: la caja y la facturación están en todos; gastos, crédito y proveedores se suman desde el plan Intermedio; la tienda y los encargos, en Premium.",
-          "Para emprendimientos que solo necesitan mantener sus productos al día en la web, hay una versión acotada del mismo sistema.",
         ],
       },
       {

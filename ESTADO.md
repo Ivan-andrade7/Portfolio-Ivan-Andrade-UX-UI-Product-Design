@@ -123,3 +123,14 @@ Fuente: `git branch -a -vv`, `git log --all` y `git show --stat` leídos en esta
 - Pruebas: next build correcto (incluye TypeScript). /servicios-web vista en local a 1440 y 390 px, sin desborde ni errores de consola. El proyecto no tiene lint ni tests.
 - Iván autorizó publicar el 31/12 (13:11 ART).
 - Próximo paso: Iván va a revisar los precios más adelante.
+
+## Repaso completo del portfolio y la landing · 31/12 16:25 ART (notebook IVAN, Claude Code) · EN LOCAL, SIN COMMIT
+- Pedido de Iván (31/12, 16:05): tener todo terminado y funcionando para probarlo la semana que viene.
+- Corregido: el botón «Hablar» de los casos de servicios no llevaba a ningún lado (ahora abre el contacto); «Volver arriba» en esos casos; si alguien enviaba un formulario antes de que terminara de cargar la página, se recargaba y lo escrito quedaba en la dirección (ahora el botón se activa recién cuando está listo).
+- Sumado: imagen de vista previa al compartir el portfolio, la landing y los tres casos de servicios; los tres casos en `sitemap.xml`; textos para compartir alineados con el título vigente.
+- Propuesto, a revisar por Iván: las dos imágenes (`public/brand/compartir-portfolio.png` y `compartir-servicios.png`) y haber sacado del caso del sistema la frase sobre la «versión acotada» para emprendimientos, que describía el plan Emprende.
+- Archivos: app/layout.tsx, app/sitemap.ts, app/servicios-web/page.tsx, app/servicios-web/proyectos/[slug]/page.tsx, components/HomeChrome.tsx, components/Contact.tsx, components/services/CommercialContact.tsx, lib/own-cases-editorial.ts y las dos imágenes.
+- Pruebas: next build correcto (incluye TypeScript). 16 páginas en 1440, 834 y 390: sin desborde, imágenes rotas ni botones sin nombre. Enlaces internos y anclas bien. Formulario de servicios probado con el envío interceptado (no salió ningún mensaje); en el de inicio se probó solo la validación. CV descargable idéntico al CV general vigente. Sin lint ni tests: el proyecto no tiene.
+- No comprobado: envío real del formulario; LinkedIn y un archivo de Figma (caso NODO) rechazan la revisión automática y hay que abrirlos a mano.
+- Sigue pendiente: capturas internas del sistema con datos de demostración; «Laboratorio local» en su pantalla de ingreso (aparece también en la imagen para compartir el portfolio); precio de conectar una tienda al sistema.
+- Próximo paso: revisión de Iván y, con su sí, commit, push y publicación.

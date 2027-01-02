@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL_RE, detectEmailTypo } from "@/lib/contact-validation";
 import { Send, ArrowRight, Mail, AlertTriangle } from "lucide-react";
 
@@ -128,6 +128,9 @@ function LinksColumn() {
 }
 
 export default function Contact() {
+  // Hasta que React toma el formulario, un envío nativo dejaría los datos en la URL.
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const intent = "Oportunidad laboral o colaboración profesional";
   const formRef = useRef<HTMLFormElement>(null);
   const [name, setName]       = useState("");
@@ -276,6 +279,7 @@ export default function Contact() {
             {/* Submit */}
             <button
               type="submit"
+              disabled={!ready}
               className="flex items-center gap-3 h-12 px-4 py-3 portfolio-action shrink-0 w-fit bg-[var(--brand-primary)] text-[var(--text-inverse)] text-[14px] font-semibold leading-5 hover:bg-[var(--brand-hover)] active:scale-[0.98] transition-colors"
               aria-describedby="contact-mail-helper"
             >

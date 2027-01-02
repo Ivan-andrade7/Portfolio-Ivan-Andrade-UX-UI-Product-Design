@@ -14,10 +14,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = getCommercialCase(slug);
   if (!item) return {};
+  const title = `${item.title} — Servicios web | Iván Andrade`;
+  const canonical = `/servicios-web/proyectos/${item.slug}`;
+  const image = { url: item.stage.desktop.src, alt: item.stage.desktop.alt };
   return {
-    title: `${item.title} — Servicios web | Iván Andrade`,
+    title,
     description: item.metaDescription,
-    alternates: { canonical: `/servicios-web/proyectos/${item.slug}` },
+    alternates: { canonical },
+    openGraph: { type: "article", locale: "es_AR", url: canonical, title, description: item.metaDescription, siteName: "Iván Andrade — Product Designer", images: [image] },
+    twitter: { card: "summary_large_image", title, description: item.metaDescription, images: [image.url] },
   };
 }
 
@@ -29,7 +34,7 @@ export default async function CommercialCasePage({ params }: { params: Promise<{
   if (!item) notFound();
   return (
     <main id="contenido-principal" tabIndex={-1} className="swc">
-      <header className="swc-wrap swc-hero">
+      <header id="inicio" className="swc-wrap swc-hero">
         <Link href="/servicios-web#proyectos" className="swc-back">← Volver a servicios</Link>
         <div className="swc-hero-layout">
           <div className="swc-hero-copy">
